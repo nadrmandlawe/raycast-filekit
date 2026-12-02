@@ -1,0 +1,66 @@
+import { type Application, getPreferenceValues } from "@raycast/api";
+import type { ConflictPolicy } from "./filesystem/create";
+import { defaultFolderFromPref } from "./finder/context";
+import { clampHistory } from "./operations/journal";
+import { parseExtraPaths, searchPaths } from "./shell/which";
+import { validateFileName } from "./validation/filename";
+
+export type AfterCreate = "reveal" | "open" | "both" | "none";
+
+interface RawPreferences {
+  defaultFolder?: string;
+  afterCreate?: string;
+  defaultFileName?: string;
+  defaultType?: string;
+  includeStarterContent?: boolean;
+  defaultEditor?: Application;
+  showFavorites?: boolean;
+  showRecents?: boolean;
+  conflictPolicy?: string;
+  confirmDestructive?: boolean;
+  operationHistory?: boolean;
+  maxHistory?: string;
+  customExtensions?: string;
+  extraExecutablePaths?: string;
+}
+
+export interface Preferences {
+  defaultFolder: string;
+  afterCreate: AfterCreate;
+  defaultFileName: string;
+  defaultType: string;
+  includeStarterContent: boolean;
+  defaultEditor?: Application;
+  showFavorites: boolean;
+  showRecents: boolean;
+  conflictPolicy: ConflictPolicy;
+  confirmDestructive: boolean;
+  operationHistory: boolean;
+  maxHistory: number;
+  customExtensions: string;
+  executablePaths: string[];
+}
+
+const AFTER_CREATE = new Set(["reveal", "open", "both", "none"]);
+const POLICIES = new Set(["keep-both", "skip", "replace", "ask"]);
+
+export function getPrefs(): Preferences {
+  const raw = getPreferenceValues<RawPreferences>();
+  const nameCheck = validateFileName(raw.defaultFileName ?? "");
+  return {
+    defaultFolder: defaultFolderFromPref(raw.defaultFolder),
+    afterCreate: AFTER_CREATE.has(raw.afterCreate ?? "") ? (raw.afterCreate as AfterCreate) : "reveal",
+    defaultFileName: nameCheck.ok ? nameCheck.name : "untitled",
+    defaultType: raw.defaultType || "txt",
+    includeStarterContent: raw.includeStarterContent ?? true,
+    defaultEditor: raw.defaultEditor?.path ? raw.defaultEditor : undefined,
+    showFavorites: raw.showFavorites ?? true,
+    showRecents: raw.showRecents ?? true,
+    conflictPolicy: POLICIES.has(raw.conflictPolicy ?? "") ? (raw.conflictPolicy as ConflictPolicy) : "keep-both",
+    confirmDestructive: raw.confirmDestructive ?? true,
+    operationHistory: raw.operationHistory ?? true,
+    maxHistory: clampHistory(Number.parseInt(raw.maxHistory ?? "100", 10)),
+    customExtensions: raw.customExtensions ?? "",
+    executablePaths: searchPaths(parseExtraPaths(raw.extraExecutablePaths)),
+  };
+}

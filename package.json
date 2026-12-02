@@ -1,0 +1,307 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "file-kit",
+  "title": "File Kit",
+  "description": "Create files from templates or the clipboard in the focused Finder folder, keyboard-first and without silent overwrites.",
+  "icon": "icon.png",
+  "author": "nader_mandalawi",
+  "platforms": [
+    "macOS"
+  ],
+  "categories": [
+    "Productivity",
+    "Developer Tools"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "file",
+    "new file",
+    "finder",
+    "template",
+    "clipboard",
+    "folder",
+    "create"
+  ],
+  "commands": [
+    {
+      "name": "new-file",
+      "title": "New File",
+      "subtitle": "File Kit",
+      "description": "Pick a file type and create it in the focused Finder folder",
+      "mode": "view"
+    },
+    {
+      "name": "quick-new-file",
+      "title": "Quick New File",
+      "subtitle": "File Kit",
+      "description": "Type a filename such as notes.md and create it right away",
+      "mode": "no-view",
+      "arguments": [
+        {
+          "name": "name",
+          "placeholder": "notes.md",
+          "type": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "new-from-clipboard",
+      "title": "New File from Clipboard",
+      "subtitle": "File Kit",
+      "description": "Save the clipboard as a file, detecting its type",
+      "mode": "no-view",
+      "arguments": [
+        {
+          "name": "name",
+          "placeholder": "Name (optional)",
+          "type": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "new-from-clipboard-as",
+      "title": "New File from Clipboard as…",
+      "subtitle": "File Kit",
+      "description": "Save the clipboard as a file, choosing its type",
+      "mode": "view"
+    },
+    {
+      "name": "new-folder",
+      "title": "New Folder",
+      "subtitle": "File Kit",
+      "description": "Create a folder in the focused Finder folder",
+      "mode": "no-view",
+      "arguments": [
+        {
+          "name": "name",
+          "placeholder": "Name (optional)",
+          "type": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "undo-last-operation",
+      "title": "Undo Last File Kit Operation",
+      "subtitle": "File Kit",
+      "description": "Move the last created file or folder to the Trash if it is unchanged",
+      "mode": "no-view"
+    },
+    {
+      "name": "diagnostics",
+      "title": "File Kit Diagnostics",
+      "subtitle": "File Kit",
+      "description": "Check Finder access, folders, storage, and optional tools",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "defaultFolder",
+      "title": "Default Folder",
+      "description": "Used when no Finder window is open. Leave empty for the Desktop.",
+      "type": "directory",
+      "required": false
+    },
+    {
+      "name": "afterCreate",
+      "title": "After Creating",
+      "description": "What to do with a new file",
+      "type": "dropdown",
+      "required": false,
+      "default": "reveal",
+      "data": [
+        {
+          "title": "Reveal in Finder",
+          "value": "reveal"
+        },
+        {
+          "title": "Open",
+          "value": "open"
+        },
+        {
+          "title": "Open and Reveal",
+          "value": "both"
+        },
+        {
+          "title": "Nothing",
+          "value": "none"
+        }
+      ]
+    },
+    {
+      "name": "defaultFileName",
+      "title": "Default Filename",
+      "description": "Base name for new files",
+      "type": "textfield",
+      "required": false,
+      "default": "untitled"
+    },
+    {
+      "name": "defaultType",
+      "title": "Default File Type",
+      "description": "Used by Quick New File when the name has no extension. New File can change it with ⌘⇧D.",
+      "type": "dropdown",
+      "required": false,
+      "default": "txt",
+      "data": [
+        {
+          "title": "Plain Text",
+          "value": "txt"
+        },
+        {
+          "title": "Markdown",
+          "value": "md"
+        },
+        {
+          "title": "JSON",
+          "value": "json"
+        },
+        {
+          "title": "TypeScript",
+          "value": "ts"
+        },
+        {
+          "title": "JavaScript",
+          "value": "js"
+        },
+        {
+          "title": "Python",
+          "value": "py"
+        },
+        {
+          "title": "HTML",
+          "value": "html"
+        },
+        {
+          "title": "Shell Script",
+          "value": "sh"
+        }
+      ]
+    },
+    {
+      "name": "includeStarterContent",
+      "label": "Include starter content",
+      "description": "Fill new files with a minimal template",
+      "type": "checkbox",
+      "required": false,
+      "default": true
+    },
+    {
+      "name": "defaultEditor",
+      "title": "Editor",
+      "description": "App that opens new files. Leave empty for the system default.",
+      "type": "appPicker",
+      "required": false
+    },
+    {
+      "name": "showFavorites",
+      "label": "Show favorite types",
+      "title": "New File List",
+      "description": "Show the Favorites section",
+      "type": "checkbox",
+      "required": false,
+      "default": true
+    },
+    {
+      "name": "showRecents",
+      "label": "Show recently used types",
+      "description": "Show the Recently Used section",
+      "type": "checkbox",
+      "required": false,
+      "default": true
+    },
+    {
+      "name": "conflictPolicy",
+      "title": "When a Name Exists",
+      "description": "File Kit never overwrites silently",
+      "type": "dropdown",
+      "required": false,
+      "default": "keep-both",
+      "data": [
+        {
+          "title": "Keep Both (add a number)",
+          "value": "keep-both"
+        },
+        {
+          "title": "Skip",
+          "value": "skip"
+        },
+        {
+          "title": "Ask Every Time",
+          "value": "ask"
+        },
+        {
+          "title": "Replace (old file goes to Trash)",
+          "value": "replace"
+        }
+      ]
+    },
+    {
+      "name": "confirmDestructive",
+      "label": "Confirm before replacing or undoing",
+      "title": "Safety",
+      "description": "Ask before moving anything to the Trash",
+      "type": "checkbox",
+      "required": false,
+      "default": true
+    },
+    {
+      "name": "operationHistory",
+      "label": "Keep operation history for Undo",
+      "description": "Stores paths and file metadata only, never contents",
+      "type": "checkbox",
+      "required": false,
+      "default": true
+    },
+    {
+      "name": "maxHistory",
+      "title": "History Size",
+      "description": "Operations to remember (10–1000)",
+      "type": "textfield",
+      "required": false,
+      "default": "100"
+    },
+    {
+      "name": "customExtensions",
+      "title": "Extra File Types",
+      "description": "Comma-separated extensions to add as empty types, for example: astro, vue, lua",
+      "type": "textfield",
+      "required": false
+    },
+    {
+      "name": "extraExecutablePaths",
+      "title": "Extra Tool Folders",
+      "description": "Colon-separated folders to search for command-line tools",
+      "type": "textfield",
+      "required": false
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "2.14.1",
+    "@raycast/utils": "2.3.3"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "2.2.0",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "eslint": "10.15.0",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "vitest": "5.1.1"
+  },
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "ray lint",
+    "test": "vitest run",
+    "prepublishOnly": "echo \"\\n\\nIt seems like you are trying to publish the Raycast extension to npm.\\n\\nIf you did intend to publish it to npm, remove the \\`prepublishOnly\\` script and rerun \\`npm publish\\` again.\\nIf you wanted to publish it to the Raycast Store instead, use \\`npm run publish\\` instead.\\n\\n\" && exit 1",
+    "publish": "npx @raycast/api@latest publish",
+    "typecheck": "tsc --noEmit"
+  }
+}
