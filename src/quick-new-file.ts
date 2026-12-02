@@ -9,12 +9,13 @@ import { planQuickFile } from "./lib/templates/quick";
 import { allTemplates, findTemplate } from "./lib/templates/registry";
 import type { FileTemplate } from "./lib/templates/types";
 import { createTypeUsageStore } from "./lib/templates/usage";
+import { createUserTemplateStore } from "./lib/templates/custom";
 
 export default async function Command(props: LaunchProps<{ arguments: { name?: string } }>) {
   const prefs = getPrefs();
   try {
     const target = await getTargetFolder(prefs.defaultFolder);
-    const templates = allTemplates(prefs.customExtensions);
+    const templates = allTemplates(prefs.customExtensions, await createUserTemplateStore(raycastStorage).read());
     const usage = await createTypeUsageStore(raycastStorage).read();
     const fallback = findTemplate(templates, "txt") as FileTemplate;
     const defaultTemplate = findTemplate(templates, usage.defaultType ?? prefs.defaultType) ?? fallback;

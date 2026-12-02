@@ -1,32 +1,42 @@
 # Architecture
 
-File Kit keeps Raycast APIs at the edges. Everything under `src/lib/` except the files listed as adapters is plain Node and is tested directly with Vitest against real temporary folders.
+File Kit keeps Raycast APIs at the edges. Everything under `src/lib/` except the adapters listed below is plain Node and is tested with Vitest against real temporary folders and the real macOS tools.
 
 ```
-src/<command>.ts(x)      Raycast entry points (one per command in package.json)
-src/components/          Shared Raycast UI (CreateForm, icons)
-src/hooks/               useTargetFolder, useTypeUsage
+src/<command>.ts(x)        One entry point per command in package.json (35)
+src/components/            Shared Raycast UI: forms, pickers, lists, File Actions registry
+src/hooks/                 useTargetFolder, useTypeUsage, useUserTemplates
 src/lib/
-  filesystem/            Exclusive create/copy with conflict policies; fingerprints
-  validation/            Filename rules (APFS/HFS+, 255 bytes, NFC)
-  finder/                context.ts (pure resolution + typed errors), target.ts (adapter)
-  clipboard/             detect.ts (pure), read.ts (adapter), save.ts
-  templates/             Registry, rendering, quick-name planning, favorites/recents
-  operations/            Journal (versioned, capped) and undo
-  storage/               Versioned documents over any key-value store; kv.ts is the LocalStorage adapter
-  shell/                 which (absolute paths, Homebrew aware) and execFile runner with timeout/abort
-  create-flow.ts         Ties a create to conflict UI, journal, recents, after-create action and HUD
+  filesystem/              create.ts   exclusive create/copy with conflict policies
+                           transfer.ts no-replace rename, move/copy/duplicate, cross-volume verify, publishTemp
+                           stat.ts     fingerprints (inode, size, mtime, SHA-256, folder tree digest)
+  operations/              journal (versioned, capped) and undo for producing and relocating operations
+  rename/                  plan.ts (pure batch-rename planner), relocate.ts (two-pass relocation)
+  archive/                 zip central-directory parser, tar listing, entry checks, compress/extract
+  convert/                 Converter interface, capability probe, sips/ImageIO/webp/textutil/markdown/data/avconvert/afconvert/ffmpeg
+  scaffold/                built-in project templates, create/capture engine
+  workflows/               step catalog, runner, validation
+  settings/                export/import bundle
+  templates/               file template registry, user templates, rendering, favorites/recents
+  actions/                 Raycast-side flows (toasts, HUDs, journal) shared by commands and File Actions
+  finder/                  context.ts (pure target resolution), target.ts + selection.ts (adapters)
+  clipboard/               detect.ts (pure), read.ts (adapter), save.ts
+  storage/                 versioned documents over any key-value store; kv.ts is the LocalStorage adapter
+  shell/                   which (absolute paths, Homebrew aware), runFile/spawnFile with timeout and abort
 ```
 
 ## Invariants
 
-- **Never check-then-write.** Every create goes through `createExclusive`, which reserves the path with `open(..., "wx")`, `mkdir`, or `COPYFILE_EXCL` and retries `name N` on `EEXIST`.
-- **Never delete permanently.** Replace and undo use the Trash.
-- **Never interpolate into a shell.** Subprocesses use `execFile` with absolute paths and argument arrays. AppleScript gets values through `argv`.
-- **Never journal contents.** `FileOperation` items hold a path and a `Fingerprint` (size, mtime, inode, device, SHA-256 for files ≤ 1 MB).
-- **Persisted data is versioned.** `createVersionedStore` validates on read, migrates older versions, rejects prototype-polluting keys, and serialises writes.
+- **Never check-then-write.** Every new item goes through `createExclusive`, which claims the path with `open(..., "wx")`, `mkdir` or `COPYFILE_EXCL` and retries `name N` on `EEXIST`. Moves claim the target with a placeholder and rename onto it (`renameNoReplace`).
+- **Never delete permanently what isn't ours.** Replace and undo use the Trash. Only File Kit's own temp files, placeholders and verified intermediates are removed with `rm`.
+- **Never interpolate into a shell.** Subprocesses use `execFile`/`spawn` with absolute paths and argument arrays. AppleScript and JXA get values through `argv`. ffmpeg inputs are prefixed with `file:`.
+- **Never journal contents.** Operation items hold paths and a `Fingerprint`.
+- **Persisted data is versioned and validated.** `createVersionedStore` validates on read, migrates older versions, rejects prototype-polluting keys and serialises writes. Imports go through the same validators.
+- **Outputs appear complete or not at all.** Archives, conversions and extractions are written to hidden `.filekit-*` paths and published at the end.
 
 ## Extending
 
-- A new operation type adds a value to `OperationType` and its undo rule in `operations/undo.ts`.
-- A new command that writes files should call `performCreate` (or a sibling flow) so conflicts, journal and feedback behave the same everywhere.
+- A new conversion: implement `Converter` in `src/lib/convert/` and add it to `CONVERTERS`. Earlier converters win for the same conversion id, so put built-in tools first.
+- A new operation type: add it to `PRODUCING_TYPES` (undo trashes) or `RELOCATING_TYPES` (undo moves back) in `operations/types.ts`.
+- A new File Actions entry: add a `FileAction` in `components/extra-actions.tsx`.
+- A new workflow step: extend `WorkflowStep`, `validateStep`, `describeStep`, `runWorkflow` and `StepForm`.

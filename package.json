@@ -2,7 +2,7 @@
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "file-kit",
   "title": "File Kit",
-  "description": "Create files from templates or the clipboard in the focused Finder folder, keyboard-first and without silent overwrites.",
+  "description": "Keyboard-first file toolkit: create files from templates or the clipboard, act on the Finder selection, batch rename, zip safely, convert formats, scaffold projects and run workflows.",
   "icon": "icon.png",
   "author": "nader_mandalawi",
   "platforms": [
@@ -19,8 +19,13 @@
     "finder",
     "template",
     "clipboard",
-    "folder",
-    "create"
+    "rename",
+    "convert",
+    "zip",
+    "path",
+    "workflow",
+    "scaffold",
+    "checksum"
   ],
   "commands": [
     {
@@ -255,6 +260,41 @@
       "title": "Optimize Images",
       "description": "Save smaller copies of the selected JPEG, HEIC or AVIF images",
       "mode": "no-view",
+      "subtitle": "File Kit"
+    },
+    {
+      "name": "manage-templates",
+      "title": "Manage File Templates",
+      "description": "Create your own file types and starter content for New File",
+      "mode": "view",
+      "subtitle": "File Kit"
+    },
+    {
+      "name": "create-project",
+      "title": "Create Project",
+      "description": "Start a new project folder from a built-in or saved project template",
+      "mode": "view",
+      "subtitle": "File Kit"
+    },
+    {
+      "name": "manage-workflows",
+      "title": "Manage Workflows",
+      "description": "Build reusable chains of steps such as resize, rename, zip and move",
+      "mode": "view",
+      "subtitle": "File Kit"
+    },
+    {
+      "name": "run-workflow",
+      "title": "Run Workflow",
+      "description": "Run a saved workflow on the selected Finder items",
+      "mode": "view",
+      "subtitle": "File Kit"
+    },
+    {
+      "name": "import-export-settings",
+      "title": "Import & Export Settings",
+      "description": "Back up or move your templates, workflows and favorite folders",
+      "mode": "view",
       "subtitle": "File Kit"
     }
   ],

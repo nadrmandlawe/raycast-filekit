@@ -6,6 +6,8 @@ import { BatchRenameForm } from "./BatchRenameForm";
 import { ChecksumList } from "./ChecksumList";
 import type { FileAction } from "./file-action-types";
 import { FileInfoList } from "./FileInfoList";
+import { SaveScaffoldForm } from "./ProjectForms";
+import { TemplateFromFile } from "./TemplateFromFile";
 
 /** Actions from later versions (archives, bulk rename, info). Kept separate so File Actions stays small. */
 export function extraFileActions(): FileAction[] {
@@ -78,6 +80,24 @@ export function extraFileActions(): FileAction[] {
       keywords: ["hash", "sha256", "md5", "verify"],
       applies: (i) => i.folders === 0,
       view: (p) => <ChecksumList paths={p} />,
+    },
+    {
+      id: "save-template",
+      section: "Developer Tools",
+      title: "Save as File Template…",
+      icon: Icon.SaveDocument,
+      keywords: ["template", "new file"],
+      applies: (i) => i.paths.length === 1 && i.folders === 0,
+      view: (p) => <TemplateFromFile path={p[0]} />,
+    },
+    {
+      id: "save-scaffold",
+      section: "Developer Tools",
+      title: "Save as Project Template…",
+      icon: Icon.Hammer,
+      keywords: ["scaffold", "boilerplate", "project"],
+      applies: (i) => i.paths.length === 1 && i.folders === 1,
+      view: (p) => <SaveScaffoldForm dir={p[0]} />,
     },
   ];
 }

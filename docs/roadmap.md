@@ -1,28 +1,19 @@
 # Roadmap
 
-Each version is a usable release on its own.
+Each version was a usable release on its own. All five are implemented.
 
-## v1.0.0: File Creation (this release)
+| Version | Theme                    | Highlights                                                                                                       |
+| ------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| v1.0.0  | File creation            | New File, Quick New File, clipboard to file, New Folder, Undo, Diagnostics, safety layer                         |
+| v1.1.0  | File actions             | File Actions view, copy path/name/contents, cut and paste, duplicate, copy to / move to, open in terminal/editor |
+| v1.2.0  | Advanced file management | Batch rename, compress, safe extract, file info, checksums, history                                              |
+| v1.3.0  | File conversion          | Converter engine with capability detection; images, documents, data, audio, video; image tools                   |
+| v1.4.0  | Power user toolkit       | Custom file templates, project templates, workflows, settings import and export                                  |
 
-New File, Quick New File, New File from Clipboard (and "as…"), New Folder, Undo, Diagnostics. Safety layer, templates, favorites, recents, CI.
+## Ideas for later
 
-## v1.1.0: File Actions
-
-- Unified **File Actions** view for the Finder selection (Clipboard / File Management / Developer Tools), plus standalone no-view commands for hotkeys
-- Copy Path, Relative Path, Filename, File Contents
-- Cut / Paste Here with a versioned cut record (inode and device checks, no moving a folder into itself, copy-verify-then-delete across volumes, failed items kept)
-- Duplicate, Copy To…, Move To… with a shared `DestinationPicker` (favorites, recents, open Finder windows)
-- Open in Terminal / Editor (`preferredTerminal` preference), Manage Favorite Folders
-- Undo for move and copy
-
-## v1.2.0: Advanced File Management
-
-Batch Rename (live preview, two-pass, case-only renames, undo), Compress (`ditto`), safe Extract (rejects path traversal, absolute paths, unsafe symlinks and oversized archives; always into a new folder), File Information, Checksum, history view.
-
-## v1.3.0: File Conversion
-
-`Converter` interface with runtime capability checks (`sips --formats`, `textutil`, `ffmpeg`, `cwebp`), image/document/data/media conversion, resize, metadata removal, image optimisation. Output never overwrites the source.
-
-## v1.4.0: Power User Toolkit
-
-Custom templates, project scaffolds, reusable workflows, settings import and export.
+- Trash with undo (restore from the Trash needs Finder scripting)
+- Watch-folder automations that run a workflow on new files
+- Per-template default folders
+- PDF tools (merge, split, compress) with PDFKit through JXA
+- Localisation

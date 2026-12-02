@@ -3,6 +3,7 @@ import { usePromise } from "@raycast/utils";
 import { basename } from "node:path";
 import { useMemo } from "react";
 import { templateIcon } from "./components/icons";
+import { useUserTemplates } from "./hooks/useUserTemplates";
 import { type Detection, detectClipboard, KIND_LABELS, suggestBaseName } from "./lib/clipboard/detect";
 import { readClipboard } from "./lib/clipboard/read";
 import { saveClipboard } from "./lib/clipboard/save";
@@ -45,9 +46,10 @@ async function load(defaultFolder: string) {
 
 export default function Command() {
   const prefs = useMemo(getPrefs, []);
+  const user = useUserTemplates();
   const templates = useMemo(
-    () => allTemplates(prefs.customExtensions).filter((t) => t.id !== "empty"),
-    [prefs.customExtensions],
+    () => allTemplates(prefs.customExtensions, user.templates).filter((t) => t.id !== "empty"),
+    [prefs.customExtensions, user.templates],
   );
   const { data, isLoading, error, revalidate } = usePromise(load, [prefs.defaultFolder]);
 

@@ -5,6 +5,7 @@ import { CreateForm } from "./components/CreateForm";
 import { templateIcon } from "./components/icons";
 import { useTargetFolder } from "./hooks/useTargetFolder";
 import { useTypeUsage } from "./hooks/useTypeUsage";
+import { useUserTemplates } from "./hooks/useUserTemplates";
 import { performCreate } from "./lib/create-flow";
 import { describeError, isFileKitError } from "./lib/errors";
 import { showFailure } from "./lib/feedback";
@@ -16,7 +17,11 @@ import { CATEGORY_ORDER, type FileTemplate } from "./lib/templates/types";
 
 export default function Command() {
   const prefs = useMemo(getPrefs, []);
-  const templates = useMemo(() => allTemplates(prefs.customExtensions), [prefs.customExtensions]);
+  const user = useUserTemplates();
+  const templates = useMemo(
+    () => allTemplates(prefs.customExtensions, user.templates),
+    [prefs.customExtensions, user.templates],
+  );
   const target = useTargetFolder(prefs.defaultFolder);
   const typeUsage = useTypeUsage();
   const [searchText, setSearchText] = useState("");
@@ -169,7 +174,7 @@ export default function Command() {
 
   return (
     <List
-      isLoading={target.isLoading || typeUsage.isLoading}
+      isLoading={target.isLoading || typeUsage.isLoading || user.isLoading}
       navigationTitle={navTitle}
       searchBarPlaceholder={`Search file types — creating in ${where}`}
       filtering

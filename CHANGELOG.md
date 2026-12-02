@@ -1,5 +1,22 @@
 # File Kit Changelog
 
+## [v1.4.0] - {PR_MERGE_DATE}
+
+### Added
+
+- Manage File Templates: your own file types with starter content, category, exact filename or extension, and an executable option. They appear in New File, Quick New File and New File from Clipboard as…
+- Create Project from built-in templates (Node.js + TypeScript, Python package, static website, Go module, shell script tool, notes folder) or your own, with optional `git init`
+- Save a text file as a file template, or a folder as a project template, from File Actions
+- Manage Workflows and Run Workflow: reusable chains of convert, rename, compress, copy and move steps, also listed in File Actions. Each step is recorded separately, so Undo walks back one step at a time
+- Import & Export Settings for templates, project templates, workflows, favorite folders and favorite file types
+
+### Notes
+
+- Project folders are always new. If anything fails, the half-made folder is removed.
+- Project templates saved from a folder leave out .git, node_modules, build output, symlinks, binary files and files over 1 MB.
+- Workflows remove in-between files they made and used, unless you turn that off or the file changed.
+- Imported files are validated entry by entry, exactly like stored data. Raycast preferences aren't part of the export.
+
 ## [v1.3.0] - {PR_MERGE_DATE}
 
 ### Added

@@ -392,8 +392,10 @@ export function customTemplates(
   return result;
 }
 
-export function allTemplates(customExtensions?: string): FileTemplate[] {
-  return [...BUILT_IN_TEMPLATES, ...customTemplates(customExtensions)];
+/** Built-in templates, then the user's own templates, then empty types from the Extra File Types preference. */
+export function allTemplates(customExtensions?: string, userTemplates: readonly FileTemplate[] = []): FileTemplate[] {
+  const base = [...BUILT_IN_TEMPLATES, ...userTemplates];
+  return [...base, ...customTemplates(customExtensions, base)];
 }
 
 export function findTemplate(templates: readonly FileTemplate[], id: string): FileTemplate | undefined {

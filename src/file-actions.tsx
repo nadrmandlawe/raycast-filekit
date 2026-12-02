@@ -23,6 +23,8 @@ import { showFailure } from "./lib/feedback";
 import { getPrefs } from "./lib/prefs";
 import { raycastStorage } from "./lib/storage/kv";
 import { createCutStore } from "./lib/actions/cut";
+import { runWorkflowOnSelection } from "./lib/actions/workflow-flows";
+import { createWorkflowStore, describeStep } from "./lib/workflows/engine";
 
 const onlyFiles = (i: SelectionInfo) => i.folders === 0;
 const single = (i: SelectionInfo) => i.paths.length === 1;
@@ -158,6 +160,7 @@ function Actions({ paths }: { paths: string[] }) {
   const prefs = useMemo(getPrefs, []);
   const info = usePromise(inspect, [paths]);
   const cut = usePromise(() => createCutStore(raycastStorage).read());
+  const workflows = usePromise(() => createWorkflowStore(raycastStorage).read());
   const all = [...BASE_ACTIONS, ...extraFileActions()];
   const sel = info.data;
   const visible = sel ? all.filter((a) => !a.applies || a.applies(sel)) : [];
@@ -210,6 +213,28 @@ function Actions({ paths }: { paths: string[] }) {
             ))}
         </List.Section>
       ))}
+      {(workflows.data?.length ?? 0) > 0 && (
+        <List.Section title="Workflows">
+          {workflows.data?.map((w) => (
+            <List.Item
+              key={w.id}
+              title={w.name}
+              subtitle={w.steps.map(describeStep).join(" → ")}
+              icon={Icon.List}
+              keywords={["workflow"]}
+              actions={
+                <ActionPanel>
+                  <Action
+                    title={`Run ${w.name}`}
+                    icon={Icon.Play}
+                    onAction={() => runWorkflowOnSelection(paths, w, prefs).catch(showFailure)}
+                  />
+                </ActionPanel>
+              }
+            />
+          ))}
+        </List.Section>
+      )}
     </List>
   );
 }

@@ -108,6 +108,16 @@ declare namespace Preferences {
   export type RemoveImageMetadata = ExtensionPreferences & {}
   /** Preferences accessible in the `optimize-images` command */
   export type OptimizeImages = ExtensionPreferences & {}
+  /** Preferences accessible in the `manage-templates` command */
+  export type ManageTemplates = ExtensionPreferences & {}
+  /** Preferences accessible in the `create-project` command */
+  export type CreateProject = ExtensionPreferences & {}
+  /** Preferences accessible in the `manage-workflows` command */
+  export type ManageWorkflows = ExtensionPreferences & {}
+  /** Preferences accessible in the `run-workflow` command */
+  export type RunWorkflow = ExtensionPreferences & {}
+  /** Preferences accessible in the `import-export-settings` command */
+  export type ImportExportSettings = ExtensionPreferences & {}
 }
 
 declare namespace Arguments {
@@ -180,5 +190,15 @@ declare namespace Arguments {
   export type RemoveImageMetadata = {}
   /** Arguments passed to the `optimize-images` command */
   export type OptimizeImages = {}
+  /** Arguments passed to the `manage-templates` command */
+  export type ManageTemplates = {}
+  /** Arguments passed to the `create-project` command */
+  export type CreateProject = {}
+  /** Arguments passed to the `manage-workflows` command */
+  export type ManageWorkflows = {}
+  /** Arguments passed to the `run-workflow` command */
+  export type RunWorkflow = {}
+  /** Arguments passed to the `import-export-settings` command */
+  export type ImportExportSettings = {}
 }
 
