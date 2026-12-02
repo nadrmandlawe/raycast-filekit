@@ -1,4 +1,4 @@
-import { execFile } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
 import { isAbsolute } from "node:path";
 import { FileKitError } from "../errors";
 
@@ -70,4 +70,77 @@ export const OSASCRIPT = "/usr/bin/osascript";
 /** Runs AppleScript. Values go in as `argv` (read with `on run argv`), never spliced into the source. */
 export function runAppleScript(source: string, argv: readonly string[] = [], options: RunOptions = {}) {
   return runFile(OSASCRIPT, ["-e", source, ...argv], { timeoutMs: 10_000, ...options }).then((r) => r.stdout.trim());
+}
+
+export interface SpawnOptions {
+  timeoutMs?: number;
+  signal?: AbortSignal;
+  cwd?: string;
+  /** Called with each complete stdout line. */
+  onLine?: (line: string) => void;
+}
+
+/** Like runFile, but streams stdout line by line (for progress) and keeps only the last 64 KB of stderr. */
+export function spawnFile(
+  file: string,
+  args: readonly string[],
+  options: SpawnOptions = {},
+): Promise<{ stderr: string }> {
+  if (!isAbsolute(file)) {
+    return Promise.reject(new Error(`spawnFile needs an absolute path, got ${file}`));
+  }
+  return new Promise((resolve, reject) => {
+    const child = spawn(file, args, { cwd: options.cwd, stdio: ["ignore", "pipe", "pipe"] });
+    let stderr = "";
+    let buffer = "";
+    let settled = false;
+    const finish = (error?: Error) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      options.signal?.removeEventListener("abort", onAbort);
+      if (error) reject(error);
+      else resolve({ stderr });
+    };
+    const onAbort = () => {
+      child.kill("SIGTERM");
+      finish(new FileKitError("aborted", "Cancelled"));
+    };
+    const timeout = options.timeoutMs ?? 60 * 60 * 1000;
+    const timer = setTimeout(() => {
+      child.kill("SIGTERM");
+      finish(new FileKitError("timeout", `${file} took longer than ${Math.round(timeout / 1000)} s`));
+    }, timeout);
+    if (options.signal?.aborted) {
+      onAbort();
+      return;
+    }
+    options.signal?.addEventListener("abort", onAbort);
+    child.stdout.setEncoding("utf8");
+    child.stdout.on("data", (chunk: string) => {
+      buffer += chunk;
+      let index = buffer.indexOf("\n");
+      while (index >= 0) {
+        options.onLine?.(buffer.slice(0, index));
+        buffer = buffer.slice(index + 1);
+        index = buffer.indexOf("\n");
+      }
+    });
+    child.stderr.setEncoding("utf8");
+    child.stderr.on("data", (chunk: string) => {
+      stderr = (stderr + chunk).slice(-65536);
+    });
+    child.on("error", (error) => finish(error));
+    child.on("close", (code) => {
+      if (code === 0) finish();
+      else
+        finish(
+          new CommandError(
+            stderr.trim().split("\n").slice(-3).join(" ") || `${file} exited with ${code}`,
+            code,
+            stderr,
+          ),
+        );
+    });
+  });
 }

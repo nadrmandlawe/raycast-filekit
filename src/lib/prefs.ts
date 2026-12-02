@@ -24,6 +24,7 @@ interface RawPreferences {
   customExtensions?: string;
   extraExecutablePaths?: string;
   maxExtractGB?: string;
+  imageQuality?: string;
 }
 
 export interface Preferences {
@@ -43,6 +44,8 @@ export interface Preferences {
   customExtensions: string;
   executablePaths: string[];
   maxExtractBytes: number;
+  /** 1–100 for lossy image, audio and WebP output. */
+  quality: number;
 }
 
 const AFTER_CREATE = new Set(["reveal", "open", "both", "none"]);
@@ -71,6 +74,7 @@ export function getPrefs(): Preferences {
     maxHistory: clampHistory(Number.parseInt(raw.maxHistory ?? "100", 10)),
     customExtensions: raw.customExtensions ?? "",
     executablePaths: searchPaths(parseExtraPaths(raw.extraExecutablePaths)),
+    quality: Math.min(100, Math.max(1, Number.parseInt(raw.imageQuality ?? "80", 10) || 80)),
     maxExtractBytes: clampExtractGB(Number.parseFloat(raw.maxExtractGB ?? "10")) * 1024 ** 3,
   };
 }

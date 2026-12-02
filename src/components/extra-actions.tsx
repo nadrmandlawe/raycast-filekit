@@ -1,5 +1,7 @@
 import { Icon } from "@raycast/api";
 import { compressSelection, extractSelection, isArchive } from "../lib/actions/archive-flows";
+import { runImageTool } from "../lib/actions/convert-flows";
+import { ConvertList } from "./ConvertList";
 import { BatchRenameForm } from "./BatchRenameForm";
 import { ChecksumList } from "./ChecksumList";
 import type { FileAction } from "./file-action-types";
@@ -32,6 +34,33 @@ export function extraFileActions(): FileAction[] {
       keywords: ["unzip", "untar", "decompress"],
       applies: (i) => i.paths.some(isArchive),
       run: (p, prefs) => extractSelection(p, prefs),
+    },
+    {
+      id: "convert",
+      section: "Convert & Compress",
+      title: "Convert…",
+      icon: Icon.Switch,
+      keywords: ["format", "png", "jpg", "pdf", "docx", "markdown", "yaml", "csv", "mp4", "mp3", "resize"],
+      applies: (i) => i.folders === 0,
+      view: (p, prefs) => <ConvertList paths={p} prefs={prefs} />,
+    },
+    {
+      id: "strip-metadata",
+      section: "Convert & Compress",
+      title: "Remove Image Metadata",
+      icon: Icon.EyeDisabled,
+      keywords: ["exif", "gps", "privacy"],
+      applies: (i) => i.folders === 0,
+      run: (p, prefs) => runImageTool(p, prefs, "image:strip-metadata"),
+    },
+    {
+      id: "optimize",
+      section: "Convert & Compress",
+      title: "Optimize Images",
+      icon: Icon.Gauge,
+      keywords: ["compress", "smaller", "jpeg"],
+      applies: (i) => i.folders === 0,
+      run: (p, prefs) => runImageTool(p, prefs, "image:optimize"),
     },
     {
       id: "info",

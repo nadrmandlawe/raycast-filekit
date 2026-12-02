@@ -16,7 +16,7 @@ interface Check {
   level: Level;
   detail: string;
   hint?: string;
-  group: "Core" | "Optional Tools" | "Apps";
+  group: "Core" | "Tools" | "Apps";
 }
 
 const LEVEL_ICON: Record<Level, List.Item.Props["icon"]> = {
@@ -27,11 +27,16 @@ const LEVEL_ICON: Record<Level, List.Item.Props["icon"]> = {
 };
 
 const OPTIONAL_TOOLS: { name: string; purpose: string }[] = [
-  { name: "ditto", purpose: "Zip and extract (v1.2)" },
-  { name: "sips", purpose: "Image conversion (v1.3)" },
-  { name: "textutil", purpose: "Document conversion (v1.3)" },
-  { name: "ffmpeg", purpose: "Audio and video conversion (v1.3)" },
-  { name: "cwebp", purpose: "WebP output (v1.3)" },
+  { name: "ditto", purpose: "Zip and extract (built in)" },
+  { name: "tar", purpose: "Tar archives (built in)" },
+  { name: "sips", purpose: "Image conversion and resizing (built in)" },
+  { name: "textutil", purpose: "Word, RTF and HTML conversion (built in)" },
+  { name: "avconvert", purpose: "Video conversion (built in)" },
+  { name: "afconvert", purpose: "Audio conversion (built in)" },
+  { name: "ffmpeg", purpose: "More audio and video formats, GIF, MP3 (optional)" },
+  { name: "ffprobe", purpose: "Progress for ffmpeg conversions (optional)" },
+  { name: "cwebp", purpose: "WebP output (optional)" },
+  { name: "dwebp", purpose: "WebP input without sips (optional)" },
 ];
 
 async function runChecks(prefs: Preferences): Promise<Check[]> {
@@ -122,10 +127,10 @@ async function runChecks(prefs: Preferences): Promise<Check[]> {
     checks.push({
       id: `tool-${tool.name}`,
       title: tool.name,
-      level: path ? "ok" : "info",
+      level: path ? "ok" : tool.purpose.includes("built in") ? "warn" : "info",
       detail: path ?? "Not installed",
       hint: tool.purpose,
-      group: "Optional Tools",
+      group: "Tools",
     });
   }
 
@@ -134,6 +139,13 @@ async function runChecks(prefs: Preferences): Promise<Check[]> {
     title: "Editor",
     level: "info",
     detail: prefs.defaultEditor ? prefs.defaultEditor.name : "System default",
+    group: "Apps",
+  });
+  checks.push({
+    id: "terminal",
+    title: "Terminal",
+    level: "info",
+    detail: prefs.preferredTerminal ? prefs.preferredTerminal.name : "Terminal",
     group: "Apps",
   });
 
@@ -155,7 +167,7 @@ export default function Command() {
   const prefs = useMemo(getPrefs, []);
   const { data, isLoading, revalidate } = usePromise(runChecks, [prefs]);
   const checks = data ?? [];
-  const groups: Check["group"][] = ["Core", "Optional Tools", "Apps"];
+  const groups: Check["group"][] = ["Core", "Tools", "Apps"];
 
   const actions = (
     <ActionPanel>
@@ -176,7 +188,7 @@ export default function Command() {
         <List.Section
           key={group}
           title={group}
-          subtitle={group === "Optional Tools" ? "Not needed for creating files" : undefined}
+          subtitle={group === "Tools" ? "Optional tools only add formats" : undefined}
         >
           {checks
             .filter((c) => c.group === group)

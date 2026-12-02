@@ -1,5 +1,25 @@
 # File Kit Changelog
 
+## [v1.3.0] - {PR_MERGE_DATE}
+
+### Added
+
+- Convert Files: one list of every conversion the selected files have in common, grouped into Image, Image Tools, Document, Data, Video and Audio
+- Images (sips): PNG, JPEG, HEIC, AVIF, TIFF, GIF, BMP and PDF; WebP output with cwebp
+- Resize Images, Remove Image Metadata (GPS, camera, EXIF, IPTC, XMP) and Optimize Images (JPEG, HEIC, AVIF)
+- Documents: Markdown → HTML, Word or RTF; Word, RTF, ODT and HTML → Markdown; textutil conversions between Word, RTF, ODT, HTML and text
+- Data: JSON ↔ YAML, CSV/TSV ↔ JSON, CSV ↔ TSV
+- Video with avconvert (built in): MP4, HEVC, 1080p, 720p, extract audio. Audio with afconvert (built in): M4A, WAV, AIFF, FLAC
+- With ffmpeg installed: MKV, AVI, WebM and other inputs, WebM and animated GIF output, MP3 and Opus, with a progress percentage
+- Image Quality preference
+- Conversions show progress and can be cancelled. Their outputs are recorded for Undo
+
+### Notes
+
+- Available conversions come from the tools on this Mac (`sips --formats` and executable lookup), not a fixed list. No external tool is required; ffmpeg and cwebp only add formats.
+- Output is written to a hidden temp file and then published next to the source under a free name. The source is never changed.
+- Metadata removal re-encodes the pixels with ImageIO and keeps only the orientation. Word conversion keeps structure but not every formatting detail.
+
 ## [v1.2.0] - {PR_MERGE_DATE}
 
 ### Added

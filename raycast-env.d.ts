@@ -39,7 +39,9 @@ type ExtensionPreferences = {
   /** Extra Tool Folders - Colon-separated folders to search for command-line tools */
   "extraExecutablePaths"?: string,
   /** Extract Size Limit (GB) - Archives that would expand beyond this are refused */
-  "maxExtractGB": string
+  "maxExtractGB": string,
+  /** Image Quality - 1–100, used for JPEG, HEIC, AVIF, WebP and Optimize */
+  "imageQuality": string
 }
 
 /** Preferences accessible in all the extension's commands */
@@ -98,6 +100,14 @@ declare namespace Preferences {
   export type Checksum = ExtensionPreferences & {}
   /** Preferences accessible in the `operation-history` command */
   export type OperationHistory = ExtensionPreferences & {}
+  /** Preferences accessible in the `convert-files` command */
+  export type ConvertFiles = ExtensionPreferences & {}
+  /** Preferences accessible in the `resize-images` command */
+  export type ResizeImages = ExtensionPreferences & {}
+  /** Preferences accessible in the `remove-image-metadata` command */
+  export type RemoveImageMetadata = ExtensionPreferences & {}
+  /** Preferences accessible in the `optimize-images` command */
+  export type OptimizeImages = ExtensionPreferences & {}
 }
 
 declare namespace Arguments {
@@ -162,5 +172,13 @@ declare namespace Arguments {
   export type Checksum = {}
   /** Arguments passed to the `operation-history` command */
   export type OperationHistory = {}
+  /** Arguments passed to the `convert-files` command */
+  export type ConvertFiles = {}
+  /** Arguments passed to the `resize-images` command */
+  export type ResizeImages = {}
+  /** Arguments passed to the `remove-image-metadata` command */
+  export type RemoveImageMetadata = {}
+  /** Arguments passed to the `optimize-images` command */
+  export type OptimizeImages = {}
 }
 
