@@ -1,6 +1,6 @@
 # FileKit Changelog
 
-## [v1.5.0] - {PR_MERGE_DATE}
+## [v1.4.2] - {PR_MERGE_DATE}
 
 ### Changed
 
