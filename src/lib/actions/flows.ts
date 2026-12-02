@@ -137,7 +137,7 @@ export async function pasteHere(destDir: string, prefs: Preferences) {
   const store = createCutStore(raycastStorage);
   const cut = await store.read();
   if (!cut) {
-    await showHUD("Nothing to paste. Cut files with File Kit first");
+    await showHUD("Nothing to paste. Cut files with FileKit first");
     return;
   }
   const toast = await showToast({ style: Toast.Style.Animated, title: `Moving ${plural(cut.items.length, "item")}…` });
@@ -209,7 +209,7 @@ export async function openInTerminal(paths: string[], prefs: Preferences) {
   const dir = await folderOf(paths[0]);
   const { app, source } = await resolveTerminal(prefs);
   await runFile(OPEN, terminalOpenArgs(app, dir));
-  const hint = source === "default" ? " (set a Terminal in File Kit preferences to change)" : "";
+  const hint = source === "default" ? " (set a Terminal in FileKit preferences to change)" : "";
   await showHUD(`Opened ${basename(dir) || "/"} in ${app.name}${hint}`);
 }
 
@@ -225,7 +225,7 @@ export async function openInEditor(paths: string[], prefs: Preferences) {
       throw new FileKitError(
         "not-supported",
         "Choose a Code Editor to open folders",
-        "File Kit preferences → Code Editor.",
+        "FileKit preferences → Code Editor.",
       );
     }
   }
@@ -247,7 +247,7 @@ export async function openInGitClient(paths: string[], prefs: Preferences) {
   }
   const { app } = await resolveGitClient(prefs);
   if (!app) {
-    throw new FileKitError("not-supported", "No git client found", "Choose one in File Kit preferences → Git Client.");
+    throw new FileKitError("not-supported", "No git client found", "Choose one in FileKit preferences → Git Client.");
   }
   await runFile(OPEN, ["-a", app.path, root]);
   await showHUD(`Opened ${basename(root)} in ${app.name}`);

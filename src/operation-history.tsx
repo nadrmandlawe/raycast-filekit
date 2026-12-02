@@ -16,17 +16,17 @@ const STATUS: Record<OperationStatus, { text: string; color: Color }> = {
   pending: { text: "Pending", color: Color.Yellow },
 };
 
-const TYPE_ICON: Record<FileOperation["type"], Icon> = {
-  "create-file": Icon.NewDocument,
-  "create-folder": Icon.NewFolder,
-  copy: Icon.CopyClipboard,
-  duplicate: Icon.Duplicate,
-  compress: Icon.Box,
-  extract: Icon.Box,
-  convert: Icon.Switch,
-  scaffold: Icon.Hammer,
-  move: Icon.ArrowRight,
-  rename: Icon.Pencil,
+const TYPE_ICON: Record<FileOperation["type"], string> = {
+  "create-file": "new-file.png",
+  "create-folder": "new-folder.png",
+  copy: "copy-to.png",
+  duplicate: "duplicate-files.png",
+  compress: "compress-files.png",
+  extract: "extract-archive.png",
+  convert: "convert-files.png",
+  scaffold: "create-project.png",
+  move: "move-to.png",
+  rename: "batch-rename.png",
 };
 
 function ago(timestamp: number): string {
@@ -78,7 +78,7 @@ export default function Command() {
 
   const ops = data ?? [];
   return (
-    <List isLoading={isLoading} navigationTitle="File Kit History" isShowingDetail={ops.length > 0}>
+    <List isLoading={isLoading} navigationTitle="FileKit History" isShowingDetail={ops.length > 0}>
       <List.EmptyView
         icon={Icon.Clock}
         title={prefs.operationHistory ? "No operations yet" : "Operation history is off"}

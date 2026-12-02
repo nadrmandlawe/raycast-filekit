@@ -155,7 +155,7 @@ function RenameForm({ paths, prefs }: { paths: string[]; prefs: Preferences }) {
         });
         return;
       }
-      await showHUD(`Renamed ${plural(result.done.length, "item")}. Undo with “Undo Last File Kit Operation”`);
+      await showHUD(`Renamed ${plural(result.done.length, "item")}. Undo with “Undo Last FileKit Operation”`);
     } catch (error) {
       await toast.hide();
       await showFailure(error);

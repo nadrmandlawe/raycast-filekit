@@ -32,7 +32,7 @@ type ExtensionPreferences = {
   "showFavorites": boolean,
   /** undefined - Show the Recently Used section */
   "showRecents": boolean,
-  /** When a Name Exists - File Kit never overwrites silently */
+  /** When a Name Exists - FileKit never overwrites silently */
   "conflictPolicy": "keep-both" | "skip" | "ask" | "replace",
   /** Safety - Ask before moving anything to the Trash */
   "confirmDestructive": boolean,

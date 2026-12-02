@@ -1,6 +1,6 @@
 # Architecture
 
-File Kit keeps Raycast APIs at the edges. Everything under `src/lib/` except the adapters listed below is plain Node and is tested with Vitest against real temporary folders and the real macOS tools.
+FileKit keeps Raycast APIs at the edges. Everything under `src/lib/` except the adapters listed below is plain Node and is tested with Vitest against real temporary folders and the real macOS tools.
 
 ```
 src/<command>.ts(x)        One entry point per command in package.json (35)
@@ -28,7 +28,7 @@ src/lib/
 ## Invariants
 
 - **Never check-then-write.** Every new item goes through `createExclusive`, which claims the path with `open(..., "wx")`, `mkdir` or `COPYFILE_EXCL` and retries `name N` on `EEXIST`. Moves claim the target with a placeholder and rename onto it (`renameNoReplace`).
-- **Never delete permanently what isn't ours.** Replace and undo use the Trash. Only File Kit's own temp files, placeholders and verified intermediates are removed with `rm`.
+- **Never delete permanently what isn't ours.** Replace and undo use the Trash. Only FileKit's own temp files, placeholders and verified intermediates are removed with `rm`.
 - **Never interpolate into a shell.** Subprocesses use `execFile`/`spawn` with absolute paths and argument arrays. AppleScript and JXA get values through `argv`. ffmpeg inputs are prefixed with `file:`.
 - **Never journal contents.** Operation items hold paths and a `Fingerprint`.
 - **Persisted data is versioned and validated.** `createVersionedStore` validates on read, migrates older versions, rejects prototype-polluting keys and serialises writes. Imports go through the same validators.

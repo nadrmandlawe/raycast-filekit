@@ -12,7 +12,7 @@ import type { Workflow } from "../workflows/types";
 export const BUNDLE_LIMIT_BYTES = 10 * 1024 * 1024;
 
 export interface SettingsBundle {
-  app: "file-kit";
+  app: "filekit";
   format: 1;
   exportedAt: string;
   templates: FileTemplate[];
@@ -25,7 +25,7 @@ export interface SettingsBundle {
 export type BundleParts = Omit<SettingsBundle, "app" | "format" | "exportedAt">;
 
 export function serializeBundle(parts: BundleParts, now: Date = new Date()): string {
-  const bundle: SettingsBundle = { app: "file-kit", format: 1, exportedAt: now.toISOString(), ...parts };
+  const bundle: SettingsBundle = { app: "filekit", format: 1, exportedAt: now.toISOString(), ...parts };
   return `${JSON.stringify(bundle, null, 2)}\n`;
 }
 
@@ -50,10 +50,10 @@ export function parseBundle(text: string): ParsedBundle {
   try {
     raw = JSON.parse(text);
   } catch {
-    throw new FileKitError("not-supported", "This isn't a File Kit settings file", "It isn't valid JSON.");
+    throw new FileKitError("not-supported", "This isn't a FileKit settings file", "It isn't valid JSON.");
   }
-  if (!isRecord(raw) || raw.app !== "file-kit" || raw.format !== 1) {
-    throw new FileKitError("not-supported", "This isn't a File Kit settings file");
+  if (!isRecord(raw) || (raw.app !== "filekit" && raw.app !== "file-kit") || raw.format !== 1) {
+    throw new FileKitError("not-supported", "This isn't a FileKit settings file");
   }
   if (hasDangerousKey(raw)) {
     throw new FileKitError("not-supported", "The settings file contains unsafe keys");

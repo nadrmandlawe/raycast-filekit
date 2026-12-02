@@ -1,4 +1,4 @@
-import { Action, ActionPanel, Color, Icon, List } from "@raycast/api";
+import { Action, ActionPanel, Icon, List } from "@raycast/api";
 import { usePromise } from "@raycast/utils";
 import { lstat } from "node:fs/promises";
 import { basename, dirname } from "node:path";
@@ -172,6 +172,37 @@ const BASE_ACTIONS: FileAction[] = [
   },
 ];
 
+/** File Actions reuse the command icons, so the same action looks the same everywhere. */
+const ASSET_ICON: Record<string, string> = {
+  "copy-path": "copy-path.png",
+  "copy-quoted": "copy-path.png",
+  "copy-relative": "copy-relative-path.png",
+  "copy-tilde": "copy-relative-path.png",
+  "copy-name": "copy-filename.png",
+  "copy-stem": "copy-filename.png",
+  "copy-parent": "copy-path.png",
+  "copy-contents": "copy-file-contents.png",
+  cut: "cut-files.png",
+  rename: "batch-rename.png",
+  "batch-rename": "batch-rename.png",
+  duplicate: "duplicate-files.png",
+  "copy-to": "copy-to.png",
+  "move-to": "move-to.png",
+  compress: "compress-files.png",
+  extract: "extract-archive.png",
+  convert: "convert-files.png",
+  "strip-metadata": "remove-image-metadata.png",
+  optimize: "optimize-images.png",
+  terminal: "open-in-terminal.png",
+  editor: "open-in-editor.png",
+  "image-editor": "resize-images.png",
+  "git-client": "open-in-git-client.png",
+  info: "file-info.png",
+  checksum: "checksum.png",
+  "save-template": "manage-templates.png",
+  "save-scaffold": "create-project.png",
+};
+
 const SECTIONS: FileAction["section"][] = ["Clipboard", "File Management", "Convert & Compress", "Developer Tools"];
 
 async function inspect(paths: string[]): Promise<SelectionInfo> {
@@ -208,11 +239,11 @@ function Actions({ paths, usedFolder }: { paths: string[]; usedFolder: boolean }
       }
     >
       {cut.data && (
-        <List.Section title="File Kit Clipboard">
+        <List.Section title="FileKit Clipboard">
           <List.Item
             title={`Paste ${cut.data.items.length === 1 ? basename(cut.data.items[0].path) : `${cut.data.items.length} Cut Items`} Here`}
             subtitle={`into ${basename(pasteDir)}`}
-            icon={{ source: Icon.Clipboard, tintColor: Color.Orange }}
+            icon="paste-here.png"
             actions={
               <ActionPanel>
                 <Action
@@ -233,7 +264,7 @@ function Actions({ paths, usedFolder }: { paths: string[]; usedFolder: boolean }
               <List.Item
                 key={a.id}
                 title={a.title}
-                icon={a.icon}
+                icon={ASSET_ICON[a.id] ?? a.icon}
                 keywords={a.keywords}
                 actions={
                   <ActionPanel>
@@ -258,7 +289,7 @@ function Actions({ paths, usedFolder }: { paths: string[]; usedFolder: boolean }
               key={w.id}
               title={w.name}
               subtitle={w.steps.map(describeStep).join(" → ")}
-              icon={Icon.List}
+              icon="run-workflow.png"
               keywords={["workflow"]}
               actions={
                 <ActionPanel>

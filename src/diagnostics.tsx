@@ -166,7 +166,7 @@ async function runChecks(prefs: Preferences): Promise<Check[]> {
       title,
       level: "info",
       detail: describeResolved(resolved, fallback),
-      hint: resolved.source === "preference" ? "Set in preferences" : "Choose one in File Kit preferences",
+      hint: resolved.source === "preference" ? "Set in preferences" : "Choose one in FileKit preferences",
       group: "Apps",
     });
   }
@@ -178,7 +178,7 @@ function report(checks: Check[]): string {
   const mark: Record<Level, string> = { ok: "✓", warn: "!", fail: "✗", info: "·" };
   const lines = checks.map((c) => `${mark[c.level]} ${c.title}: ${c.detail}${c.hint ? ` (${c.hint})` : ""}`);
   return [
-    `File Kit diagnostics — ${new Date().toISOString()}`,
+    `FileKit diagnostics — ${new Date().toISOString()}`,
     `Darwin ${release()} ${process.arch}`,
     "",
     ...lines,
@@ -206,7 +206,7 @@ export default function Command() {
   );
 
   return (
-    <List isLoading={isLoading} navigationTitle="File Kit Diagnostics">
+    <List isLoading={isLoading} navigationTitle="FileKit Diagnostics">
       {groups.map((group) => (
         <List.Section
           key={group}
@@ -215,7 +215,7 @@ export default function Command() {
             group === "Tools"
               ? "Optional tools only add formats"
               : group === "Apps"
-                ? "Change in Raycast Settings → Extensions → File Kit"
+                ? "Change in Raycast Settings → Extensions → FileKit"
                 : undefined
           }
         >

@@ -34,7 +34,7 @@ import { readAllSettings, writeAllSettings } from "./lib/settings/stores";
 async function applyImport(text: string, mode: ImportMode) {
   const parsed = parseBundle(text);
   const ok = await confirmAlert({
-    title: mode === "replace" ? "Replace your File Kit settings?" : "Import File Kit settings?",
+    title: mode === "replace" ? "Replace your FileKit settings?" : "Import FileKit settings?",
     message: `${bundleSummary(parsed.parts)}${parsed.dropped > 0 ? `. ${parsed.dropped} invalid entries will be skipped` : ""}.${
       mode === "replace" ? " Your current templates, workflows and favorite folders will be replaced." : ""
     }`,
@@ -92,11 +92,11 @@ export default function Command() {
       const text = serializeBundle(await readAllSettings());
       const date = new Date().toISOString().slice(0, 10);
       const result = await createFile(
-        { dir: join(homedir(), "Downloads"), name: `File Kit Settings ${date}.json`, content: text },
+        { dir: join(homedir(), "Downloads"), name: `FileKit Settings ${date}.json`, content: text },
         { ...conflictHandlers(prefs), policy: "keep-both" },
       );
       await showInFinder(result.path);
-      await showHUD("Exported File Kit settings to Downloads");
+      await showHUD("Exported FileKit settings to Downloads");
     } catch (error) {
       await showFailure(error, "Couldn't export");
     }
@@ -104,7 +104,7 @@ export default function Command() {
 
   async function exportToClipboard() {
     await Clipboard.copy(serializeBundle(await readAllSettings()));
-    await showHUD("Copied File Kit settings");
+    await showHUD("Copied FileKit settings");
   }
 
   async function importFromClipboard() {

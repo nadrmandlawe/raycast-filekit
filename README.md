@@ -1,10 +1,10 @@
-# File Kit
+# FileKit
 
-![File Kit icon](assets/icon.png)
+![FileKit icon](assets/icon@dark.png)
 
 **Your everyday file operations, one keystroke away.**
 
-File Kit is a keyboard-first file toolkit for Raycast. Create files from templates or the clipboard, act on your Finder selection, rename in bulk, zip and extract safely, convert between formats, scaffold projects and chain it all into workflows, without leaving the keyboard.
+FileKit is a keyboard-first file toolkit for Raycast. Create files from templates or the clipboard, act on your Finder selection, rename in bulk, zip and extract safely, convert between formats, scaffold projects and chain it all into workflows, without leaving the keyboard.
 
 Everything runs on your Mac. Nothing is ever overwritten silently, and core features need no extra installs.
 
@@ -31,7 +31,7 @@ Give any no-view command a hotkey in Raycast for one-keystroke use.
 | File Actions                                          | Every action below in one searchable list, plus your workflows.                                                                  |
 | Copy Path / Relative Path / Filename                  | Relative paths start at the git project root.                                                                                    |
 | Copy File Contents                                    | Text files, joined with a header line when there are several.                                                                    |
-| Cut Files, Paste Here                                 | File Kit's own cut list, separate from the system clipboard.                                                                     |
+| Cut Files, Paste Here                                 | FileKit's own cut list, separate from the system clipboard.                                                                      |
 | Duplicate Files                                       | Finder-style "copy" names.                                                                                                       |
 | Copy to…, Move to…                                    | Favorite, open, recent and standard folders, or type a path.                                                                     |
 | Batch Rename                                          | Find and replace (or regex), templates with counters, dates and folder names, case, prefix and suffix, extensions. Live preview. |
@@ -44,17 +44,17 @@ Give any no-view command a hotkey in Raycast for one-keystroke use.
 
 ### Manage
 
-| Command                      | What it does                                                                     |
-| ---------------------------- | -------------------------------------------------------------------------------- |
-| Undo Last File Kit Operation | Undoes the last create, copy, move, rename, archive or conversion, if unchanged. |
-| File Kit History             | Recent operations, each with Undo.                                               |
-| Manage Favorite Folders      | Folders shown first in Copy to and Move to.                                      |
-| Import & Export Settings     | Back up or move your templates, workflows and favorite folders.                  |
-| File Kit Diagnostics         | Checks Finder permission, folders, storage and tools. Copy a report.             |
+| Command                     | What it does                                                                     |
+| --------------------------- | -------------------------------------------------------------------------------- |
+| Undo Last FileKit Operation | Undoes the last create, copy, move, rename, archive or conversion, if unchanged. |
+| FileKit History             | Recent operations, each with Undo.                                               |
+| Manage Favorite Folders     | Folders shown first in Copy to and Move to.                                      |
+| Import & Export Settings    | Back up or move your templates, workflows and favorite folders.                  |
+| FileKit Diagnostics         | Checks Finder permission, folders, storage and tools. Copy a report.             |
 
 ## Default apps
 
-In **Raycast Settings → Extensions → File Kit**, choose your Terminal, Code Editor, Text & Markdown Editor, Image Editor and Git Client. Left empty, File Kit picks an installed app it recognises (for example Ghostty, Cursor or Tower), and otherwise uses the macOS default. File Kit Diagnostics shows what each one resolves to.
+In **Raycast Settings → Extensions → FileKit**, choose your Terminal, Code Editor, Text & Markdown Editor, Image Editor and Git Client. Left empty, FileKit picks an installed app it recognises (for example Ghostty, Cursor or Tower), and otherwise uses the macOS default. FileKit Diagnostics shows what each one resolves to.
 
 New files open in the matching app when **After Creating** is set to Open: images in the Image Editor, text and Markdown in the Text Editor, everything else in the Code Editor.
 
@@ -70,19 +70,19 @@ Available conversions are worked out from the tools on your Mac, not a fixed lis
 | Video     | MP4, HEVC, 1080p, 720p, extract audio (avconvert)                                        | MKV, AVI, WebM input; WebM, GIF, MP3 output (ffmpeg) |
 | Audio     | M4A, WAV, AIFF, FLAC (afconvert)                                                         | MP3, Opus, OGG/WMA input (ffmpeg)                    |
 
-Install the optional tools with `brew install ffmpeg webp`. File Kit finds Homebrew tools even though Raycast doesn't use your shell's PATH.
+Install the optional tools with `brew install ffmpeg webp`. FileKit finds Homebrew tools even though Raycast doesn't use your shell's PATH.
 
 ## Where files go
 
 1. The front Finder window's folder.
 2. If no Finder window is open (or it shows Recents, AirDrop or a search), the **Default Folder** preference, which is the Desktop unless you set one. The UI marks this as "(default folder)".
 
-If Raycast isn't allowed to control Finder, or the folder is gone, read-only or on a disconnected disk, File Kit says so and does nothing. It doesn't silently write somewhere else. To allow Finder access: **System Settings → Privacy & Security → Automation → Raycast → Finder**.
+If Raycast isn't allowed to control Finder, or the folder is gone, read-only or on a disconnected disk, FileKit says so and does nothing. It doesn't silently write somewhere else. To allow Finder access: **System Settings → Privacy & Security → Automation → Raycast → Finder**.
 
 ## Safety
 
 - **No silent overwrites.** Every new name is claimed with an exclusive create. On a clash, **When a Name Exists** decides: Keep Both (`name 2.txt`, the default), Skip, Ask, or Replace (the old file goes to the Trash, after you confirm).
-- **Moves are careful.** Across disks, File Kit copies, verifies the copy, and only then removes the original. A folder can't be moved into itself. Cut items are checked to still be the same items before they're pasted.
+- **Moves are careful.** Across disks, FileKit copies, verifies the copy, and only then removes the original. A folder can't be moved into itself. Cut items are checked to still be the same items before they're pasted.
 - **Batch renames can't collide.** They run in two passes through temporary names, so swaps and case-only renames work.
 - **Archives are checked first.** Absolute or `..` paths, special files, links that point outside, and archives that would expand past the size limit are refused. Contents land in a hidden folder and appear only when complete.
 - **Conversions never touch the source.** Output goes to a hidden temp file and is then published under a free name.
@@ -95,6 +95,12 @@ If Raycast isn't allowed to control Finder, or the folder is gone, read-only or 
 Built-in file types: General (txt, md, rtf, csv, empty) · Programming (js, ts, jsx, tsx, py, java, c, cpp, go, rs, swift) · Web (html, css, scss, svg) · Config (json, yaml, toml, ini, xml, .env) · DevOps (Dockerfile, compose.yaml, main.tf, sh, Makefile) · Git (.gitignore, .gitattributes, .gitkeep) · Docs (README.md, CHANGELOG.md, LICENSE) · Database (sql).
 
 File templates can use `{{name}}`, `{{folder}}`, `{{date}}` and `{{year}}`. Project templates can use `{{project}}`, `{{slug}}`, `{{module}}`, `{{date}}` and `{{year}}`. Save any text file as a file template, or any folder as a project template, from File Actions.
+
+## Design
+
+Every command has its own icon, drawn for dark mode first with a matching light version: a flat graphite (or white) tile with a two-tone glyph in the command's color. Create is blue, clipboard is orange, organizing is green, archives are amber, images are pink, conversion and workflows are purple, history is indigo, and developer tools are teal or graphite. No gradients and no SF Symbols; all glyphs are drawn in `scripts/render-icons.swift`. Run `npm run icons` to regenerate them.
+
+![All FileKit icons in dark and light mode](media/icon-set.png)
 
 ## Development
 

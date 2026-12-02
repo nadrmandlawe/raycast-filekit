@@ -1,10 +1,18 @@
-# File Kit Changelog
+# FileKit Changelog
+
+## [v1.5.0] - {PR_MERGE_DATE}
+
+### Changed
+
+- Renamed to FileKit
+- A new icon for the extension and its own icon for every command, designed for dark mode first with light-mode versions: flat tiles, two-tone glyphs, color-coded by family
+- File Actions and History use the command icons; New File tints file types by category
 
 ## [v1.4.1] - {PR_MERGE_DATE}
 
 ### Added
 
-- Default apps in preferences: Terminal, Code Editor, Text & Markdown Editor, Image Editor and Git Client. Left empty, File Kit detects an installed one (Ghostty, iTerm, Warp…; Cursor, VS Code, Zed…; Tower, Fork, GitHub Desktop…)
+- Default apps in preferences: Terminal, Code Editor, Text & Markdown Editor, Image Editor and Git Client. Left empty, FileKit detects an installed one (Ghostty, iTerm, Warp…; Cursor, VS Code, Zed…; Tower, Fork, GitHub Desktop…)
 - Open in Git Client command, plus Open in Image Editor, Open in Git Client and Open With… in File Actions
 - Copy to / Move to: Suggested folders next to the selection, more places, Spotlight folder search as you type, and path browsing (`~/Developer/`, ⌘→ into a folder, ⌘← up)
 - Create Project: write your own project templates as text, save any folder as a template, edit them, or customize a built-in one
@@ -64,7 +72,7 @@
 - Compress to Zip and Extract Archive (zip, tar, tar.gz, tgz, tar.bz2, tar.xz)
 - File Info: kind, size (folders counted), dimensions, duration, pages, dates, permissions and owner
 - Calculate Checksum: MD5, SHA-1, SHA-256 and SHA-512 in one pass, compared with a checksum on the clipboard
-- File Kit History, with Undo for any recorded operation
+- FileKit History, with Undo for any recorded operation
 - Extract Size Limit preference
 
 ### Notes
@@ -79,7 +87,7 @@
 
 - File Actions: one searchable list of every action for the Finder selection, grouped into Clipboard, File Management and Developer Tools
 - Copy Path, Copy Relative Path (from the git root), Copy Filename and Copy File Contents, plus shell-quoted, ~, stem and parent-folder variants in File Actions
-- Cut Files and Paste Here, with File Kit's own cut list that is separate from the system clipboard
+- Cut Files and Paste Here, with FileKit's own cut list that is separate from the system clipboard
 - Duplicate Files (Finder-style "copy" names), Copy to… and Move to… with favorite, open, recent and standard folders, or a typed path
 - Rename… for a single item, including case-only renames
 - Open in Terminal (a Terminal preference; Ghostty gets its working directory) and Open in Editor
@@ -88,7 +96,7 @@
 
 ### Notes
 
-- Moves claim the destination name first and never replace anything. Across disks, File Kit copies, verifies the copy, and only then removes the original.
+- Moves claim the destination name first and never replace anything. Across disks, FileKit copies, verifies the copy, and only then removes the original.
 - Paste Here checks that each cut item is still the same item (inode and device). Items that fail stay cut. A folder can't be moved into itself, including through a symlink.
 - Undo moves an item back only if it is unchanged and its old location is still free. A copied folder must be unchanged inside as well.
 
@@ -101,8 +109,8 @@
 - New File from Clipboard, which detects copied files, screenshots, HTML, JSON, links (as `.webloc`), Markdown, and plain text
 - New File from Clipboard as…, to override the detected type, with a preview
 - New Folder
-- Undo Last File Kit Operation, which moves an unchanged created item to the Trash
-- File Kit Diagnostics
+- Undo Last FileKit Operation, which moves an unchanged created item to the Trash
+- FileKit Diagnostics
 - Conflict policies: Keep Both (default), Skip, Ask, Replace (the old file goes to the Trash)
 
 ### Notes

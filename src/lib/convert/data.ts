@@ -105,7 +105,7 @@ export const dataConverter: Converter = {
       label: op.label,
       group: "Data",
       outputExtension: op.to,
-      via: "File Kit",
+      via: "FileKit",
     }));
   },
   async convert(input, output, conversion) {

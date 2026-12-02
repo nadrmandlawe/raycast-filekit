@@ -20,7 +20,7 @@ export interface CutClipboard {
   items: CutItem[];
 }
 
-/** File Kit's own cut list. It is separate from the system clipboard and from Finder's ⌥⌘V. */
+/** FileKit's own cut list. It is separate from the system clipboard and from Finder's ⌥⌘V. */
 export const cutSpec: VersionedSpec<CutClipboard | null> = {
   key: "cut-clipboard",
   version: 1,
