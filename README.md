@@ -12,7 +12,11 @@ Everything runs on your Mac. Nothing is ever overwritten silently, and core feat
 
 Open **FileKit** in Raycast. It's the home for everything below: search any command, workflow or action, see what fits the files you've selected in Finder, pin your favorites, and undo recent work. The first time, it walks you through Finder access and choosing your apps.
 
-Every command also works on its own, so you can give the ones you use most a hotkey. A good set to keep in root search: New File, Quick New File, New File from Clipboard, File Actions, Smart Organize, Convert Files, Search Files and Run Workflow. [docs/commands.md](docs/commands.md) lists all 57.
+To keep Raycast's search tidy, only the main commands are on at first: FileKit (Home), New File, Quick New File, New File from Clipboard, New Folder, File Actions, Copy Path, Copy to…, Move to…, Batch Rename, Convert Files, Smart Organize, Search Files, Undo Last FileKit Operation and FileKit History. Everything else is always reachable from Home and File Actions.
+
+### Turn on more commands
+
+Any of the 57 commands can have its own entry in root search and its own hotkey: open Raycast Settings → Extensions → FileKit and tick the commands you want. [docs/commands.md](docs/commands.md) lists them all.
 
 ## Commands
 

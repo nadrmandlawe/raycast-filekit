@@ -17,7 +17,7 @@ import {
 import { basename, dirname, join, resolve, sep } from "node:path";
 import { randomUUID } from "node:crypto";
 import { errnoCode, FileKitError } from "../errors";
-import { splitName } from "./names";
+import { nameKey, splitName } from "./names";
 import { hashFile, treeDigest } from "./stat";
 import { type ConflictHandlers, type CreateResult, createExclusive } from "./create";
 
@@ -141,7 +141,7 @@ export async function renameSafely(from: string, to: string, deps: TransferDeps 
   if (from === to) {
     return;
   }
-  if (dirname(from) === dirname(to) && from.toLowerCase() === to.toLowerCase() && (await sameItem(from, to))) {
+  if (dirname(from) === dirname(to) && nameKey(from) === nameKey(to) && (await sameItem(from, to))) {
     const temp = join(dirname(from), `.filekit-${randomUUID()}`);
     await renameNoReplace(from, temp, deps);
     try {

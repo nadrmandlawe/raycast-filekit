@@ -22,7 +22,8 @@ This roadmap is the product-level source of truth. Each release also gets its ow
 | v1.7.0  | Advanced Automation      | Completed                            |
 | v1.8.0  | Native macOS Integration | Completed                            |
 | v1.9.0  | Product Maturity         | Completed                            |
-| v2.0.0  | FileKit Next Generation  | Completed (store submission pending) |
+| v2.0.0  | FileKit Next Generation  | Completed                            |
+| v2.0.1  | Visible commands         | Completed (store submission pending) |
 
 ### Delivered ahead of schedule
 
@@ -147,19 +148,35 @@ Unified FileKit Home command, central action registry, context-aware action disc
 
 Standalone commands stay: Home complements them, so every action can still have its own hotkey.
 
-## Beyond v2.0.0 (proposed, not committed)
+## FileKit 2.x — Advanced Capabilities
 
-| Version | Theme                  | Potential capabilities                                                 |
-| ------- | ---------------------- | ---------------------------------------------------------------------- |
-| v2.1.0  | Document Intelligence  | OCR, PDF merge/split, page and text extraction                         |
-| v2.2.0  | Media Toolkit          | EXIF management, thumbnails, contact sheets, audio metadata            |
-| v2.3.0  | Advanced Search        | Saved searches, content indexing, multi-folder and metadata queries    |
-| v2.4.0  | Intelligent Automation | Optional AI classification, natural-language rules, smart naming       |
-| v2.5.0  | File Synchronization   | Directory comparison, incremental backup, sync previews                |
-| v2.6.0  | Automation Integration | Shortcuts integration, external triggers                               |
-| v3.0.0  | FileKit Ecosystem      | Extensible providers, community templates and workflows, companion app |
+Focus: capabilities Finder doesn't offer, local-first, modular, and no paid service needed for core features. Few new commands: small operations live in File Actions and Home.
 
-Persistent background monitoring likely needs a companion macOS app; a Raycast extension alone can't reliably run background services.
+| Version | Release                                | Priority | Status  |
+| ------- | -------------------------------------- | -------- | ------- |
+| v2.1.0  | Document & PDF Toolkit                 | Critical | Planned |
+| v2.2.0  | Advanced Media Toolkit                 | High     | Planned |
+| v2.3.0  | File Discovery & Search                | High     | Planned |
+| v2.4.0  | File Security & Privacy                | High     | Planned |
+| v2.5.0  | Directory Comparison & Synchronization | High     | Planned |
+| v2.6.0  | Intelligent File Management            | High     | Planned |
+| v2.7.0  | Automation & External Integrations     | Medium   | Planned |
+| v2.8.0  | Advanced Developer Toolkit             | Medium   | Planned |
+| v2.9.0  | Performance & Platform Maturity        | Critical | Planned |
+
+- **v2.1.0:** merge, split, extract, delete, reorder and rotate pages; compress; images ↔ PDF; extract text; OCR of images and scanned PDFs; searchable PDFs; passwords; watermark, page numbers, metadata. Built on PDFKit and Vision, with optional qpdf and Ghostscript.
+- **v2.2.0:** image crop, rotate, borders, thumbnails, contact sheets, palettes, EXIF and GPS; video trim, compress, frames, audio extraction and codec info; audio trim, split and metadata; presets, size estimates and batch queues; rename by photo date, size, camera and music tags. Optional ffmpeg, ExifTool and ImageMagick.
+- **v2.3.0:** an advanced query builder over several folders, saved searches, Finder Smart Folders, actions and workflows on results, search inside archives and PDFs, by checksum, similar names and images, broken links and identical folders.
+- **v2.4.0:** encrypted disk images, checksum and folder verification, sensitive metadata inspection and removal, secret detection, redaction, permissions, signature inspection and a Secure Share flow. No password zips and no "secure delete" (see the release notes for why).
+- **v2.5.0:** compare folders by size, date or checksum; one-way sync with a dry-run preview, ignore patterns and undo; incremental backup, profiles, verify and restore; two-way sync.
+- **v2.6.0:** optional intelligence (rule-based by default; Raycast AI, Ollama or an OpenAI-compatible service if you choose): smart rename and classification, plain-English requests turned into reviewed plans, summaries. AI only proposes plans that are validated and previewed.
+- **v2.7.0:** parameterized deep links, execution reports, Raycast AI tools, Shortcuts interoperability, scheduled and folder-watching workflows (polling on Raycast's interval, not a live watcher).
+- **v2.8.0:** project context export for AI tools, project-wide search and replace, structure and configuration comparison, infrastructure file inspection, log analysis, GitHub links.
+- **v2.9.0:** startup ≤ 300 ms, core coverage ≥ 95%, 100K-file stress tests, randomized safety tests, one operation queue, storage recovery, translation groundwork.
+
+## FileKit 3.x — Ecosystem (future)
+
+A shared core engine split from the Raycast UI, then a CLI, an MCP server for AI agents, an optional macOS companion for live folder watching, an SDK for action and converter providers, and community collections. Not committed.
 
 ## Principles
 

@@ -5,7 +5,7 @@ import type { OperationItem } from "../operations/types";
 import { relocateAll, type Relocation } from "../rename/relocate";
 import type { TransferDeps } from "../filesystem/transfer";
 import type { OrganizePlanEntry } from "./types";
-import { candidateName } from "../filesystem/names";
+import { candidateName, nameKey } from "../filesystem/names";
 import { readdir } from "node:fs/promises";
 
 async function exists(path: string): Promise<boolean> {
@@ -64,18 +64,18 @@ export async function executeMoves(
 
 /** Plans moving items into one folder with free names (used by "Move to Review folder"). */
 export async function planIntoFolder(paths: string[], dir: string): Promise<OrganizePlanEntry[]> {
-  const names = new Set(((await readdir(dir).catch(() => [])) as string[]).map((n) => n.toLowerCase()));
+  const names = new Set(((await readdir(dir).catch(() => [])) as string[]).map(nameKey));
   const plan: OrganizePlanEntry[] = [];
   for (const path of paths) {
     const info = await lstat(path);
     const base = path.split("/").pop() as string;
     let n = 1;
     let name = base;
-    while (names.has(name.toLowerCase())) {
+    while (names.has(nameKey(name))) {
       n += 1;
       name = candidateName(base, n, info.isDirectory());
     }
-    names.add(name.toLowerCase());
+    names.add(nameKey(name));
     plan.push({ from: path, toDir: dir, toRel: "", toName: name, status: n > 1 ? "rename" : "move", size: info.size });
   }
   return plan;

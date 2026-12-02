@@ -6,7 +6,9 @@ import { homeSpec, pushRecentItem, togglePinned } from "../../src/lib/home/state
 import { suggestActions } from "../../src/lib/home/suggest";
 import { decodeDocument } from "../../src/lib/storage/versioned";
 
-const pkg = JSON.parse(readFileSync(join(__dirname, "../../package.json"), "utf8")) as { commands: { name: string }[] };
+const pkg = JSON.parse(readFileSync(join(__dirname, "../../package.json"), "utf8")) as {
+  commands: { name: string; disabledByDefault?: boolean }[];
+};
 
 describe("FileKit Home", () => {
   it("places every command in a category", () => {
@@ -14,6 +16,27 @@ describe("FileKit Home", () => {
     expect(missing).toEqual([]);
     const stale = Object.keys(COMMAND_CATEGORY).filter((n) => !pkg.commands.some((c) => c.name === n));
     expect(stale).toEqual([]);
+  });
+
+  it("shows only the main commands by default", () => {
+    const visible = pkg.commands.filter((c) => !c.disabledByDefault).map((c) => c.name);
+    expect(visible).toEqual([
+      "filekit-home",
+      "new-file",
+      "quick-new-file",
+      "new-from-clipboard",
+      "new-folder",
+      "undo-last-operation",
+      "file-actions",
+      "copy-path",
+      "copy-to",
+      "move-to",
+      "batch-rename",
+      "operation-history",
+      "convert-files",
+      "smart-organize",
+      "search-files",
+    ]);
   });
 
   it("keeps pinned and recent items tidy", () => {

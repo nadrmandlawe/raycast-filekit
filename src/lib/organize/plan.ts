@@ -1,5 +1,5 @@
 import { basename, dirname, join } from "node:path";
-import { candidateName } from "../filesystem/names";
+import { candidateName, nameKey } from "../filesystem/names";
 import { type ScanEntry } from "../scan/walk";
 import { kindOf } from "../kinds";
 import { extensionOf } from "../filesystem/names";
@@ -84,7 +84,7 @@ export async function planOrganize(
   const namesIn = async (dir: string) => {
     let set = taken.get(dir);
     if (!set) {
-      set = new Set((await listDir(dir))?.map((n) => n.toLowerCase()) ?? []);
+      set = new Set((await listDir(dir))?.map(nameKey) ?? []);
       taken.set(dir, set);
     }
     return set;
@@ -124,12 +124,12 @@ export async function planOrganize(
     const names = await namesIn(toDir);
     let n = 1;
     let name = entry.name;
-    while (names.has(name.toLowerCase())) {
+    while (names.has(nameKey(name))) {
       n += 1;
       name = candidateName(entry.name, n, entry.isDir);
       if (n > 999) break;
     }
-    names.add(name.toLowerCase());
+    names.add(nameKey(name));
     plan.push({
       from: entry.path,
       toDir,

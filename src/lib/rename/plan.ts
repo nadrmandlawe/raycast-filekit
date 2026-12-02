@@ -1,5 +1,5 @@
 import { basename, dirname, join } from "node:path";
-import { splitName } from "../filesystem/names";
+import { nameKey, splitName } from "../filesystem/names";
 import { validateFileName } from "../validation/filename";
 
 export type CaseMode = "keep" | "lower" | "upper" | "title" | "sentence" | "kebab" | "snake" | "camel";
@@ -190,11 +190,11 @@ export function planRenames(items: RenameItem[], rules: RenameRules, context: Pl
     return { from: item.path, to, oldName, newName: check.name, status: check.name === oldName ? "unchanged" : "ok" };
   });
 
-  const sources = new Set(items.map((i) => i.path.toLowerCase()));
+  const sources = new Set(items.map((i) => nameKey(i.path)));
   const targetCount = new Map<string, number>();
   for (const e of entries) {
     if (e.status !== "error") {
-      const key = e.to.toLowerCase();
+      const key = nameKey(e.to);
       targetCount.set(key, (targetCount.get(key) ?? 0) + 1);
     }
   }
@@ -202,14 +202,14 @@ export function planRenames(items: RenameItem[], rules: RenameRules, context: Pl
     if (e.status !== "ok") {
       continue;
     }
-    const key = e.to.toLowerCase();
+    const key = nameKey(e.to);
     if ((targetCount.get(key) ?? 0) > 1) {
       e.status = "error";
       e.reason = "Another item gets the same name";
       continue;
     }
-    const sameFileCaseOnly = key === e.from.toLowerCase();
-    const taken = (context.listing.get(dirname(e.from)) ?? []).some((n) => n.toLowerCase() === e.newName.toLowerCase());
+    const sameFileCaseOnly = key === nameKey(e.from);
+    const taken = (context.listing.get(dirname(e.from)) ?? []).some((n) => nameKey(n) === nameKey(e.newName));
     if (taken && !sameFileCaseOnly && !sources.has(key)) {
       e.status = "error";
       e.reason = `“${e.newName}” already exists`;

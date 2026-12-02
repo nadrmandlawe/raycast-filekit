@@ -1,5 +1,17 @@
 # FileKit Changelog
 
+## [v2.0.1] - {PR_MERGE_DATE}
+
+### Changed
+
+- Only the main commands are on by default, so Raycast's root search stays tidy: FileKit, New File, Quick New File, New File from Clipboard, New Folder, File Actions, Copy Path, Copy to, Move to, Batch Rename, Convert Files, Smart Organize, Search Files, Undo and History. All other commands stay reachable from Home and File Actions, and you can turn any of them on in Raycast Settings → Extensions → FileKit
+- Home explains how to turn a command on if Raycast won't launch it while it's off
+
+### Fixed
+
+- Names that macOS treats as the same, such as an accented letter typed on the keyboard and the same letter in a file from another system, are now recognised as a clash when planning renames, moves and organizing, instead of failing when the move runs
+- Tested on case-sensitive volumes: a file whose name differs only by case is never replaced
+
 ## [v2.0.0] - {PR_MERGE_DATE}
 
 ### Added

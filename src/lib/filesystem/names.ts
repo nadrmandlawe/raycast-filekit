@@ -40,3 +40,12 @@ export function extensionOf(name: string): string {
 export function hasRealExtension(name: string): boolean {
   return /^[a-z][a-z0-9_+-]{0,15}$/i.test(extensionOf(name));
 }
+
+/**
+ * The key macOS volumes use to decide whether two names clash: APFS and HFS+ ignore Unicode
+ * normalization ("é" typed vs. "é" decomposed) and, by default, letter case. Comparing keys is
+ * conservative on case-sensitive volumes, where it only costs an unneeded free name.
+ */
+export function nameKey(name: string): string {
+  return name.normalize("NFC").toLowerCase();
+}

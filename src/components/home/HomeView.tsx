@@ -68,15 +68,33 @@ FileKit works on what you're looking at in Finder: the front window's folder, or
 ## Safe by design
 
 - Nothing is ever overwritten silently: a clash gets a free name like \`notes 2.md\`.
-- Almost everything can be undone with **Undo Last FileKit Operation**, and **File Kit History** keeps the last 100.
+- Almost everything can be undone with **Undo Last FileKit Operation**, and **FileKit History** keeps the last 100.
 - Removing files always shows them first, and offers an undoable Review folder alongside the Trash.
 
 ## Make it yours
 
 Pin what you use most here with ⌘⇧P, give commands hotkeys in Raycast Settings, and choose your terminal, editors and git client in FileKit's preferences.
+
+## More commands
+
+To keep Raycast's search tidy, only the main commands are on at first. Everything else is here in Home and in File Actions, and you can turn any command on in Raycast Settings → Extensions → FileKit.
 `;
 
 const commands = manifest.commands.filter((c) => c.name !== "filekit-home");
+
+/** Launches a command; a command the user hasn't turned on can't be launched, so say how to turn it on. */
+export async function launchOrExplain(name: string, title: string): Promise<void> {
+  try {
+    await launchCommand({ name, type: LaunchType.UserInitiated });
+  } catch {
+    await showToast({
+      style: Toast.Style.Failure,
+      title: `${title} is turned off`,
+      message: "Turn it on in Raycast Settings → Extensions → FileKit",
+      primaryAction: { title: "Open FileKit Settings", onAction: () => void openExtensionPreferences() },
+    });
+  }
+}
 
 async function loadSelection(): Promise<SelectionInfo | undefined> {
   try {
@@ -124,7 +142,7 @@ export function HomeView({ prefs }: { prefs: Preferences }) {
         icon: c.icon ? { source: c.icon } : Icon.Dot,
         keywords: [c.name, ...(COMMAND_CATEGORY[c.name] ? [COMMAND_CATEGORY[c.name]] : [])],
         category: COMMAND_CATEGORY[c.name],
-        run: () => launchCommand({ name: c.name, type: LaunchType.UserInitiated }),
+        run: () => launchOrExplain(c.name, c.title),
         deeplink: createDeeplink({ command: c.name }),
       });
     }
