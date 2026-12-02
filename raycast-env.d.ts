@@ -20,6 +20,8 @@ type ExtensionPreferences = {
   "includeStarterContent": boolean,
   /** Editor - App that opens new files. Leave empty for the system default. */
   "defaultEditor"?: import("@raycast/api").Application,
+  /** Terminal - App for Open in Terminal. Leave empty for Terminal. */
+  "preferredTerminal"?: import("@raycast/api").Application,
   /** New File List - Show the Favorites section */
   "showFavorites": boolean,
   /** undefined - Show the Recently Used section */
@@ -56,6 +58,32 @@ declare namespace Preferences {
   export type UndoLastOperation = ExtensionPreferences & {}
   /** Preferences accessible in the `diagnostics` command */
   export type Diagnostics = ExtensionPreferences & {}
+  /** Preferences accessible in the `file-actions` command */
+  export type FileActions = ExtensionPreferences & {}
+  /** Preferences accessible in the `copy-path` command */
+  export type CopyPath = ExtensionPreferences & {}
+  /** Preferences accessible in the `copy-relative-path` command */
+  export type CopyRelativePath = ExtensionPreferences & {}
+  /** Preferences accessible in the `copy-filename` command */
+  export type CopyFilename = ExtensionPreferences & {}
+  /** Preferences accessible in the `copy-file-contents` command */
+  export type CopyFileContents = ExtensionPreferences & {}
+  /** Preferences accessible in the `cut-files` command */
+  export type CutFiles = ExtensionPreferences & {}
+  /** Preferences accessible in the `paste-here` command */
+  export type PasteHere = ExtensionPreferences & {}
+  /** Preferences accessible in the `duplicate-files` command */
+  export type DuplicateFiles = ExtensionPreferences & {}
+  /** Preferences accessible in the `copy-to` command */
+  export type CopyTo = ExtensionPreferences & {}
+  /** Preferences accessible in the `move-to` command */
+  export type MoveTo = ExtensionPreferences & {}
+  /** Preferences accessible in the `open-in-terminal` command */
+  export type OpenInTerminal = ExtensionPreferences & {}
+  /** Preferences accessible in the `open-in-editor` command */
+  export type OpenInEditor = ExtensionPreferences & {}
+  /** Preferences accessible in the `manage-favorite-folders` command */
+  export type ManageFavoriteFolders = ExtensionPreferences & {}
 }
 
 declare namespace Arguments {
@@ -82,5 +110,31 @@ declare namespace Arguments {
   export type UndoLastOperation = {}
   /** Arguments passed to the `diagnostics` command */
   export type Diagnostics = {}
+  /** Arguments passed to the `file-actions` command */
+  export type FileActions = {}
+  /** Arguments passed to the `copy-path` command */
+  export type CopyPath = {}
+  /** Arguments passed to the `copy-relative-path` command */
+  export type CopyRelativePath = {}
+  /** Arguments passed to the `copy-filename` command */
+  export type CopyFilename = {}
+  /** Arguments passed to the `copy-file-contents` command */
+  export type CopyFileContents = {}
+  /** Arguments passed to the `cut-files` command */
+  export type CutFiles = {}
+  /** Arguments passed to the `paste-here` command */
+  export type PasteHere = {}
+  /** Arguments passed to the `duplicate-files` command */
+  export type DuplicateFiles = {}
+  /** Arguments passed to the `copy-to` command */
+  export type CopyTo = {}
+  /** Arguments passed to the `move-to` command */
+  export type MoveTo = {}
+  /** Arguments passed to the `open-in-terminal` command */
+  export type OpenInTerminal = {}
+  /** Arguments passed to the `open-in-editor` command */
+  export type OpenInEditor = {}
+  /** Arguments passed to the `manage-favorite-folders` command */
+  export type ManageFavoriteFolders = {}
 }
 

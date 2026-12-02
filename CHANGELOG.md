@@ -1,5 +1,24 @@
 # File Kit Changelog
 
+## [v1.1.0] - {PR_MERGE_DATE}
+
+### Added
+
+- File Actions: one searchable list of every action for the Finder selection, grouped into Clipboard, File Management and Developer Tools
+- Copy Path, Copy Relative Path (from the git root), Copy Filename and Copy File Contents, plus shell-quoted, ~, stem and parent-folder variants in File Actions
+- Cut Files and Paste Here, with File Kit's own cut list that is separate from the system clipboard
+- Duplicate Files (Finder-style "copy" names), Copy to… and Move to… with favorite, open, recent and standard folders, or a typed path
+- Rename… for a single item, including case-only renames
+- Open in Terminal (a Terminal preference; Ghostty gets its working directory) and Open in Editor
+- Manage Favorite Folders
+- Undo now also covers copies, duplicates, moves and renames
+
+### Notes
+
+- Moves claim the destination name first and never replace anything. Across disks, File Kit copies, verifies the copy, and only then removes the original.
+- Paste Here checks that each cut item is still the same item (inode and device). Items that fail stay cut. A folder can't be moved into itself, including through a symlink.
+- Undo moves an item back only if it is unchanged and its old location is still free. A copied folder must be unchanged inside as well.
+
 ## [v1.0.0] - {PR_MERGE_DATE}
 
 ### Added

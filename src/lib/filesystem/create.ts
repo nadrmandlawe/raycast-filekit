@@ -23,8 +23,8 @@ export interface ConflictHandlers {
 export type CreateResult =
   { status: "created"; path: string; renamed: boolean; replacedPath?: string } | { status: "skipped"; path: string };
 
-/** Reserves a path with an exclusive create and hands the open descriptor-free path to `fill`. */
-type Reserve = (path: string) => Promise<void>;
+/** Claims `path` atomically. Must throw an error with code EEXIST when the path is taken, and nothing else may. */
+export type Reserve = (path: string) => Promise<void>;
 
 async function resolveDecision(handlers: ConflictHandlers, existing: string): Promise<ConflictDecision> {
   if (handlers.policy !== "ask") {
@@ -37,7 +37,7 @@ async function resolveDecision(handlers: ConflictHandlers, existing: string): Pr
  * Creates something at `dir/name` without ever overwriting. `reserve` must fail with EEXIST if the
  * path exists (an exclusive create). Conflicts follow `handlers.policy`.
  */
-async function createExclusive(
+export async function createExclusive(
   dir: string,
   rawName: string,
   reserve: Reserve,

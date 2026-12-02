@@ -86,7 +86,7 @@
       "name": "undo-last-operation",
       "title": "Undo Last File Kit Operation",
       "subtitle": "File Kit",
-      "description": "Move the last created file or folder to the Trash if it is unchanged",
+      "description": "Undo the last create, copy, move, or rename if nothing has changed since",
       "mode": "no-view"
     },
     {
@@ -95,6 +95,97 @@
       "subtitle": "File Kit",
       "description": "Check Finder access, folders, storage, and optional tools",
       "mode": "view"
+    },
+    {
+      "name": "file-actions",
+      "title": "File Actions",
+      "description": "Every action for the Finder selection in one searchable list",
+      "mode": "view",
+      "subtitle": "File Kit"
+    },
+    {
+      "name": "copy-path",
+      "title": "Copy Path",
+      "description": "Copy the full paths of the selected Finder items",
+      "mode": "no-view",
+      "subtitle": "File Kit"
+    },
+    {
+      "name": "copy-relative-path",
+      "title": "Copy Relative Path",
+      "description": "Copy paths relative to the git project root",
+      "mode": "no-view",
+      "subtitle": "File Kit"
+    },
+    {
+      "name": "copy-filename",
+      "title": "Copy Filename",
+      "description": "Copy the names of the selected Finder items",
+      "mode": "no-view",
+      "subtitle": "File Kit"
+    },
+    {
+      "name": "copy-file-contents",
+      "title": "Copy File Contents",
+      "description": "Copy the text of the selected files",
+      "mode": "no-view",
+      "subtitle": "File Kit"
+    },
+    {
+      "name": "cut-files",
+      "title": "Cut Files",
+      "description": "Mark the selected items to move with Paste Here",
+      "mode": "no-view",
+      "subtitle": "File Kit"
+    },
+    {
+      "name": "paste-here",
+      "title": "Paste Here",
+      "description": "Move cut items into the focused Finder folder",
+      "mode": "no-view",
+      "subtitle": "File Kit"
+    },
+    {
+      "name": "duplicate-files",
+      "title": "Duplicate Files",
+      "description": "Duplicate the selected items next to themselves",
+      "mode": "no-view",
+      "subtitle": "File Kit"
+    },
+    {
+      "name": "copy-to",
+      "title": "Copy to…",
+      "description": "Copy the selected items to a favorite, recent, or open folder",
+      "mode": "view",
+      "subtitle": "File Kit"
+    },
+    {
+      "name": "move-to",
+      "title": "Move to…",
+      "description": "Move the selected items to a favorite, recent, or open folder",
+      "mode": "view",
+      "subtitle": "File Kit"
+    },
+    {
+      "name": "open-in-terminal",
+      "title": "Open in Terminal",
+      "description": "Open the selected folder in your terminal",
+      "mode": "no-view",
+      "subtitle": "File Kit"
+    },
+    {
+      "name": "open-in-editor",
+      "title": "Open in Editor",
+      "description": "Open the selected items in your editor",
+      "mode": "no-view",
+      "subtitle": "File Kit"
+    },
+    {
+      "name": "manage-favorite-folders",
+      "title": "Manage Favorite Folders",
+      "description": "Folders shown first in Copy To and Move To",
+      "mode": "view",
+      "subtitle": "File Kit"
     }
   ],
   "preferences": [
@@ -193,6 +284,13 @@
       "name": "defaultEditor",
       "title": "Editor",
       "description": "App that opens new files. Leave empty for the system default.",
+      "type": "appPicker",
+      "required": false
+    },
+    {
+      "name": "preferredTerminal",
+      "title": "Terminal",
+      "description": "App for Open in Terminal. Leave empty for Terminal.",
       "type": "appPicker",
       "required": false
     },

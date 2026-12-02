@@ -14,6 +14,7 @@ interface RawPreferences {
   defaultType?: string;
   includeStarterContent?: boolean;
   defaultEditor?: Application;
+  preferredTerminal?: Application;
   showFavorites?: boolean;
   showRecents?: boolean;
   conflictPolicy?: string;
@@ -31,6 +32,7 @@ export interface Preferences {
   defaultType: string;
   includeStarterContent: boolean;
   defaultEditor?: Application;
+  preferredTerminal?: Application;
   showFavorites: boolean;
   showRecents: boolean;
   conflictPolicy: ConflictPolicy;
@@ -54,6 +56,7 @@ export function getPrefs(): Preferences {
     defaultType: raw.defaultType || "txt",
     includeStarterContent: raw.includeStarterContent ?? true,
     defaultEditor: raw.defaultEditor?.path ? raw.defaultEditor : undefined,
+    preferredTerminal: raw.preferredTerminal?.path ? raw.preferredTerminal : undefined,
     showFavorites: raw.showFavorites ?? true,
     showRecents: raw.showRecents ?? true,
     conflictPolicy: POLICIES.has(raw.conflictPolicy ?? "") ? (raw.conflictPolicy as ConflictPolicy) : "keep-both",

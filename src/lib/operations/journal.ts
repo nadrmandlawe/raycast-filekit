@@ -1,8 +1,15 @@
 import { randomUUID } from "node:crypto";
 import { isRecord, type KeyValueStore, createVersionedStore, type VersionedSpec } from "../storage/versioned";
-import type { FileOperation, OperationItem, OperationStatus, OperationType } from "./types";
+import {
+  type FileOperation,
+  type OperationItem,
+  type OperationStatus,
+  type OperationType,
+  PRODUCING_TYPES,
+  RELOCATING_TYPES,
+} from "./types";
 
-const OPERATION_TYPES: ReadonlySet<string> = new Set<OperationType>(["create-file", "create-folder"]);
+const OPERATION_TYPES: ReadonlySet<string> = new Set<string>([...PRODUCING_TYPES, ...RELOCATING_TYPES]);
 const STATUSES: ReadonlySet<string> = new Set<OperationStatus>(["pending", "completed", "partial", "failed", "undone"]);
 
 function isFiniteNumber(value: unknown): value is number {
@@ -17,7 +24,10 @@ function validateItem(value: unknown): OperationItem | undefined {
   if (![f.size, f.mtimeMs, f.ino, f.dev].every(isFiniteNumber) || typeof f.isDirectory !== "boolean") {
     return undefined;
   }
-  if (f.sha256 !== undefined && typeof f.sha256 !== "string") {
+  if (
+    (f.sha256 !== undefined && typeof f.sha256 !== "string") ||
+    (f.tree !== undefined && typeof f.tree !== "string")
+  ) {
     return undefined;
   }
   return {
@@ -29,7 +39,9 @@ function validateItem(value: unknown): OperationItem | undefined {
       dev: f.dev as number,
       isDirectory: f.isDirectory,
       ...(typeof f.sha256 === "string" ? { sha256: f.sha256 } : {}),
+      ...(typeof f.tree === "string" ? { tree: f.tree } : {}),
     },
+    ...(typeof value.originalPath === "string" ? { originalPath: value.originalPath } : {}),
     ...(typeof value.replacedPath === "string" ? { replacedPath: value.replacedPath } : {}),
   };
 }
@@ -121,6 +133,9 @@ export function createJournal(storage: KeyValueStore, options: JournalOptions) {
     async latestUndoable(): Promise<FileOperation | undefined> {
       const ops = await store.read();
       return ops.find((op) => op.undoable && (op.status === "completed" || op.status === "partial"));
+    },
+    async get(id: string): Promise<FileOperation | undefined> {
+      return (await store.read()).find((op) => op.id === id);
     },
     async setStatus(id: string, status: OperationStatus) {
       await store.update((ops) =>

@@ -1,0 +1,219 @@
+import { Action, ActionPanel, Color, Icon, List } from "@raycast/api";
+import { usePromise } from "@raycast/utils";
+import { lstat } from "node:fs/promises";
+import { basename, dirname } from "node:path";
+import { useMemo } from "react";
+import type { FileAction, SelectionInfo } from "./components/file-action-types";
+import { DestinationPicker } from "./components/DestinationPicker";
+import { RenameForm } from "./components/RenameForm";
+import { SelectionGate } from "./components/SelectionGate";
+import { extraFileActions } from "./components/extra-actions";
+import {
+  copyContents,
+  copyPaths,
+  cutItems,
+  duplicateItems,
+  openInEditor,
+  openInTerminal,
+  pasteHere,
+  transferItems,
+} from "./lib/actions/flows";
+import { tildePath } from "./lib/actions/paths";
+import { showFailure } from "./lib/feedback";
+import { getPrefs } from "./lib/prefs";
+import { raycastStorage } from "./lib/storage/kv";
+import { createCutStore } from "./lib/actions/cut";
+
+const onlyFiles = (i: SelectionInfo) => i.folders === 0;
+const single = (i: SelectionInfo) => i.paths.length === 1;
+
+const BASE_ACTIONS: FileAction[] = [
+  { id: "copy-path", section: "Clipboard", title: "Copy Path", icon: Icon.Clipboard, run: (p) => copyPaths(p, "path") },
+  {
+    id: "copy-quoted",
+    section: "Clipboard",
+    title: "Copy Path for Shell",
+    icon: Icon.Terminal,
+    keywords: ["quoted", "escape"],
+    run: (p) => copyPaths(p, "quoted"),
+  },
+  {
+    id: "copy-relative",
+    section: "Clipboard",
+    title: "Copy Relative Path",
+    icon: Icon.Clipboard,
+    keywords: ["git", "project"],
+    run: (p) => copyPaths(p, "relative"),
+  },
+  {
+    id: "copy-tilde",
+    section: "Clipboard",
+    title: "Copy Path with ~",
+    icon: Icon.House,
+    run: (p) => copyPaths(p, "tilde"),
+  },
+  { id: "copy-name", section: "Clipboard", title: "Copy Filename", icon: Icon.Text, run: (p) => copyPaths(p, "name") },
+  {
+    id: "copy-stem",
+    section: "Clipboard",
+    title: "Copy Filename without Extension",
+    icon: Icon.Text,
+    run: (p) => copyPaths(p, "stem"),
+  },
+  {
+    id: "copy-parent",
+    section: "Clipboard",
+    title: "Copy Parent Folder Path",
+    icon: Icon.Folder,
+    run: (p) => copyPaths(p, "parent"),
+  },
+  {
+    id: "copy-contents",
+    section: "Clipboard",
+    title: "Copy File Contents",
+    icon: Icon.CopyClipboard,
+    applies: onlyFiles,
+    run: (p) => copyContents(p),
+  },
+  {
+    id: "cut",
+    section: "Clipboard",
+    title: "Cut",
+    icon: Icon.ArrowRightCircle,
+    keywords: ["move later"],
+    run: (p) => cutItems(p),
+  },
+
+  {
+    id: "rename",
+    section: "File Management",
+    title: "Rename…",
+    icon: Icon.Pencil,
+    applies: single,
+    view: (p, prefs) => <RenameForm path={p[0]} prefs={prefs} />,
+  },
+  {
+    id: "duplicate",
+    section: "File Management",
+    title: "Duplicate",
+    icon: Icon.Duplicate,
+    run: (p, prefs) => duplicateItems(p, prefs),
+  },
+  {
+    id: "copy-to",
+    section: "File Management",
+    title: "Copy To…",
+    icon: Icon.CopyClipboard,
+    view: (p, prefs) => (
+      <DestinationPicker
+        verb="Copy"
+        sources={p}
+        onPick={(dir) => transferItems(p, dir, "copy", prefs).catch(showFailure)}
+      />
+    ),
+  },
+  {
+    id: "move-to",
+    section: "File Management",
+    title: "Move To…",
+    icon: Icon.ArrowRight,
+    view: (p, prefs) => (
+      <DestinationPicker
+        verb="Move"
+        sources={p}
+        onPick={(dir) => transferItems(p, dir, "move", prefs).catch(showFailure)}
+      />
+    ),
+  },
+
+  {
+    id: "terminal",
+    section: "Developer Tools",
+    title: "Open in Terminal",
+    icon: Icon.Terminal,
+    run: (p, prefs) => openInTerminal(p, prefs),
+  },
+  {
+    id: "editor",
+    section: "Developer Tools",
+    title: "Open in Editor",
+    icon: Icon.Code,
+    run: (p, prefs) => openInEditor(p, prefs),
+  },
+];
+
+const SECTIONS: FileAction["section"][] = ["Clipboard", "File Management", "Convert & Compress", "Developer Tools"];
+
+async function inspect(paths: string[]): Promise<SelectionInfo> {
+  let folders = 0;
+  for (const path of paths) {
+    if ((await lstat(path).catch(() => undefined))?.isDirectory()) {
+      folders += 1;
+    }
+  }
+  return { paths, files: paths.length - folders, folders };
+}
+
+function Actions({ paths }: { paths: string[] }) {
+  const prefs = useMemo(getPrefs, []);
+  const info = usePromise(inspect, [paths]);
+  const cut = usePromise(() => createCutStore(raycastStorage).read());
+  const all = [...BASE_ACTIONS, ...extraFileActions()];
+  const sel = info.data;
+  const visible = sel ? all.filter((a) => !a.applies || a.applies(sel)) : [];
+  const names = paths.map((p) => basename(p));
+  const summary = paths.length === 1 ? names[0] : `${paths.length} items`;
+  const subtitle =
+    paths.length === 1 ? tildePath(dirname(paths[0])) : names.slice(0, 3).join(", ") + (names.length > 3 ? "…" : "");
+
+  return (
+    <List isLoading={info.isLoading} navigationTitle={summary} searchBarPlaceholder={`Actions for ${summary}`}>
+      {cut.data && (
+        <List.Section title="File Kit Clipboard">
+          <List.Item
+            title={`Paste ${cut.data.items.length === 1 ? basename(cut.data.items[0].path) : `${cut.data.items.length} Cut Items`} Here`}
+            subtitle={`into ${basename(dirname(paths[0]))}`}
+            icon={{ source: Icon.Clipboard, tintColor: Color.Orange }}
+            actions={
+              <ActionPanel>
+                <Action
+                  title="Paste Here"
+                  icon={Icon.Clipboard}
+                  onAction={() => pasteHere(dirname(paths[0]), prefs).catch(showFailure)}
+                />
+              </ActionPanel>
+            }
+          />
+        </List.Section>
+      )}
+      {SECTIONS.map((section) => (
+        <List.Section key={section} title={section} subtitle={section === "Clipboard" ? subtitle : undefined}>
+          {visible
+            .filter((a) => a.section === section)
+            .map((a) => (
+              <List.Item
+                key={a.id}
+                title={a.title}
+                icon={a.icon}
+                keywords={a.keywords}
+                actions={
+                  <ActionPanel>
+                    {a.view ? (
+                      <Action.Push title={a.title} icon={a.icon} target={a.view(paths, prefs)} />
+                    ) : (
+                      <Action title={a.title} icon={a.icon} onAction={() => a.run?.(paths, prefs).catch(showFailure)} />
+                    )}
+                    <Action.ShowInFinder path={paths[0]} shortcut={{ modifiers: ["cmd", "shift"], key: "f" }} />
+                  </ActionPanel>
+                }
+              />
+            ))}
+        </List.Section>
+      ))}
+    </List>
+  );
+}
+
+export default function Command() {
+  return <SelectionGate>{(paths) => <Actions paths={paths} />}</SelectionGate>;
+}
