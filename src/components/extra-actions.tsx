@@ -13,6 +13,16 @@ import { CleanupView } from "./CleanupView";
 import { DuplicatesView } from "./DuplicatesView";
 import { OrganizeView } from "./OrganizeView";
 import { removeItems } from "../lib/actions/organize-flows";
+import { dataFormatOf } from "../lib/dev/structured";
+import { extensionOf } from "../lib/filesystem/names";
+import { CompareView } from "./dev/CompareView";
+import { EnvView } from "./dev/EnvView";
+import { FormatDataView } from "./dev/FormatDataView";
+import { ManifestView } from "./dev/ManifestView";
+import { ProjectView } from "./dev/ProjectView";
+import { SearchView } from "./dev/SearchView";
+import { TransformView } from "./dev/TransformView";
+import { TreeView } from "./dev/TreeView";
 
 /** Actions from later versions (archives, bulk rename, info). Kept separate so File Actions stays small. */
 export function extraFileActions(): FileAction[] {
@@ -147,6 +157,75 @@ export function extraFileActions(): FileAction[] {
       icon: Icon.Tray,
       keywords: ["later", "trash", "remove", "declutter"],
       run: (p, prefs) => removeItems(p, "review", prefs).then(() => undefined),
+    },
+    {
+      id: "format-data",
+      section: "Developer Tools",
+      title: "Format & Validate…",
+      icon: Icon.CodeBlock,
+      keywords: ["json", "yaml", "xml", "pretty", "minify", "lint"],
+      applies: (i) => i.paths.length === 1 && i.folders === 0 && dataFormatOf(extensionOf(i.paths[0])) !== undefined,
+      view: (p, prefs) => <FormatDataView path={p[0]} prefs={prefs} />,
+    },
+    {
+      id: "compare",
+      section: "Developer Tools",
+      title: "Compare Files",
+      icon: Icon.Switch,
+      keywords: ["diff"],
+      applies: (i) => i.folders === 0 && (i.paths.length === 2 || i.paths.length === 1),
+      view: (p, prefs) => <CompareView paths={p.slice(0, 2)} prefs={prefs} />,
+    },
+    {
+      id: "search-in-files",
+      section: "Developer Tools",
+      title: "Search in Files…",
+      icon: Icon.MagnifyingGlass,
+      keywords: ["grep", "find", "text"],
+      view: (p, prefs) => <SearchView paths={p} prefs={prefs} />,
+    },
+    {
+      id: "transform-text",
+      section: "Developer Tools",
+      title: "Transform Text…",
+      icon: Icon.Text,
+      keywords: ["line endings", "crlf", "bom", "base64", "encoding", "count", "split", "merge"],
+      applies: (i) => i.folders === 0,
+      view: (p, prefs) => <TransformView paths={p} prefs={prefs} />,
+    },
+    {
+      id: "env",
+      section: "Developer Tools",
+      title: "Inspect .env",
+      icon: Icon.Lock,
+      keywords: ["environment", "secrets"],
+      applies: (i) => i.paths.length === 1 && i.folders === 0 && /(^|\/)\.env[^/]*$/.test(i.paths[0]),
+      view: (p, prefs) => <EnvView path={p[0]} prefs={prefs} />,
+    },
+    {
+      id: "directory-tree",
+      section: "Developer Tools",
+      title: "Directory Tree",
+      icon: Icon.List,
+      applies: (i) => i.paths.length === 1 && i.folders === 1,
+      view: (p, prefs) => <TreeView root={p[0]} prefs={prefs} />,
+    },
+    {
+      id: "project-inspector",
+      section: "Developer Tools",
+      title: "Project Inspector",
+      icon: Icon.BarChart,
+      keywords: ["loc", "lines of code", "dependencies", "languages"],
+      applies: (i) => i.paths.length === 1 && i.folders === 1,
+      view: (p, prefs) => <ProjectView root={p[0]} prefs={prefs} />,
+    },
+    {
+      id: "checksum-manifest",
+      section: "Developer Tools",
+      title: "Checksum Manifest",
+      icon: Icon.CheckList,
+      keywords: ["sha256sums", "verify"],
+      view: (p, prefs) => <ManifestView paths={p} prefs={prefs} />,
     },
   ];
 }

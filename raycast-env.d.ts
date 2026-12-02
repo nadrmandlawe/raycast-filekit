@@ -138,6 +138,20 @@ declare namespace Preferences {
   export type CleanUpStorage = ExtensionPreferences & {}
   /** Preferences accessible in the `select-files` command */
   export type SelectFiles = ExtensionPreferences & {}
+  /** Preferences accessible in the `format-data` command */
+  export type FormatData = ExtensionPreferences & {}
+  /** Preferences accessible in the `compare-files` command */
+  export type CompareFiles = ExtensionPreferences & {}
+  /** Preferences accessible in the `directory-tree` command */
+  export type DirectoryTree = ExtensionPreferences & {}
+  /** Preferences accessible in the `search-in-files` command */
+  export type SearchInFiles = ExtensionPreferences & {}
+  /** Preferences accessible in the `transform-text` command */
+  export type TransformText = ExtensionPreferences & {}
+  /** Preferences accessible in the `project-inspector` command */
+  export type ProjectInspector = ExtensionPreferences & {}
+  /** Preferences accessible in the `checksum-manifest` command */
+  export type ChecksumManifest = ExtensionPreferences & {}
 }
 
 declare namespace Arguments {
@@ -234,5 +248,19 @@ declare namespace Arguments {
   export type CleanUpStorage = {}
   /** Arguments passed to the `select-files` command */
   export type SelectFiles = {}
+  /** Arguments passed to the `format-data` command */
+  export type FormatData = {}
+  /** Arguments passed to the `compare-files` command */
+  export type CompareFiles = {}
+  /** Arguments passed to the `directory-tree` command */
+  export type DirectoryTree = {}
+  /** Arguments passed to the `search-in-files` command */
+  export type SearchInFiles = {}
+  /** Arguments passed to the `transform-text` command */
+  export type TransformText = {}
+  /** Arguments passed to the `project-inspector` command */
+  export type ProjectInspector = {}
+  /** Arguments passed to the `checksum-manifest` command */
+  export type ChecksumManifest = {}
 }
 

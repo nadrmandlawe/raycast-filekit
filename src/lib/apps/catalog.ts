@@ -90,3 +90,23 @@ export const IMAGE_EXTENSIONS = new Set([
   "svg",
 ]);
 export const TEXT_EXTENSIONS = new Set(["txt", "md", "markdown", "rtf", "csv", "log"]);
+
+/** URL schemes that open a file at a line: scheme://file/path:line:column. */
+export const EDITOR_URL_SCHEMES: Record<string, string> = {
+  "com.microsoft.VSCode": "vscode",
+  "com.microsoft.VSCodeInsiders": "vscode-insiders",
+  "com.todesktop.230313mzl4w4u92": "cursor",
+  "com.exafunction.windsurf": "windsurf",
+  "com.vscodium": "vscodium",
+  "dev.zed.Zed": "zed",
+};
+
+export function editorLineUrl(
+  bundleId: string | undefined,
+  path: string,
+  line: number,
+  column = 1,
+): string | undefined {
+  const scheme = bundleId ? EDITOR_URL_SCHEMES[bundleId] : undefined;
+  return scheme ? `${scheme}://file${encodeURI(path)}:${line}:${column}` : undefined;
+}

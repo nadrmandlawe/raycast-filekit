@@ -3,6 +3,11 @@ import { userInfo } from "node:os";
 import { join } from "node:path";
 import { formatBytes } from "./archive/entries";
 import { runFile } from "./shell/run";
+import { detectFileType } from "./dev/magic";
+import { textStats } from "./dev/text";
+import { looksBinary } from "./actions/paths";
+import { extensionOf } from "./filesystem/names";
+import { readFile } from "node:fs/promises";
 
 export interface FolderStats {
   bytes: number;
@@ -105,6 +110,25 @@ export async function describeItem(path: string): Promise<InfoRow[]> {
   }
   if (isLink) {
     rows.push({ label: "Points To", value: await readlink(path) });
+  }
+  if (info.isFile()) {
+    const magic = await detectFileType(path, extensionOf(path)).catch(() => undefined);
+    if (magic)
+      rows.push({
+        label: "Contents",
+        value: magic.extensionMatches ? magic.label : `${magic.label} (the extension suggests otherwise)`,
+      });
+    if (info.size <= 5 * 1024 * 1024) {
+      const buf = await readFile(path).catch(() => undefined);
+      if (buf && buf.length && !looksBinary(buf.subarray(0, 8192))) {
+        const t = textStats(buf);
+        rows.push({
+          label: "Text",
+          value: `${t.lines.toLocaleString()} lines · ${t.words.toLocaleString()} words · ${t.characters.toLocaleString()} characters`,
+        });
+        rows.push({ label: "Encoding", value: `${t.encoding} · ${t.lineEnding.toUpperCase()} line endings` });
+      }
+    }
   }
   if (spot.kMDItemPixelWidth && spot.kMDItemPixelHeight) {
     rows.push({ label: "Dimensions", value: `${spot.kMDItemPixelWidth} × ${spot.kMDItemPixelHeight}` });

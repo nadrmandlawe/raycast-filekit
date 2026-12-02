@@ -205,6 +205,13 @@ const ASSET_ICON: Record<string, string> = {
   "find-duplicates": "find-duplicates.png",
   "clean-up": "clean-up-storage.png",
   review: "clean-up-storage.png",
+  "format-data": "format-data.png",
+  compare: "compare-files.png",
+  "search-in-files": "search-in-files.png",
+  "transform-text": "transform-text.png",
+  "directory-tree": "directory-tree.png",
+  "project-inspector": "project-inspector.png",
+  "checksum-manifest": "checksum-manifest.png",
 };
 
 const SECTIONS: FileAction["section"][] = ["Clipboard", "File Management", "Convert & Compress", "Developer Tools"];

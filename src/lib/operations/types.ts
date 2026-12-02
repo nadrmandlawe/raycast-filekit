@@ -14,9 +14,13 @@ export const PRODUCING_TYPES = [
 /** Operations that relocated an existing item. Undo moves it back if it is unchanged and the old spot is free. */
 export const RELOCATING_TYPES = ["move", "rename", "organize"] as const;
 
+/** Operations that changed a file's contents in place. Undo restores the backed-up original. */
+export const EDITING_TYPES = ["edit"] as const;
+
 export type ProducingType = (typeof PRODUCING_TYPES)[number];
+export type EditingType = (typeof EDITING_TYPES)[number];
 export type RelocatingType = (typeof RELOCATING_TYPES)[number];
-export type OperationType = ProducingType | RelocatingType;
+export type OperationType = ProducingType | RelocatingType | EditingType;
 export type OperationStatus = "pending" | "completed" | "partial" | "failed" | "undone";
 
 export function isRelocating(type: OperationType): type is RelocatingType {
@@ -31,6 +35,8 @@ export interface OperationItem {
   originalPath?: string;
   /** For a replace: the path whose previous item went to the Trash. */
   replacedPath?: string;
+  /** For an in-place edit: where the original contents were kept. */
+  backupPath?: string;
 }
 
 export interface FileOperation {

@@ -55,6 +55,18 @@ Give any no-view command a hotkey in Raycast for one-keystroke use.
 
 Folder commands work on the selected folder, or the front Finder window's folder when nothing is selected. Nothing is ever deleted automatically: you choose between the Trash (restore from Finder) and `~/FileKit Review` (restore with Undo).
 
+### Developer tools
+
+| Command                | What it does                                                                                            |
+| ---------------------- | ------------------------------------------------------------------------------------------------------- |
+| Format & Validate Data | JSON, YAML and XML: validate with line and column, format, minify, sort keys.                           |
+| Compare Files          | Diff two files, or a file and the clipboard. Save a patch or open FileMerge.                            |
+| Directory Tree         | A `.gitignore`-aware tree to copy or save as `TREE.md`.                                                 |
+| Search in Files        | Text, word, case or regex search; ↵ opens the match at its line in your editor.                         |
+| Transform Text Files   | Line endings, BOM, trailing spaces, UTF-8, Base64, counts, split and merge. Undo restores the original. |
+| Project Inspector      | Languages, lines of code, dependencies, `.env` inspection and project snapshots.                        |
+| Checksum Manifest      | Create or verify `SHA256SUMS`.                                                                          |
+
 ### Manage
 
 | Command                     | What it does                                                                     |

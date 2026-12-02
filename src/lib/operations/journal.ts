@@ -6,10 +6,15 @@ import {
   type OperationStatus,
   type OperationType,
   PRODUCING_TYPES,
+  EDITING_TYPES,
   RELOCATING_TYPES,
 } from "./types";
 
-const OPERATION_TYPES: ReadonlySet<string> = new Set<string>([...PRODUCING_TYPES, ...RELOCATING_TYPES]);
+const OPERATION_TYPES: ReadonlySet<string> = new Set<string>([
+  ...PRODUCING_TYPES,
+  ...RELOCATING_TYPES,
+  ...EDITING_TYPES,
+]);
 const STATUSES: ReadonlySet<string> = new Set<OperationStatus>(["pending", "completed", "partial", "failed", "undone"]);
 
 function isFiniteNumber(value: unknown): value is number {
@@ -43,6 +48,7 @@ function validateItem(value: unknown): OperationItem | undefined {
     },
     ...(typeof value.originalPath === "string" ? { originalPath: value.originalPath } : {}),
     ...(typeof value.replacedPath === "string" ? { replacedPath: value.replacedPath } : {}),
+    ...(typeof value.backupPath === "string" ? { backupPath: value.backupPath } : {}),
   };
 }
 

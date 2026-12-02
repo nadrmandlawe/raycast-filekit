@@ -1,5 +1,25 @@
 # FileKit Changelog
 
+## [v1.6.0] - {PR_MERGE_DATE}
+
+### Added
+
+- Format & Validate Data: JSON (format with 2/4 spaces or tabs, minify, sort keys), YAML and XML. Errors show the line and column and open in your editor there
+- Compare Files: a unified diff of two files, or of one file and the clipboard. Save it as a patch or open both in FileMerge
+- Directory Tree: respects .gitignore and skips generated folders; adjust depth, show folders only or hidden files, copy it or save TREE.md
+- Search in Files: text, whole word, case-sensitive or regex search through the selection or a folder, skipping binaries and ignored folders. ↵ opens the match at its line in VS Code, Cursor, Zed, Windsurf or VSCodium
+- Transform Text Files: convert line endings, trim trailing whitespace, remove the BOM, convert to UTF-8, add a final newline, tabs to spaces; Base64 encode, data URLs and decode; split by lines and merge
+- Project Inspector: languages, lines of code and dependencies (package.json, pyproject.toml, requirements.txt, go.mod, Cargo.toml), plus project snapshots (tree, SHA256SUMS and a zip of the tracked files)
+- Inspect .env: keys with values hidden until you reveal them, duplicate and empty flags, and .env.example creation
+- Checksum Manifest: create or verify SHA256SUMS
+- File Info shows the real content type (from the file's bytes, flagging a wrong extension) and text statistics
+- All of the above in File Actions
+
+### Notes
+
+- In-place edits keep the original in FileKit's support folder for 30 days, so Undo can restore it.
+- Searches and trees skip node_modules, .git, build output and anything in .gitignore.
+
 ## [v1.5.0] - {PR_MERGE_DATE}
 
 ### Added

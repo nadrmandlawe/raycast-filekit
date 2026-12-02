@@ -387,6 +387,62 @@
       "mode": "view",
       "subtitle": "File Kit",
       "icon": "select-files.png"
+    },
+    {
+      "name": "format-data",
+      "title": "Format & Validate Data",
+      "description": "Validate, format, minify or sort JSON, YAML and XML files with a preview",
+      "mode": "view",
+      "subtitle": "File Kit",
+      "icon": "format-data.png"
+    },
+    {
+      "name": "compare-files",
+      "title": "Compare Files",
+      "description": "Diff two selected files, or one file with the clipboard",
+      "mode": "view",
+      "subtitle": "File Kit",
+      "icon": "compare-files.png"
+    },
+    {
+      "name": "directory-tree",
+      "title": "Directory Tree",
+      "description": "A tree of the folder that respects .gitignore, to copy or save as TREE.md",
+      "mode": "view",
+      "subtitle": "File Kit",
+      "icon": "directory-tree.png"
+    },
+    {
+      "name": "search-in-files",
+      "title": "Search in Files",
+      "description": "Find text or a pattern in the selected files or folder and open it in your editor",
+      "mode": "view",
+      "subtitle": "File Kit",
+      "icon": "search-in-files.png"
+    },
+    {
+      "name": "transform-text",
+      "title": "Transform Text Files",
+      "description": "Line endings, BOM, trailing spaces, UTF-8, Base64, counts, split and merge",
+      "mode": "view",
+      "subtitle": "File Kit",
+      "icon": "transform-text.png"
+    },
+    {
+      "name": "project-inspector",
+      "title": "Project Inspector",
+      "description": "Languages, lines of code and dependencies of a project, plus snapshots",
+      "mode": "view",
+      "subtitle": "File Kit",
+      "icon": "project-inspector.png"
+    },
+    {
+      "name": "checksum-manifest",
+      "title": "Checksum Manifest",
+      "description": "Create or verify a SHA256SUMS file",
+      "mode": "view",
+      "subtitle": "File Kit",
+      "icon": "checksum-manifest.png"
     }
   ],
   "preferences": [

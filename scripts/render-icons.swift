@@ -531,6 +531,55 @@ let icons: [(String, Accent, Draw)] = [
     let inner = rounded([(310, 286), (392, 332), (352, 342), (380, 398), (366, 404), (338, 348), (310, 376)], 4)
     fill(inner, P)
   }),
+  // Developer toolkit (v1.6)
+  ("format-data", .mint, {
+    doc(132, 96, lines: false)
+    text("{ }", 230, 250, 96, .bold, mono: true)
+    badge(.check)
+  }),
+  ("compare-files", .teal, {
+    shape(rect(100, 120, 140, 272, 30))
+    shape(rect(272, 120, 140, 272, 30))
+    for i in 0..<4 {
+      let y = 176 + CGFloat(i) * 48
+      stroke(line([(132, y), (132 + (i == 1 ? 52 : 76), y)]), P.withAlphaComponent(i == 1 ? 1 : 0.5), 18)
+      stroke(line([(304, y), (304 + (i == 2 ? 52 : 76), y)]), P.withAlphaComponent(i == 2 ? 1 : 0.5), 18)
+    }
+  }),
+  ("directory-tree", .graphite, {
+    stroke(line([(170, 180), (170, 376), (262, 376)]), P, 22)
+    stroke(line([(170, 250), (262, 250)]), P, 22)
+    for (x, y, w) in [(112.0, 108.0, 116.0), (262.0, 214.0, 140.0), (262.0, 340.0, 140.0)] {
+      let n = rect(CGFloat(x), CGFloat(y), CGFloat(w), 72, 22)
+      fill(n, T)
+      shape(n)
+    }
+  }),
+  ("search-in-files", .teal, {
+    doc(112, 92, 180, 236)
+    fill(circle(318, 316, 92), T)
+    shape(circle(318, 316, 70))
+    stroke(line([(370, 368), (420, 418)]), P, 34)
+  }),
+  ("transform-text", .mint, {
+    shape(rect(104, 112, 304, 288, 52))
+    text("¶", 256, 256, 200, .bold)
+  }),
+  ("project-inspector", .teal, {
+    window(110, 120, 292, 272)
+    for (i, h) in [70.0, 130.0, 96.0].enumerated() {
+      let x = 156 + CGFloat(i) * 72
+      fill(rect(x, 360 - CGFloat(h), 48, CGFloat(h), 12), P.withAlphaComponent(i == 1 ? 1 : 0.6))
+    }
+  }),
+  ("checksum-manifest", .mint, {
+    shape(rect(112, 96, 288, 320, 40))
+    for i in 0..<3 {
+      let y = 168 + CGFloat(i) * 80
+      stroke(line([(152, y), (172, y + 20), (206, y - 16)]), P, 20)
+      stroke(line([(240, y + 2), (360, y + 2)]), P.withAlphaComponent(0.55), 20)
+    }
+  }),
 ]
 
 // MARK: Rendering

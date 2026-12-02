@@ -28,6 +28,7 @@ const TYPE_ICON: Record<FileOperation["type"], string> = {
   move: "move-to.png",
   rename: "batch-rename.png",
   organize: "smart-organize.png",
+  edit: "transform-text.png",
 };
 
 function ago(timestamp: number): string {

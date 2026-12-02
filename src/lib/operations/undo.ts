@@ -2,6 +2,7 @@ import { readdir, rm, rmdir } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { compareWithDisk, IGNORABLE_NAMES } from "../filesystem/stat";
 import { relocateAll } from "../rename/relocate";
+import { renameNoReplace } from "../filesystem/transfer";
 import { type FileOperation, isRelocating, type OperationItem, type OperationStatus } from "./types";
 
 export type ItemOutcome =
@@ -55,6 +56,24 @@ export async function undoOperation(op: FileOperation, trash: (path: string) => 
     const check = await checkItem(item, op.type === "create-folder");
     if ("result" in check) {
       outcomes.push(check);
+      continue;
+    }
+    if (op.type === "edit") {
+      if (!item.backupPath) {
+        outcomes.push({ path: item.path, result: "refused", reason: "The original wasn't backed up" });
+        continue;
+      }
+      try {
+        await trash(item.path);
+        await renameNoReplace(item.backupPath, item.path);
+        outcomes.push({ path: item.path, result: "restored" });
+      } catch (error) {
+        outcomes.push({
+          path: item.path,
+          result: "refused",
+          reason: `Couldn't restore ${basename(item.path)}: ${(error as Error).message}`,
+        });
+      }
       continue;
     }
     if (relocating) {
@@ -116,6 +135,8 @@ export async function undoOperation(op: FileOperation, trash: (path: string) => 
       done > 0 ? `Undid ${done} of ${op.items.length}. ${refused[0].reason}` : `Not undone: ${refused[0].reason}`;
   } else if (done === 0 && gone > 0) {
     summary = "Nothing to undo: it was already removed";
+  } else if (op.type === "edit") {
+    summary = `Restored the original ${count(done)}`;
   } else if (relocating) {
     summary = `Moved ${count(done)} back`;
   } else {
