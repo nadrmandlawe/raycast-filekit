@@ -23,6 +23,10 @@ import { ProjectView } from "./dev/ProjectView";
 import { SearchView } from "./dev/SearchView";
 import { TransformView } from "./dev/TransformView";
 import { TreeView } from "./dev/TreeView";
+import { CommentGate, DatesForm } from "./macos/DatesForm";
+import { TagsView } from "./macos/TagsView";
+import { createLinks } from "../lib/actions/metadata-flows";
+import { quickLook, revealForAirDrop } from "../lib/macos/metadata";
 
 /** Actions from later versions (archives, bulk rename, info). Kept separate so File Actions stays small. */
 export function extraFileActions(): FileAction[] {
@@ -226,6 +230,63 @@ export function extraFileActions(): FileAction[] {
       icon: Icon.CheckList,
       keywords: ["sha256sums", "verify"],
       view: (p, prefs) => <ManifestView paths={p} prefs={prefs} />,
+    },
+    {
+      id: "quick-look",
+      section: "Clipboard",
+      title: "Quick Look",
+      icon: Icon.Eye,
+      keywords: ["preview"],
+      run: async (p) => quickLook(p),
+    },
+    {
+      id: "tags",
+      section: "File Management",
+      title: "Tags…",
+      icon: Icon.Tag,
+      keywords: ["label", "color", "finder tag"],
+      view: (p, prefs) => <TagsView paths={p} prefs={prefs} />,
+    },
+    {
+      id: "dates",
+      section: "File Management",
+      title: "Change Dates…",
+      icon: Icon.Calendar,
+      keywords: ["created", "modified", "timestamp"],
+      view: (p, prefs) => <DatesForm paths={p} prefs={prefs} />,
+    },
+    {
+      id: "comment",
+      section: "File Management",
+      title: "Finder Comment…",
+      icon: Icon.SpeechBubble,
+      keywords: ["note", "get info"],
+      applies: (i) => i.paths.length === 1,
+      view: (p, prefs) => <CommentGate path={p[0]} prefs={prefs} />,
+    },
+    {
+      id: "alias",
+      section: "File Management",
+      title: "Make Alias",
+      icon: Icon.Link,
+      keywords: ["shortcut"],
+      run: (p, prefs) => createLinks(p, "alias", prefs),
+    },
+    {
+      id: "symlink",
+      section: "Developer Tools",
+      title: "Make Symbolic Link",
+      icon: Icon.Link,
+      keywords: ["ln", "symlink"],
+      run: (p, prefs) => createLinks(p, "symlink", prefs),
+    },
+    {
+      id: "airdrop",
+      section: "Clipboard",
+      title: "Reveal for AirDrop",
+      icon: Icon.Wifi,
+      keywords: ["share", "send"],
+      run: (p) => revealForAirDrop(p),
     },
   ];
 }

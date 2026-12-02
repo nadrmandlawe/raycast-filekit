@@ -152,6 +152,20 @@ declare namespace Preferences {
   export type ProjectInspector = ExtensionPreferences & {}
   /** Preferences accessible in the `checksum-manifest` command */
   export type ChecksumManifest = ExtensionPreferences & {}
+  /** Preferences accessible in the `manage-tags` command */
+  export type ManageTags = ExtensionPreferences & {}
+  /** Preferences accessible in the `search-files` command */
+  export type SearchFiles = ExtensionPreferences & {}
+  /** Preferences accessible in the `finder-windows` command */
+  export type FinderWindows = ExtensionPreferences & {}
+  /** Preferences accessible in the `go-to-folder` command */
+  export type GoToFolder = ExtensionPreferences & {}
+  /** Preferences accessible in the `drives` command */
+  export type Drives = ExtensionPreferences & {}
+  /** Preferences accessible in the `quick-look` command */
+  export type QuickLook = ExtensionPreferences & {}
+  /** Preferences accessible in the `change-dates` command */
+  export type ChangeDates = ExtensionPreferences & {}
 }
 
 declare namespace Arguments {
@@ -262,5 +276,22 @@ declare namespace Arguments {
   export type ProjectInspector = {}
   /** Arguments passed to the `checksum-manifest` command */
   export type ChecksumManifest = {}
+  /** Arguments passed to the `manage-tags` command */
+  export type ManageTags = {}
+  /** Arguments passed to the `search-files` command */
+  export type SearchFiles = {
+  /** name or tag:Red */
+  "query": string
+}
+  /** Arguments passed to the `finder-windows` command */
+  export type FinderWindows = {}
+  /** Arguments passed to the `go-to-folder` command */
+  export type GoToFolder = {}
+  /** Arguments passed to the `drives` command */
+  export type Drives = {}
+  /** Arguments passed to the `quick-look` command */
+  export type QuickLook = {}
+  /** Arguments passed to the `change-dates` command */
+  export type ChangeDates = {}
 }
 

@@ -21,6 +21,15 @@ function isFiniteNumber(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value);
 }
 
+function validatePrevious(p: Record<string, unknown>) {
+  return {
+    ...(Array.isArray(p.tags) ? { tags: p.tags.filter((t): t is string => typeof t === "string").slice(0, 100) } : {}),
+    ...(isFiniteNumber(p.modifiedMs) ? { modifiedMs: p.modifiedMs } : {}),
+    ...(isFiniteNumber(p.createdMs) ? { createdMs: p.createdMs } : {}),
+    ...(typeof p.comment === "string" ? { comment: p.comment.slice(0, 1000) } : {}),
+  };
+}
+
 function validateItem(value: unknown): OperationItem | undefined {
   if (!isRecord(value) || typeof value.path !== "string" || !isRecord(value.fingerprint)) {
     return undefined;
@@ -49,6 +58,7 @@ function validateItem(value: unknown): OperationItem | undefined {
     ...(typeof value.originalPath === "string" ? { originalPath: value.originalPath } : {}),
     ...(typeof value.replacedPath === "string" ? { replacedPath: value.replacedPath } : {}),
     ...(typeof value.backupPath === "string" ? { backupPath: value.backupPath } : {}),
+    ...(isRecord(value.previous) ? { previous: validatePrevious(value.previous) } : {}),
   };
 }
 

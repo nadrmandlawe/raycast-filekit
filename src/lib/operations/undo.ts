@@ -3,6 +3,8 @@ import { basename, join } from "node:path";
 import { compareWithDisk, IGNORABLE_NAMES } from "../filesystem/stat";
 import { relocateAll } from "../rename/relocate";
 import { renameNoReplace } from "../filesystem/transfer";
+import { setDates, writeComment } from "../macos/metadata";
+import { writeTags } from "../macos/tags";
 import { type FileOperation, isRelocating, type OperationItem, type OperationStatus } from "./types";
 
 export type ItemOutcome =
@@ -56,6 +58,23 @@ export async function undoOperation(op: FileOperation, trash: (path: string) => 
     const check = await checkItem(item, op.type === "create-folder");
     if ("result" in check) {
       outcomes.push(check);
+      continue;
+    }
+    if (op.type === "metadata") {
+      const prev = item.previous ?? {};
+      try {
+        if (prev.tags) await writeTags({ [item.path]: prev.tags });
+        if (prev.modifiedMs !== undefined || prev.createdMs !== undefined)
+          await setDates(item.path, { modifiedMs: prev.modifiedMs, createdMs: prev.createdMs });
+        if (prev.comment !== undefined) await writeComment(item.path, prev.comment);
+        outcomes.push({ path: item.path, result: "restored" });
+      } catch (error) {
+        outcomes.push({
+          path: item.path,
+          result: "refused",
+          reason: `Couldn't restore ${basename(item.path)}: ${(error as Error).message}`,
+        });
+      }
       continue;
     }
     if (op.type === "edit") {
@@ -137,6 +156,8 @@ export async function undoOperation(op: FileOperation, trash: (path: string) => 
     summary = "Nothing to undo: it was already removed";
   } else if (op.type === "edit") {
     summary = `Restored the original ${count(done)}`;
+  } else if (op.type === "metadata") {
+    summary = `Restored the previous tags or dates of ${count(done)}`;
   } else if (relocating) {
     summary = `Moved ${count(done)} back`;
   } else {

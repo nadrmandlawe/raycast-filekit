@@ -8,6 +8,8 @@ import { textStats } from "./dev/text";
 import { looksBinary } from "./actions/paths";
 import { extensionOf } from "./filesystem/names";
 import { readFile } from "node:fs/promises";
+import { listXattrs, permissionDetails, readComment } from "./macos/metadata";
+import { readTags } from "./macos/tags";
 
 export interface FolderStats {
   bytes: number;
@@ -143,6 +145,16 @@ export async function describeItem(path: string): Promise<InfoRow[]> {
   rows.push({ label: "Created", value: info.birthtime.toLocaleString() });
   rows.push({ label: "Modified", value: info.mtime.toLocaleString() });
   rows.push({ label: "Permissions", value: permissionString(info.mode, info.isDirectory(), isLink) });
+  const perms = await permissionDetails(path).catch(() => undefined);
+  if (perms) rows.push({ label: "Owner and Group", value: `${perms.owner}:${perms.group}` });
+  if (perms?.acl.length) rows.push({ label: "Access Control", value: perms.acl.join("; ") });
+  const tags = (await readTags([path]).catch(() => ({}) as Record<string, string[]>))[path] ?? [];
+  if (tags.length) rows.push({ label: "Tags", value: tags.join(", ") });
+  const comment = await readComment(path);
+  if (comment) rows.push({ label: "Comment", value: comment });
+  const xattrs = await listXattrs(path);
+  if (xattrs.length)
+    rows.push({ label: "Extended Attributes", value: xattrs.map((x) => `${x.name} (${x.bytes} B)`).join(", ") });
   rows.push({
     label: "Owner",
     value: info.uid === userInfo().uid ? `${userInfo().username} (you)` : `uid ${info.uid}`,

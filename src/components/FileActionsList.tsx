@@ -212,6 +212,9 @@ const ASSET_ICON: Record<string, string> = {
   "directory-tree": "directory-tree.png",
   "project-inspector": "project-inspector.png",
   "checksum-manifest": "checksum-manifest.png",
+  "quick-look": "quick-look.png",
+  tags: "manage-tags.png",
+  dates: "change-dates.png",
 };
 
 const SECTIONS: FileAction["section"][] = ["Clipboard", "File Management", "Convert & Compress", "Developer Tools"];

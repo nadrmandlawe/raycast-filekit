@@ -15,7 +15,7 @@ export const PRODUCING_TYPES = [
 export const RELOCATING_TYPES = ["move", "rename", "organize"] as const;
 
 /** Operations that changed a file's contents in place. Undo restores the backed-up original. */
-export const EDITING_TYPES = ["edit"] as const;
+export const EDITING_TYPES = ["edit", "metadata"] as const;
 
 export type ProducingType = (typeof PRODUCING_TYPES)[number];
 export type EditingType = (typeof EDITING_TYPES)[number];
@@ -25,6 +25,13 @@ export type OperationStatus = "pending" | "completed" | "partial" | "failed" | "
 
 export function isRelocating(type: OperationType): type is RelocatingType {
   return (RELOCATING_TYPES as readonly string[]).includes(type);
+}
+
+export interface PreviousMetadata {
+  tags?: string[];
+  modifiedMs?: number;
+  createdMs?: number;
+  comment?: string;
 }
 
 export interface OperationItem {
@@ -37,6 +44,8 @@ export interface OperationItem {
   replacedPath?: string;
   /** For an in-place edit: where the original contents were kept. */
   backupPath?: string;
+  /** For a metadata change: the values before it, restored by Undo. */
+  previous?: PreviousMetadata;
 }
 
 export interface FileOperation {

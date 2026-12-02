@@ -9,7 +9,8 @@ export interface NameParts {
  */
 export function splitName(name: string): NameParts {
   const dot = name.lastIndexOf(".");
-  if (dot <= 0 || dot === name.length - 1) {
+  // "a.txt link" or "v1.0 final" have no extension: an extension never contains whitespace.
+  if (dot <= 0 || dot === name.length - 1 || /\s/.test(name.slice(dot))) {
     return { base: name, ext: "" };
   }
   return { base: name.slice(0, dot), ext: name.slice(dot) };
