@@ -11,6 +11,7 @@ import { pdfFileActions } from "./pdf/pdf-actions";
 import { mediaFileActions } from "./media/media-actions";
 import { searchFileActions } from "./search/search-actions";
 import { securityFileActions } from "./security/security-actions";
+import { syncFileActions } from "./sync/sync-actions";
 import type { FileAction, SelectionInfo } from "./file-action-types";
 import {
   copyContents,
@@ -225,6 +226,8 @@ export const ASSET_ICON: Record<string, string> = {
   "secure-share": "security-privacy.png",
   encrypt: "security-privacy.png",
   "scan-secrets": "security-privacy.png",
+  "compare-folders": "compare-sync.png",
+  "sync-folder": "compare-sync.png",
 };
 
 /** A source of actions. Providers are how new groups of actions plug in without touching the views. */
@@ -240,6 +243,7 @@ export const ACTION_PROVIDERS: ActionProvider[] = [
   { id: "media", actions: mediaFileActions },
   { id: "search", actions: searchFileActions },
   { id: "security", actions: securityFileActions },
+  { id: "sync", actions: syncFileActions },
 ];
 
 export function allFileActions(): FileAction[] {

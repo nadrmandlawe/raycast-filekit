@@ -13,6 +13,7 @@ import { workflowsSpec } from "../../src/lib/workflows/engine";
 import { homeSpec } from "../../src/lib/home/state";
 import { mediaPresetsSpec } from "../../src/lib/media/presets";
 import { savedSearchesSpec } from "../../src/lib/search/saved";
+import { syncProfilesSpec } from "../../src/lib/sync/profiles";
 
 /** Every stored document, as each released version wrote it. Loading must never throw or lose valid data. */
 const FIXTURES: [string, VersionedSpec<unknown>, string, (v: unknown) => void][] = [
@@ -100,6 +101,12 @@ const FIXTURES: [string, VersionedSpec<unknown>, string, (v: unknown) => void][]
           query: { folders: ["/Users/x"], match: "all", conditions: [{ field: "extension", values: ["pdf"] }] },
         },
       ]),
+  ],
+  [
+    "sync profiles v2.5",
+    syncProfilesSpec as VersionedSpec<unknown>,
+    '{"version":1,"data":[{"id":"sync-1","name":"Backup","source":"/a","dest":"/b","mode":"mirror","method":"quick","conflicts":"skip","ignore":[]}]}',
+    (v) => expect((v as { mode: string }[])[0].mode).toBe("mirror"),
   ],
   [
     "recent tags v1.8",

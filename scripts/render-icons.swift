@@ -376,6 +376,16 @@ let icons: [(String, Accent, Draw)] = [
   ("optimize-images", .pink, { frame(104, 112); badge(.bolt) }),
   ("media-toolkit", .pink, { frame(104, 112); badge(.play) }),
 
+  // Sync
+  ("compare-sync", .teal, {
+    folder(84, 176, 152, 128)
+    folder(276, 176, 152, 128)
+    stroke(line([(196, 372), (300, 372)]), P, 22)
+    fill(rounded([(300, 348), (336, 372), (300, 396)], 6), P)
+    stroke(line([(316, 116), (212, 116)]), P, 22)
+    fill(rounded([(212, 92), (176, 116), (212, 140)], 6), P)
+  }),
+
   // Security
   ("security-privacy", .indigo, {
     // shield with a keyhole

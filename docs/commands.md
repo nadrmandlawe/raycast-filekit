@@ -1,6 +1,6 @@
 # Commands
 
-FileKit has 61 commands. Every one can get its own hotkey or alias in Raycast Settings → Extensions → FileKit, and any you don't use can be disabled there.
+FileKit has 62 commands. Every one can get its own hotkey or alias in Raycast Settings → Extensions → FileKit, and any you don't use can be disabled there.
 
 | Command                     | Type    | What it does                                                                                                                                                                                                                 |
 | --------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -46,6 +46,7 @@ FileKit has 61 commands. Every one can get its own hotkey or alias in Raycast Se
 | Import & Export Settings    | Window  | Back up or move your templates, workflows and favorite folders                                                                                                                                                               |
 | Open in Git Client          | Instant | Open the git project of the selection in Tower, Fork, GitHub Desktop or your chosen client                                                                                                                                   |
 | Smart Organize              | Window  | Preview and sort a folder by type, date or your own rules, with Undo                                                                                                                                                         |
+| Compare & Sync              | Window  | Compare two folders and sync them safely: update, mirror or two-way, with a preview, undo, saved backup profiles, verify and restore.                                                                                        |
 | Manage Organize Rules       | Window  | Create and edit reusable rules for Smart Organize                                                                                                                                                                            |
 | Find Duplicates             | Window  | Find files with identical contents and clear out the extra copies                                                                                                                                                            |
 | Analyze Folder              | Window  | See what takes up space: contents, kinds, extensions, largest and oldest files                                                                                                                                               |

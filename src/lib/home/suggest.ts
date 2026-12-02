@@ -17,6 +17,7 @@ export function suggestActions(sel: SelectionShape): string[] {
   if (paths.length === 0) return [];
   const files = paths.length - folders;
   const names = paths.map((p) => p.split("/").pop() ?? p);
+  if (folders === 2 && paths.length === 2) return ["compare-folders", "copy-path", "find-duplicates"];
   if (folders === 1 && paths.length === 1) {
     return [
       "smart-organize",

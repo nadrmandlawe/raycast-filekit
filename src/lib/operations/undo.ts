@@ -78,7 +78,8 @@ export async function undoOperation(op: FileOperation, trash: (path: string) => 
       }
       continue;
     }
-    if (op.type === "edit") {
+    const syncing = op.type === "sync";
+    if (op.type === "edit" || (syncing && item.backupPath)) {
       if (!item.backupPath) {
         outcomes.push({ path: item.path, result: "refused", reason: "The original wasn't backed up" });
         continue;
@@ -96,7 +97,7 @@ export async function undoOperation(op: FileOperation, trash: (path: string) => 
       }
       continue;
     }
-    if (relocating) {
+    if (relocating || (syncing && item.originalPath)) {
       if (item.originalPath) {
         toRestore.push(item);
       } else {
@@ -157,6 +158,8 @@ export async function undoOperation(op: FileOperation, trash: (path: string) => 
     summary = "Nothing to undo: it was already removed";
   } else if (op.type === "edit") {
     summary = `Restored the original ${count(done)}`;
+  } else if (op.type === "sync") {
+    summary = `Undid the sync: ${count(done)} restored`;
   } else if (op.type === "metadata") {
     summary = `Restored the previous tags, dates or permissions of ${count(done)}`;
   } else if (relocating) {

@@ -12,11 +12,11 @@ Everything runs on your Mac. Nothing is ever overwritten silently, and core feat
 
 Open **FileKit** in Raycast. It's the home for everything below: search any command, workflow or action, see what fits the files you've selected in Finder, pin your favorites, and undo recent work. The first time, it walks you through Finder access and choosing your apps.
 
-To keep Raycast's search tidy, only the main commands are on at first: FileKit (Home), New File, Quick New File, New File from Clipboard, New Folder, File Actions, Copy Path, Copy to…, Move to…, Batch Rename, Convert Files, PDF Toolkit, Smart Organize, Search Files, Undo Last FileKit Operation and FileKit History. Everything else is always reachable from Home and File Actions.
+To keep Raycast's search tidy, only the main commands are on at first: FileKit (Home), New File, Quick New File, New File from Clipboard, New Folder, File Actions, Copy Path, Copy to…, Move to…, Batch Rename, Convert Files, PDF Toolkit, Smart Organize, Compare & Sync, Search Files, Undo Last FileKit Operation and FileKit History. Everything else is always reachable from Home and File Actions.
 
 ### Turn on more commands
 
-Any of the 61 commands can have its own entry in root search and its own hotkey: open Raycast Settings → Extensions → FileKit and tick the commands you want. [docs/commands.md](docs/commands.md) lists them all.
+Any of the 62 commands can have its own entry in root search and its own hotkey: open Raycast Settings → Extensions → FileKit and tick the commands you want. [docs/commands.md](docs/commands.md) lists them all.
 
 ## Commands
 
@@ -76,6 +76,15 @@ Every PDF operation writes a new file next to the original (Edit Details changes
 Built on ImageIO and AVFoundation, so it needs nothing installed. With ffmpeg (`brew install ffmpeg`) it can also normalize volume, merge clips or audio, change frame rates, edit tags and cover art, and draw waveforms; those items say "Needs ffmpeg" until it's there.
 
 Batch Rename and workflow renames can use the file's own metadata: `{taken}` (date taken), `{width}`, `{height}`, `{camera}`, `{artist}`, `{album}`, `{title}` and `{duration}`, for example `{taken} {camera} {n}`.
+
+### Compare and sync folders
+
+**Compare & Sync** compares two folders (select two in Finder to start with them) and shows what's identical, new, changed, newer on the other side, or only in the destination. Compare by size and date, or by contents.
+
+- **Update** copies new and changed files; **Add only** never changes anything; **Mirror** also removes what isn't in the source; **Two-way** keeps both folders in step and flags files edited on both sides.
+- Nothing is overwritten or deleted: replaced and removed items move into `.FileKit Versions` inside that folder, and Undo reverses a whole sync. Copies keep their dates, so running a sync again after an interruption only does what's left.
+- Ignore patterns work like `.gitignore`. Exclude single items, or compare two text files side by side, from the preview.
+- Save **profiles** for backups and run them again, **Verify by Contents**, or **Restore from Destination**. External drives and servers work once they're connected; dates are compared with a 2-second tolerance so FAT and SMB volumes don't show false changes.
 
 ### Security and privacy
 

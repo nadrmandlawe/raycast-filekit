@@ -17,6 +17,7 @@ import type { FileOperation } from "../operations/types";
 import { runsSpec, type WorkflowRun } from "../workflows/history";
 import { type MediaPreset, validatePresets } from "../media/presets";
 import { type SavedSearch, validateSavedSearches } from "../search/saved";
+import { type SyncProfile, validateProfiles } from "../sync/profiles";
 
 /** Everything beyond settings: recent places and tags, Home pins, and (optionally) history. */
 export interface BundleExtras {
@@ -45,6 +46,8 @@ export interface SettingsBundle {
   mediaPresets?: MediaPreset[];
   /** Since v2.3. */
   savedSearches?: SavedSearch[];
+  /** Since v2.5. */
+  syncProfiles?: SyncProfile[];
   extras?: BundleExtras;
   /** Set for shareable subsets; these always merge into what you have. */
   collection?: Collection;
@@ -63,6 +66,7 @@ export function collectionParts(parts: BundleParts, collection: Collection): Bun
     organizeRules: collection === "workflows" ? parts.organizeRules : [],
     mediaPresets: collection === "workflows" ? parts.mediaPresets : [],
     savedSearches: collection === "workflows" ? parts.savedSearches : [],
+    syncProfiles: [],
   };
 }
 
@@ -124,6 +128,7 @@ export function parseBundle(text: string): ParsedBundle {
       organizeRules: rules.items,
       ...(Array.isArray(raw.mediaPresets) ? { mediaPresets: validatePresets(raw.mediaPresets) } : {}),
       ...(Array.isArray(raw.savedSearches) ? { savedSearches: validateSavedSearches(raw.savedSearches) } : {}),
+      ...(Array.isArray(raw.syncProfiles) ? { syncProfiles: validateProfiles(raw.syncProfiles) } : {}),
       ...(isRecord(raw.extras) ? { extras: parseExtras(raw.extras) } : {}),
     },
     ...(raw.collection === "workflows" || raw.collection === "templates" ? { collection: raw.collection } : {}),
@@ -184,6 +189,7 @@ export function combine(current: BundleParts, incoming: BundleParts, mode: Impor
     organizeRules: mergeById(current.organizeRules, incoming.organizeRules),
     mediaPresets: mergeById(current.mediaPresets ?? [], incoming.mediaPresets ?? []),
     savedSearches: mergeById(current.savedSearches ?? [], incoming.savedSearches ?? []),
+    syncProfiles: mergeById(current.syncProfiles ?? [], incoming.syncProfiles ?? []),
     ...(current.extras || incoming.extras ? { extras: mergeExtras(current.extras, incoming.extras) } : {}),
     favoriteFolders: [...favorites.values()],
     typeUsage: {

@@ -450,6 +450,22 @@
       "icon": "smart-organize.png"
     },
     {
+      "name": "compare-sync",
+      "title": "Compare & Sync",
+      "subtitle": "FileKit",
+      "description": "Compare two folders and sync them safely: update, mirror or two-way, with a preview, undo, saved backup profiles, verify and restore.",
+      "mode": "view",
+      "icon": "compare-sync.png",
+      "keywords": [
+        "sync",
+        "backup",
+        "mirror",
+        "compare",
+        "folders",
+        "diff"
+      ]
+    },
+    {
       "name": "manage-organize-rules",
       "title": "Manage Organize Rules",
       "description": "Create and edit reusable rules for Smart Organize",

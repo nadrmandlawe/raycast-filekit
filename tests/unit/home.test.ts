@@ -36,6 +36,7 @@ describe("FileKit Home", () => {
       "convert-files",
       "pdf-toolkit",
       "smart-organize",
+      "compare-sync",
       "search-files",
     ]);
   });

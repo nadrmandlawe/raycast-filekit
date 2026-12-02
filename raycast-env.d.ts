@@ -138,6 +138,8 @@ declare namespace Preferences {
   export type OpenInGitClient = ExtensionPreferences & {}
   /** Preferences accessible in the `smart-organize` command */
   export type SmartOrganize = ExtensionPreferences & {}
+  /** Preferences accessible in the `compare-sync` command */
+  export type CompareSync = ExtensionPreferences & {}
   /** Preferences accessible in the `manage-organize-rules` command */
   export type ManageOrganizeRules = ExtensionPreferences & {}
   /** Preferences accessible in the `find-duplicates` command */
@@ -272,6 +274,8 @@ declare namespace Arguments {
   export type OpenInGitClient = {}
   /** Arguments passed to the `smart-organize` command */
   export type SmartOrganize = {}
+  /** Arguments passed to the `compare-sync` command */
+  export type CompareSync = {}
   /** Arguments passed to the `manage-organize-rules` command */
   export type ManageOrganizeRules = {}
   /** Arguments passed to the `find-duplicates` command */

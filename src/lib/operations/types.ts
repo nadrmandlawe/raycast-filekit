@@ -16,7 +16,8 @@ export const PRODUCING_TYPES = [
 export const RELOCATING_TYPES = ["move", "rename", "organize"] as const;
 
 /** Operations that changed a file's contents in place. Undo restores the backed-up original. */
-export const EDITING_TYPES = ["edit", "metadata"] as const;
+/** Edits in place. "sync" mixes copies (trashed on undo), replacements (restored) and removals (moved back). */
+export const EDITING_TYPES = ["edit", "metadata", "sync"] as const;
 
 export type ProducingType = (typeof PRODUCING_TYPES)[number];
 export type EditingType = (typeof EDITING_TYPES)[number];

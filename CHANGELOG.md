@@ -1,5 +1,20 @@
 # FileKit Changelog
 
+## [v2.5.0] - {PR_MERGE_DATE}
+
+### Added
+
+- **Compare & Sync** (on by default): compare two folders by size and date or by contents, with counters for identical, new, changed, newer in destination, only in destination and needs review
+- Sync modes: **Update**, **Add only**, **Mirror**, and **Two-way**. Two-way remembers the last sync, so it can tell deletions from new files and flags files changed on both sides
+- A preview before anything happens; exclude items, keep both copies or use the source for conflicts, and compare two text files side by side
+- **Safe by design**: replaced and removed items are moved into `.FileKit Versions` instead of being overwritten or deleted, and Undo reverses a sync. Copies keep their dates, so an interrupted sync finishes when run again
+- **Profiles** for backups, plus **Verify by Contents** and **Restore from Destination**; profiles are part of backups
+- Compare Folders (two folders selected) and Sync This Folder To… in File Actions
+
+### Not included
+
+- Snapshot manifests; use Checksum Manifest or Verify by Contents instead
+
 ## [v2.4.0] - {PR_MERGE_DATE}
 
 ### Added

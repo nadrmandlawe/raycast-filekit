@@ -26,6 +26,7 @@ const TYPE_ICON: Record<FileOperation["type"], string> = {
   convert: "convert-files.png",
   scaffold: "create-project.png",
   process: "pdf-toolkit.png",
+  sync: "compare-sync.png",
   move: "move-to.png",
   rename: "batch-rename.png",
   organize: "smart-organize.png",

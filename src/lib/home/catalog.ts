@@ -45,6 +45,7 @@ export const COMMAND_CATEGORY: Record<string, HomeCategory> = {
   "recognize-text": "Convert",
   "media-toolkit": "Convert",
   "security-privacy": "Manage",
+  "compare-sync": "Organize",
   "compress-files": "Convert",
   "extract-archive": "Convert",
   "smart-organize": "Organize",
