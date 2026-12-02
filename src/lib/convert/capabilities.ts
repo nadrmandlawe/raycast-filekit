@@ -9,7 +9,7 @@ const BUILT_IN: Partial<Record<ToolName, string>> = {
   avconvert: "/usr/bin/avconvert",
   osascript: "/usr/bin/osascript",
 };
-const OPTIONAL: ToolName[] = ["ffmpeg", "ffprobe", "cwebp", "dwebp"];
+const OPTIONAL: ToolName[] = ["ffmpeg", "ffprobe", "cwebp", "dwebp", "gs"];
 
 const ALIASES: Record<string, string[]> = { jpeg: ["jpg", "jpe"], tiff: ["tif"], heic: ["heif"], jp2: ["j2k"] };
 

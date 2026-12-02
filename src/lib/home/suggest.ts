@@ -32,8 +32,12 @@ export function suggestActions(sel: SelectionShape): string[] {
   if (folders === 0) {
     const kinds = new Set(names.map(kindOf));
     if (names.every((n) => archiveKind(n))) return ["extract", "checksum", "copy-path", "move-to"];
+    if (names.every((n) => extensionOf(n) === "pdf"))
+      return names.length > 1
+        ? ["merge-pdfs", "pdf-toolkit", "recognize-text", "compress", "copy-path"]
+        : ["pdf-toolkit", "recognize-text", "copy-contents", "copy-path", "move-to"];
     if (kinds.size === 1 && kinds.has("Images"))
-      return ["convert", "strip-metadata", "optimize", "tags", "copy-path", "batch-rename"];
+      return ["convert", "images-to-pdf", "recognize-text", "strip-metadata", "optimize", "tags", "batch-rename"];
     if (files === 1 && names.every((n) => dataFormatOf(extensionOf(n))))
       return ["format-data", "convert", "copy-contents", "editor"];
     if (kinds.size === 1 && (kinds.has("Audio") || kinds.has("Video")))

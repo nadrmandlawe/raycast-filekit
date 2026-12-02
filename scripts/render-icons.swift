@@ -20,7 +20,7 @@ func rgb(_ hex: UInt32, _ alpha: CGFloat = 1) -> NSColor {
 }
 
 enum Accent {
-  case blue, orange, green, yellow, amber, purple, pink, indigo, teal, graphite, git, mint
+  case blue, orange, green, yellow, amber, purple, pink, indigo, teal, graphite, git, mint, red
 
   func color(dark: Bool) -> NSColor {
     switch self {
@@ -36,6 +36,7 @@ enum Accent {
     case .graphite: return dark ? rgb(0xC7C7CC) : rgb(0x636366)
     case .git: return dark ? rgb(0xFF6A3D) : rgb(0xE24E22)
     case .mint: return dark ? rgb(0x63E6BE) : rgb(0x0FA37F)
+    case .red: return dark ? rgb(0xFF453A) : rgb(0xE5352B)
     }
   }
 }
@@ -373,6 +374,23 @@ let icons: [(String, Accent, Draw)] = [
     stroke(line([(140, 116), (380, 384)]), P, 26)
   }),
   ("optimize-images", .pink, { frame(104, 112); badge(.bolt) }),
+
+  // Documents
+  ("pdf-toolkit", .red, {
+    doc(146, 108, 220, 286, lines: false)
+    let label = rect(110, 262, 210, 96, 26)
+    fill(label, T)
+    fill(rect(122, 274, 186, 72, 18), P)
+    text("PDF", 215, 310, 58, .heavy, color: T)
+  }),
+  ("recognize-text", .red, {
+    // scan corners around "Aa"
+    for (cx, cy, sx, sy) in [(112.0, 112.0, 1.0, 1.0), (400.0, 112.0, -1.0, 1.0), (112.0, 400.0, 1.0, -1.0), (400.0, 400.0, -1.0, -1.0)] {
+      stroke(line([(cx, cy + 70 * sy), (cx, cy), (cx + 70 * sx, cy)]), P, 26)
+    }
+    fill(rect(156, 176, 200, 160, 30))
+    text("Aa", 256, 256, 112, .bold)
+  }),
 
   // Developer
   ("open-in-terminal", .graphite, {

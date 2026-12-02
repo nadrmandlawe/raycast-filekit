@@ -10,6 +10,7 @@ export const PRODUCING_TYPES = [
   "extract",
   "convert",
   "scaffold",
+  "process",
 ] as const;
 /** Operations that relocated an existing item. Undo moves it back if it is unchanged and the old spot is free. */
 export const RELOCATING_TYPES = ["move", "rename", "organize"] as const;

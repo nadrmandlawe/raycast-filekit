@@ -12,7 +12,7 @@ export interface Capabilities {
 }
 
 export type ToolName =
-  "sips" | "textutil" | "afconvert" | "avconvert" | "osascript" | "ffmpeg" | "ffprobe" | "cwebp" | "dwebp";
+  "sips" | "textutil" | "afconvert" | "avconvert" | "osascript" | "ffmpeg" | "ffprobe" | "cwebp" | "dwebp" | "gs";
 
 export interface ConversionOptions {
   /** 1–100, for lossy formats. */

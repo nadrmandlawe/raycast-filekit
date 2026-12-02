@@ -41,6 +41,8 @@ export const COMMAND_CATEGORY: Record<string, HomeCategory> = {
   "resize-images": "Convert",
   "remove-image-metadata": "Convert",
   "optimize-images": "Convert",
+  "pdf-toolkit": "Convert",
+  "recognize-text": "Convert",
   "compress-files": "Convert",
   "extract-archive": "Convert",
   "smart-organize": "Organize",

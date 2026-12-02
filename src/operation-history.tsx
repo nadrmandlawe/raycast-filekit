@@ -25,6 +25,7 @@ const TYPE_ICON: Record<FileOperation["type"], string> = {
   extract: "extract-archive.png",
   convert: "convert-files.png",
   scaffold: "create-project.png",
+  process: "pdf-toolkit.png",
   move: "move-to.png",
   rename: "batch-rename.png",
   organize: "smart-organize.png",

@@ -16,6 +16,8 @@ export type ErrorCode =
   | "timeout"
   | "aborted"
   | "command-failed"
+  | "password-required"
+  | "wrong-password"
   | "unknown";
 
 export class FileKitError extends Error {

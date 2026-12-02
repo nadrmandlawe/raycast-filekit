@@ -12,11 +12,11 @@ Everything runs on your Mac. Nothing is ever overwritten silently, and core feat
 
 Open **FileKit** in Raycast. It's the home for everything below: search any command, workflow or action, see what fits the files you've selected in Finder, pin your favorites, and undo recent work. The first time, it walks you through Finder access and choosing your apps.
 
-To keep Raycast's search tidy, only the main commands are on at first: FileKit (Home), New File, Quick New File, New File from Clipboard, New Folder, File Actions, Copy Path, Copy to…, Move to…, Batch Rename, Convert Files, Smart Organize, Search Files, Undo Last FileKit Operation and FileKit History. Everything else is always reachable from Home and File Actions.
+To keep Raycast's search tidy, only the main commands are on at first: FileKit (Home), New File, Quick New File, New File from Clipboard, New Folder, File Actions, Copy Path, Copy to…, Move to…, Batch Rename, Convert Files, PDF Toolkit, Smart Organize, Search Files, Undo Last FileKit Operation and FileKit History. Everything else is always reachable from Home and File Actions.
 
 ### Turn on more commands
 
-Any of the 57 commands can have its own entry in root search and its own hotkey: open Raycast Settings → Extensions → FileKit and tick the commands you want. [docs/commands.md](docs/commands.md) lists them all.
+Any of the 59 commands can have its own entry in root search and its own hotkey: open Raycast Settings → Extensions → FileKit and tick the commands you want. [docs/commands.md](docs/commands.md) lists them all.
 
 ## Commands
 
@@ -55,6 +55,17 @@ Give any command a hotkey in Raycast for one-keystroke use.
 | File Info, Calculate Checksum                         | Details, and MD5/SHA-1/SHA-256/SHA-512 compared with a copied checksum.                                                          |
 | Open in Terminal, Open in Editor                      | Uses your Terminal and Editor preferences (Ghostty supported).                                                                   |
 | Run Workflow, Manage Workflows                        | Saved chains such as resize → remove metadata → zip → move.                                                                      |
+
+### Documents and PDFs
+
+Everything runs on your Mac with Apple's PDFKit and Vision. No upload, no account, nothing to install.
+
+| Command        | What it does                                                                                                                                                                                                                                                                                        |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PDF Toolkit    | For the selected PDFs: merge, split, extract, delete, reorder and rotate pages; compress; make scans searchable (OCR); convert to images; extract or copy text; protect with a password or remove one; watermark; page numbers; edit details; compare text; form fields. For images: Images to PDF. |
+| Recognize Text | Reads the text in selected images and PDFs, or in a screenshot on the clipboard. Copy, paste or save it.                                                                                                                                                                                            |
+
+Every PDF operation writes a new file next to the original (Edit Details changes the file itself and keeps a backup), and Undo removes or restores it. Password-protected PDFs can be unlocked for the session: the password is passed to macOS privately and never stored. Watermarks, page numbers and searchable PDFs redraw each page, so links and form fields aren't kept in those copies. Built-in compression re-encodes scanned and image-only pages; install Ghostscript (`brew install ghostscript`) to compress everything.
 
 ### Organize and clean up
 

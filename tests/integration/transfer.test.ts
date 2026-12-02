@@ -249,3 +249,73 @@ describe("undo for move, rename and copy", () => {
     expect(t.trashed).toEqual([]);
   });
 });
+
+describe("tool output through temp files", () => {
+  it("publishes a tool's file under a free name and cleans up when the tool fails", async () => {
+    const { produceViaTemp, produceManyViaTemp } = await import("../../src/lib/filesystem/transfer");
+    const dir = await tempDir();
+    await writeFile(join(dir, "out.txt"), "keep");
+    const { handlers: h } = handlers();
+    const r = await produceViaTemp(dir, "out.txt", (t) => writeFile(t, "new", { flag: "wx" }), h);
+    expect(r).toMatchObject({ status: "created", path: join(dir, "out 2.txt") });
+    await expect(
+      produceViaTemp(
+        dir,
+        "bad.txt",
+        async (t) => {
+          await writeFile(t, "partial", { flag: "wx" });
+          throw new Error("tool failed");
+        },
+        h,
+      ),
+    ).rejects.toThrow("tool failed");
+    const folder = await produceViaTemp(dir, "pages", (t) => writeFile(join(t, "1.png"), "x", { flag: "wx" }), h, true);
+    expect(folder).toMatchObject({ status: "created", path: join(dir, "pages") });
+    const many = await produceManyViaTemp(
+      [
+        { dir, name: "a.txt" },
+        { dir, name: "out.txt" },
+      ],
+      async (temps) => {
+        for (const t of temps) await writeFile(t, "m", { flag: "wx" });
+      },
+      h,
+    );
+    expect(many.map((m) => (m.status === "created" ? m.path : ""))).toEqual([
+      join(dir, "a.txt"),
+      join(dir, "out 3.txt"),
+    ]);
+    await expect(
+      produceManyViaTemp(
+        [{ dir, name: "c.txt" }],
+        async (temps) => {
+          await writeFile(temps[0], "x", { flag: "wx" });
+          throw new Error("boom");
+        },
+        h,
+      ),
+    ).rejects.toThrow("boom");
+    expect((await readdir(dir)).sort()).toEqual(["a.txt", "out 2.txt", "out 3.txt", "out.txt", "pages"]);
+  });
+
+  it("swaps in a tool's new version with a backup, or leaves the original alone", async () => {
+    const { replaceWithOutput } = await import("../../src/lib/dev/replace");
+    const dir = await tempDir();
+    const file = join(dir, "doc.pdf");
+    await writeFile(file, "v1");
+    const { backupPath } = await replaceWithOutput(file, (t) => writeFile(t, "v2", { flag: "wx" }), join(dir, "b"));
+    expect(await readFile(file, "utf8")).toBe("v2");
+    expect(await readFile(backupPath, "utf8")).toBe("v1");
+    await expect(
+      replaceWithOutput(
+        file,
+        async () => {
+          throw new Error("nope");
+        },
+        join(dir, "b"),
+      ),
+    ).rejects.toThrow("nope");
+    expect(await readFile(file, "utf8")).toBe("v2");
+    expect((await readdir(dir)).filter((n) => n.startsWith(".filekit"))).toEqual([]);
+  });
+});

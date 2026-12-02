@@ -18,7 +18,39 @@ export async function replaceContents(
   if (!info.isFile()) throw new FileKitError("not-supported", `${basename(path)} isn't a regular file`);
   const temp = tempPathIn(dirname(path), extname(path));
   await writeFile(temp, contents, { flag: "wx", mode: info.mode & 0o777 });
-  await chmod(temp, info.mode & 0o777);
+  return replaceWithFile(path, temp, backupRoot);
+}
+
+/** Lets a tool write the new version to a temp path next to `path`, then swaps it in with a backup. */
+export async function replaceWithOutput(
+  path: string,
+  write: (tempPath: string) => Promise<void>,
+  backupRoot: string,
+): Promise<{ backupPath: string }> {
+  const temp = tempPathIn(dirname(path), extname(path));
+  try {
+    await write(temp);
+  } catch (error) {
+    await rm(temp, { force: true }).catch(() => undefined);
+    throw error;
+  }
+  return replaceWithFile(path, temp, backupRoot);
+}
+
+/**
+ * Like replaceContents, for output a tool already wrote to `temp` (a fresh path next to `path`, see
+ * tempPathIn). The temp file is removed if anything fails.
+ */
+export async function replaceWithFile(path: string, temp: string, backupRoot: string): Promise<{ backupPath: string }> {
+  let info;
+  try {
+    info = await lstat(path);
+    if (!info.isFile()) throw new FileKitError("not-supported", `${basename(path)} isn't a regular file`);
+    await chmod(temp, info.mode & 0o777);
+  } catch (error) {
+    await rm(temp, { force: true });
+    throw error;
+  }
   const backupDir = join(backupRoot, randomUUID());
   await mkdir(backupDir, { recursive: true });
   const backupPath = join(backupDir, basename(path));

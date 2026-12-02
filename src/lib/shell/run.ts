@@ -1,4 +1,4 @@
-import { execFile, spawn } from "node:child_process";
+import { type ChildProcessWithoutNullStreams, execFile, spawn } from "node:child_process";
 import { isAbsolute } from "node:path";
 import { FileKitError } from "../errors";
 
@@ -76,8 +76,10 @@ export interface SpawnOptions {
   timeoutMs?: number;
   signal?: AbortSignal;
   cwd?: string;
-  /** Called with each complete stdout line. */
+  /** Called with each stdout line (a last line without a newline is delivered when the process ends). */
   onLine?: (line: string) => void;
+  /** Written to the process's stdin, then closed. Used for secrets and large payloads, which never go in argv. */
+  input?: string;
 }
 
 /** Like runFile, but streams stdout line by line (for progress) and keeps only the last 64 KB of stderr. */
@@ -90,7 +92,14 @@ export function spawnFile(
     return Promise.reject(new Error(`spawnFile needs an absolute path, got ${file}`));
   }
   return new Promise((resolve, reject) => {
-    const child = spawn(file, args, { cwd: options.cwd, stdio: ["ignore", "pipe", "pipe"] });
+    const child = spawn(file, args, {
+      cwd: options.cwd,
+      stdio: [options.input === undefined ? "ignore" : "pipe", "pipe", "pipe"],
+    }) as ChildProcessWithoutNullStreams;
+    if (options.input !== undefined) {
+      child.stdin.on("error", () => undefined);
+      child.stdin.end(options.input, "utf8");
+    }
     let stderr = "";
     let buffer = "";
     let settled = false;
@@ -132,6 +141,8 @@ export function spawnFile(
     });
     child.on("error", (error) => finish(error));
     child.on("close", (code) => {
+      if (buffer) options.onLine?.(buffer);
+      buffer = "";
       if (code === 0) finish();
       else
         finish(

@@ -7,6 +7,7 @@ import { lstat } from "node:fs/promises";
 import { DestinationPicker } from "./DestinationPicker";
 import { RenameForm } from "./RenameForm";
 import { extraFileActions } from "./extra-actions";
+import { pdfFileActions } from "./pdf/pdf-actions";
 import type { FileAction, SelectionInfo } from "./file-action-types";
 import {
   copyContents,
@@ -209,6 +210,10 @@ export const ASSET_ICON: Record<string, string> = {
   "quick-look": "quick-look.png",
   tags: "manage-tags.png",
   dates: "change-dates.png",
+  "pdf-toolkit": "pdf-toolkit.png",
+  "merge-pdfs": "pdf-toolkit.png",
+  "images-to-pdf": "pdf-toolkit.png",
+  "recognize-text": "recognize-text.png",
 };
 
 /** A source of actions. Providers are how new groups of actions plug in without touching the views. */
@@ -220,6 +225,7 @@ export interface ActionProvider {
 export const ACTION_PROVIDERS: ActionProvider[] = [
   { id: "core", actions: () => BASE_ACTIONS },
   { id: "extended", actions: extraFileActions },
+  { id: "documents", actions: pdfFileActions },
 ];
 
 export function allFileActions(): FileAction[] {

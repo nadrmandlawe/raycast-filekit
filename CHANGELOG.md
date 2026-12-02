@@ -1,5 +1,21 @@
 # FileKit Changelog
 
+## [v2.1.0] - {PR_MERGE_DATE}
+
+### Added
+
+- **PDF Toolkit**: for the PDFs you select, merge, split (every N pages or by ranges), extract, delete, reorder and rotate pages; compress; convert pages to PNG or JPEG; extract or copy text; protect with a password or remove one; add a watermark or page numbers; edit the title, author, subject and keywords; compare the text of two PDFs; and list form fields. For images: Images to PDF, with page size, margins and order
+- **Recognize Text (OCR)** with Apple Vision, on your Mac: for images, scanned PDFs and screenshots on the clipboard, in 16 languages or automatic. Turn scans into searchable PDFs you can select and search
+- Password-protected PDFs can be unlocked for the session. Passwords go to macOS privately and are never stored or logged
+- File Actions and Home offer PDF Toolkit, Merge PDFs, Images to PDF and Recognize Text when they fit the selection
+- Ghostscript is detected as an optional tool for stronger compression
+
+### Notes
+
+- Every PDF operation creates a new file and can be undone. Edit Details changes the file itself and keeps the original for Undo
+- Built-in compression re-encodes scanned and image-only pages and keeps text pages unchanged; copies that wouldn't be smaller are discarded
+- Watermarks, page numbers and searchable PDFs redraw each page, so links and form fields aren't kept in those copies
+
 ## [v2.0.1] - {PR_MERGE_DATE}
 
 ### Changed

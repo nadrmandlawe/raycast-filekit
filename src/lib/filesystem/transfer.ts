@@ -266,6 +266,54 @@ export async function publishTemp(
   }
 }
 
+/**
+ * Lets a tool write a new file or folder at a hidden temp path, then publishes it under a free name.
+ * If the tool fails, its partial output is removed. Folders are created first, empty, for the tool.
+ */
+export async function produceViaTemp(
+  dir: string,
+  name: string,
+  write: (tempPath: string) => Promise<void>,
+  handlers: ConflictHandlers,
+  isDirectory = false,
+): Promise<CreateResult> {
+  const { ext } = splitName(name);
+  const temp = tempPathIn(dir, isDirectory ? "" : ext);
+  if (isDirectory) await mkdir(temp);
+  try {
+    await write(temp);
+  } catch (error) {
+    await rm(temp, { recursive: true, force: true }).catch(() => undefined);
+    throw error;
+  }
+  return publishTemp(temp, dir, name, handlers, isDirectory);
+}
+
+/** produceViaTemp for several files written by one tool run. Outputs are published in order. */
+export async function produceManyViaTemp(
+  outputs: { dir: string; name: string }[],
+  write: (tempPaths: string[]) => Promise<void>,
+  handlers: ConflictHandlers,
+): Promise<CreateResult[]> {
+  const temps = outputs.map((o) => tempPathIn(o.dir, splitName(o.name).ext));
+  try {
+    await write(temps);
+  } catch (error) {
+    await Promise.all(temps.map((t) => rm(t, { recursive: true, force: true }).catch(() => undefined)));
+    throw error;
+  }
+  const results: CreateResult[] = [];
+  for (const [i, o] of outputs.entries()) {
+    try {
+      results.push(await publishTemp(temps[i], o.dir, o.name, handlers));
+    } catch (error) {
+      await Promise.all(temps.slice(i + 1).map((t) => rm(t, { force: true }).catch(() => undefined)));
+      throw error;
+    }
+  }
+  return results;
+}
+
 export function tempPathIn(dir: string, ext = ""): string {
   return join(dir, `.filekit-${randomUUID()}${ext}`);
 }

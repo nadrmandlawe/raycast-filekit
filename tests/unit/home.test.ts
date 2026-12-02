@@ -34,6 +34,7 @@ describe("FileKit Home", () => {
       "batch-rename",
       "operation-history",
       "convert-files",
+      "pdf-toolkit",
       "smart-organize",
       "search-files",
     ]);

@@ -319,6 +319,39 @@
       "icon": "optimize-images.png"
     },
     {
+      "name": "pdf-toolkit",
+      "title": "PDF Toolkit",
+      "subtitle": "FileKit",
+      "description": "Merge, split, extract, rotate and compress PDFs, recognize text, protect with a password, add watermarks and page numbers, and turn images into PDFs, all on your Mac.",
+      "mode": "view",
+      "icon": "pdf-toolkit.png",
+      "keywords": [
+        "pdf",
+        "merge",
+        "split",
+        "ocr",
+        "compress",
+        "watermark",
+        "password"
+      ]
+    },
+    {
+      "name": "recognize-text",
+      "title": "Recognize Text",
+      "subtitle": "FileKit",
+      "description": "Reads the text in selected images and PDFs, or in a screenshot on the clipboard, with Apple Vision on your Mac.",
+      "mode": "view",
+      "disabledByDefault": true,
+      "icon": "recognize-text.png",
+      "keywords": [
+        "ocr",
+        "scan",
+        "screenshot",
+        "text",
+        "vision"
+      ]
+    },
+    {
       "name": "manage-templates",
       "title": "Manage File Templates",
       "description": "Create your own file types and starter content for New File",

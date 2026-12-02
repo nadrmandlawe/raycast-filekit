@@ -116,6 +116,10 @@ declare namespace Preferences {
   export type RemoveImageMetadata = ExtensionPreferences & {}
   /** Preferences accessible in the `optimize-images` command */
   export type OptimizeImages = ExtensionPreferences & {}
+  /** Preferences accessible in the `pdf-toolkit` command */
+  export type PdfToolkit = ExtensionPreferences & {}
+  /** Preferences accessible in the `recognize-text` command */
+  export type RecognizeText = ExtensionPreferences & {}
   /** Preferences accessible in the `manage-templates` command */
   export type ManageTemplates = ExtensionPreferences & {}
   /** Preferences accessible in the `create-project` command */
@@ -242,6 +246,10 @@ declare namespace Arguments {
   export type RemoveImageMetadata = {}
   /** Arguments passed to the `optimize-images` command */
   export type OptimizeImages = {}
+  /** Arguments passed to the `pdf-toolkit` command */
+  export type PdfToolkit = {}
+  /** Arguments passed to the `recognize-text` command */
+  export type RecognizeText = {}
   /** Arguments passed to the `manage-templates` command */
   export type ManageTemplates = {}
   /** Arguments passed to the `create-project` command */
