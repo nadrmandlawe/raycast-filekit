@@ -37,7 +37,9 @@ type ExtensionPreferences = {
   /** Extra File Types - Comma-separated extensions to add as empty types, for example: astro, vue, lua */
   "customExtensions"?: string,
   /** Extra Tool Folders - Colon-separated folders to search for command-line tools */
-  "extraExecutablePaths"?: string
+  "extraExecutablePaths"?: string,
+  /** Extract Size Limit (GB) - Archives that would expand beyond this are refused */
+  "maxExtractGB": string
 }
 
 /** Preferences accessible in all the extension's commands */
@@ -84,6 +86,18 @@ declare namespace Preferences {
   export type OpenInEditor = ExtensionPreferences & {}
   /** Preferences accessible in the `manage-favorite-folders` command */
   export type ManageFavoriteFolders = ExtensionPreferences & {}
+  /** Preferences accessible in the `batch-rename` command */
+  export type BatchRename = ExtensionPreferences & {}
+  /** Preferences accessible in the `compress-files` command */
+  export type CompressFiles = ExtensionPreferences & {}
+  /** Preferences accessible in the `extract-archive` command */
+  export type ExtractArchive = ExtensionPreferences & {}
+  /** Preferences accessible in the `file-info` command */
+  export type FileInfo = ExtensionPreferences & {}
+  /** Preferences accessible in the `checksum` command */
+  export type Checksum = ExtensionPreferences & {}
+  /** Preferences accessible in the `operation-history` command */
+  export type OperationHistory = ExtensionPreferences & {}
 }
 
 declare namespace Arguments {
@@ -136,5 +150,17 @@ declare namespace Arguments {
   export type OpenInEditor = {}
   /** Arguments passed to the `manage-favorite-folders` command */
   export type ManageFavoriteFolders = {}
+  /** Arguments passed to the `batch-rename` command */
+  export type BatchRename = {}
+  /** Arguments passed to the `compress-files` command */
+  export type CompressFiles = {}
+  /** Arguments passed to the `extract-archive` command */
+  export type ExtractArchive = {}
+  /** Arguments passed to the `file-info` command */
+  export type FileInfo = {}
+  /** Arguments passed to the `checksum` command */
+  export type Checksum = {}
+  /** Arguments passed to the `operation-history` command */
+  export type OperationHistory = {}
 }
 

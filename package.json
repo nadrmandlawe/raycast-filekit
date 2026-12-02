@@ -186,6 +186,48 @@
       "description": "Folders shown first in Copy To and Move To",
       "mode": "view",
       "subtitle": "File Kit"
+    },
+    {
+      "name": "batch-rename",
+      "title": "Batch Rename",
+      "description": "Rename the selected items with find and replace, numbering, case and extension rules",
+      "mode": "view",
+      "subtitle": "File Kit"
+    },
+    {
+      "name": "compress-files",
+      "title": "Compress to Zip",
+      "description": "Zip the selected items next to them",
+      "mode": "no-view",
+      "subtitle": "File Kit"
+    },
+    {
+      "name": "extract-archive",
+      "title": "Extract Archive",
+      "description": "Safely extract the selected zip or tar archives into a new folder",
+      "mode": "no-view",
+      "subtitle": "File Kit"
+    },
+    {
+      "name": "file-info",
+      "title": "File Info",
+      "description": "Size, kind, dates, dimensions and permissions of the selected items",
+      "mode": "view",
+      "subtitle": "File Kit"
+    },
+    {
+      "name": "checksum",
+      "title": "Calculate Checksum",
+      "description": "MD5, SHA-1, SHA-256 and SHA-512, compared with a copied checksum",
+      "mode": "view",
+      "subtitle": "File Kit"
+    },
+    {
+      "name": "operation-history",
+      "title": "File Kit History",
+      "description": "Recent File Kit operations, each with Undo",
+      "mode": "view",
+      "subtitle": "File Kit"
     }
   ],
   "preferences": [
@@ -375,6 +417,14 @@
       "description": "Colon-separated folders to search for command-line tools",
       "type": "textfield",
       "required": false
+    },
+    {
+      "name": "maxExtractGB",
+      "title": "Extract Size Limit (GB)",
+      "description": "Archives that would expand beyond this are refused",
+      "type": "textfield",
+      "required": false,
+      "default": "10"
     }
   ],
   "dependencies": {

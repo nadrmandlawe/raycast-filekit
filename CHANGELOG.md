@@ -1,5 +1,22 @@
 # File Kit Changelog
 
+## [v1.2.0] - {PR_MERGE_DATE}
+
+### Added
+
+- Batch Rename with live preview: find and replace (plain or regex), name templates with counters, dates and folder names, case styles, prefix and suffix, and extension changes
+- Compress to Zip and Extract Archive (zip, tar, tar.gz, tgz, tar.bz2, tar.xz)
+- File Info: kind, size (folders counted), dimensions, duration, pages, dates, permissions and owner
+- Calculate Checksum: MD5, SHA-1, SHA-256 and SHA-512 in one pass, compared with a checksum on the clipboard
+- File Kit History, with Undo for any recorded operation
+- Extract Size Limit preference
+
+### Notes
+
+- Batch renames run in two passes through hidden temporary names, so swaps, chains and case-only renames work and nothing is overwritten. Undo restores them the same way.
+- Archives are checked before extraction: absolute or `..` paths, special files, hard links that point outside, writing through a symlink, too many entries, and declared sizes over the limit are all refused. Contents go to a hidden folder first and appear under a new name only when done. Symlinks that point outside are removed afterwards.
+- An archive with a single top-level folder extracts to that folder, not "name/name".
+
 ## [v1.1.0] - {PR_MERGE_DATE}
 
 ### Added

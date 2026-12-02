@@ -1,8 +1,7 @@
 import { readdir } from "node:fs/promises";
 import { basename } from "node:path";
-import { errnoCode } from "../errors";
 import { compareWithDisk, IGNORABLE_NAMES } from "../filesystem/stat";
-import { renameSafely } from "../filesystem/transfer";
+import { relocateAll } from "../rename/relocate";
 import { type FileOperation, isRelocating, type OperationItem, type OperationStatus } from "./types";
 
 export type ItemOutcome =
@@ -49,6 +48,8 @@ export async function undoOperation(op: FileOperation, trash: (path: string) => 
   const outcomes: ItemOutcome[] = [];
   const relocating = isRelocating(op.type);
 
+  const toRestore: OperationItem[] = [];
+
   for (const item of [...op.items].reverse()) {
     // A created folder must still be empty. Copies and extractions carry a tree digest instead.
     const check = await checkItem(item, op.type === "create-folder");
@@ -57,24 +58,29 @@ export async function undoOperation(op: FileOperation, trash: (path: string) => 
       continue;
     }
     if (relocating) {
-      if (!item.originalPath) {
+      if (item.originalPath) {
+        toRestore.push(item);
+      } else {
         outcomes.push({ path: item.path, result: "refused", reason: "The original location wasn't recorded" });
-        continue;
-      }
-      try {
-        await renameSafely(item.path, item.originalPath);
-        outcomes.push({ path: item.path, result: "restored" });
-      } catch (error) {
-        const reason =
-          errnoCode(error) === "EEXIST"
-            ? `Something else is now at ${basename(item.originalPath)}`
-            : `${basename(item.path)} couldn't be moved back: ${(error as Error).message}`;
-        outcomes.push({ path: item.path, result: "refused", reason });
       }
       continue;
     }
     await trash(item.path);
     outcomes.push({ path: item.path, result: "trashed" });
+  }
+
+  if (toRestore.length > 0) {
+    // Two passes, so undoing a swap or a case-only rename works.
+    const result = await relocateAll(toRestore.map((i) => ({ from: i.path, to: i.originalPath as string })));
+    for (const r of result.done) {
+      outcomes.push({ path: r.from, result: "restored" });
+    }
+    for (const f of result.failed) {
+      const reason = f.reason.includes("already exists")
+        ? `Something else is now at ${basename(f.relocation.to)}`
+        : f.reason;
+      outcomes.push({ path: f.relocation.from, result: "refused", reason });
+    }
   }
 
   const done = outcomes.filter((o) => o.result === "trashed" || o.result === "restored").length;

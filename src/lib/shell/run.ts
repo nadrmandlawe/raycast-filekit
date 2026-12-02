@@ -4,6 +4,7 @@ import { FileKitError } from "../errors";
 
 export interface RunOptions {
   timeoutMs?: number;
+  cwd?: string;
   signal?: AbortSignal;
   maxBuffer?: number;
 }
@@ -37,7 +38,13 @@ export function runFile(file: string, args: readonly string[], options: RunOptio
     execFile(
       file,
       args,
-      { timeout, signal: options.signal, maxBuffer: options.maxBuffer ?? 10 * 1024 * 1024, encoding: "utf8" },
+      {
+        timeout,
+        cwd: options.cwd,
+        signal: options.signal,
+        maxBuffer: options.maxBuffer ?? 10 * 1024 * 1024,
+        encoding: "utf8",
+      },
       (error, stdout, stderr) => {
         if (!error) {
           resolve({ stdout, stderr });

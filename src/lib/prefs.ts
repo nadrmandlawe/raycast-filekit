@@ -23,6 +23,7 @@ interface RawPreferences {
   maxHistory?: string;
   customExtensions?: string;
   extraExecutablePaths?: string;
+  maxExtractGB?: string;
 }
 
 export interface Preferences {
@@ -41,10 +42,15 @@ export interface Preferences {
   maxHistory: number;
   customExtensions: string;
   executablePaths: string[];
+  maxExtractBytes: number;
 }
 
 const AFTER_CREATE = new Set(["reveal", "open", "both", "none"]);
 const POLICIES = new Set(["keep-both", "skip", "replace", "ask"]);
+
+export function clampExtractGB(value: number): number {
+  return Number.isFinite(value) ? Math.min(1024, Math.max(0.1, value)) : 10;
+}
 
 export function getPrefs(): Preferences {
   const raw = getPreferenceValues<RawPreferences>();
@@ -65,5 +71,6 @@ export function getPrefs(): Preferences {
     maxHistory: clampHistory(Number.parseInt(raw.maxHistory ?? "100", 10)),
     customExtensions: raw.customExtensions ?? "",
     executablePaths: searchPaths(parseExtraPaths(raw.extraExecutablePaths)),
+    maxExtractBytes: clampExtractGB(Number.parseFloat(raw.maxExtractGB ?? "10")) * 1024 ** 3,
   };
 }
