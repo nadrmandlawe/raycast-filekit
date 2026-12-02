@@ -1,4 +1,14 @@
-import { Action, ActionPanel, Color, Icon, Keyboard, List, LocalStorage, open } from "@raycast/api";
+import {
+  Action,
+  ActionPanel,
+  Color,
+  Icon,
+  Keyboard,
+  List,
+  LocalStorage,
+  open,
+  openExtensionPreferences,
+} from "@raycast/api";
 import { usePromise } from "@raycast/utils";
 import { release } from "node:os";
 import { useMemo } from "react";
@@ -7,6 +17,15 @@ import { AUTOMATION_SETTINGS_URL, assertWritableFolder, isPermissionError } from
 import { queryFrontFinderWindow } from "./lib/finder/target";
 import { getPrefs, type Preferences } from "./lib/prefs";
 import { which } from "./lib/shell/which";
+import {
+  describeResolved,
+  type ResolvedApp,
+  resolveCodeEditor,
+  resolveGitClient,
+  resolveImageEditor,
+  resolveTerminal,
+  resolveTextEditor,
+} from "./lib/apps/resolve";
 
 type Level = "ok" | "warn" | "fail" | "info";
 
@@ -134,20 +153,23 @@ async function runChecks(prefs: Preferences): Promise<Check[]> {
     });
   }
 
-  checks.push({
-    id: "editor",
-    title: "Editor",
-    level: "info",
-    detail: prefs.defaultEditor ? prefs.defaultEditor.name : "System default",
-    group: "Apps",
-  });
-  checks.push({
-    id: "terminal",
-    title: "Terminal",
-    level: "info",
-    detail: prefs.preferredTerminal ? prefs.preferredTerminal.name : "Terminal",
-    group: "Apps",
-  });
+  const apps: [string, string, ResolvedApp, string][] = [
+    ["terminal", "Terminal", await resolveTerminal(prefs), "Terminal"],
+    ["editor", "Code Editor", await resolveCodeEditor(prefs), "System text editor"],
+    ["text-editor", "Text & Markdown Editor", await resolveTextEditor(prefs), "System default"],
+    ["image-editor", "Image Editor", await resolveImageEditor(prefs), "Preview"],
+    ["git-client", "Git Client", await resolveGitClient(prefs), "None found"],
+  ];
+  for (const [id, title, resolved, fallback] of apps) {
+    checks.push({
+      id,
+      title,
+      level: "info",
+      detail: describeResolved(resolved, fallback),
+      hint: resolved.source === "preference" ? "Set in preferences" : "Choose one in File Kit preferences",
+      group: "Apps",
+    });
+  }
 
   return checks;
 }
@@ -178,6 +200,7 @@ export default function Command() {
         shortcut={Keyboard.Shortcut.Common.Refresh}
         onAction={revalidate}
       />
+      <Action title="Choose Default Apps…" icon={Icon.AppWindowGrid3x3} onAction={openExtensionPreferences} />
       <Action title="Open Automation Settings" icon={Icon.Gear} onAction={() => open(AUTOMATION_SETTINGS_URL)} />
     </ActionPanel>
   );
@@ -188,7 +211,13 @@ export default function Command() {
         <List.Section
           key={group}
           title={group}
-          subtitle={group === "Tools" ? "Optional tools only add formats" : undefined}
+          subtitle={
+            group === "Tools"
+              ? "Optional tools only add formats"
+              : group === "Apps"
+                ? "Change in Raycast Settings → Extensions → File Kit"
+                : undefined
+          }
         >
           {checks
             .filter((c) => c.group === group)

@@ -52,6 +52,12 @@ Give any no-view command a hotkey in Raycast for one-keystroke use.
 | Import & Export Settings     | Back up or move your templates, workflows and favorite folders.                  |
 | File Kit Diagnostics         | Checks Finder permission, folders, storage and tools. Copy a report.             |
 
+## Default apps
+
+In **Raycast Settings → Extensions → File Kit**, choose your Terminal, Code Editor, Text & Markdown Editor, Image Editor and Git Client. Left empty, File Kit picks an installed app it recognises (for example Ghostty, Cursor or Tower), and otherwise uses the macOS default. File Kit Diagnostics shows what each one resolves to.
+
+New files open in the matching app when **After Creating** is set to Open: images in the Image Editor, text and Markdown in the Text Editor, everything else in the Code Editor.
+
 ## Conversions
 
 Available conversions are worked out from the tools on your Mac, not a fixed list.

@@ -1,7 +1,7 @@
 import { Action, ActionPanel, Alert, Color, confirmAlert, Icon, Keyboard, List } from "@raycast/api";
 import { usePromise } from "@raycast/utils";
 import { useMemo } from "react";
-import { ProjectForm, SaveScaffoldForm } from "./components/ProjectForms";
+import { ProjectForm, SaveScaffoldForm, ScaffoldEditorForm } from "./components/ProjectForms";
 import { useTargetFolder } from "./hooks/useTargetFolder";
 import { describeError } from "./lib/errors";
 import { describeTarget } from "./lib/finder/context";
@@ -9,6 +9,7 @@ import { getSelection } from "./lib/finder/selection";
 import { getPrefs } from "./lib/prefs";
 import { BUILT_IN_SCAFFOLDS } from "./lib/scaffold/builtin";
 import { createScaffoldStore } from "./lib/scaffold/engine";
+import { SCAFFOLD_TEXT_EXAMPLE } from "./lib/scaffold/text";
 import type { Scaffold } from "./lib/scaffold/types";
 import { raycastStorage } from "./lib/storage/kv";
 import { lstat } from "node:fs/promises";
@@ -35,7 +36,7 @@ export default function Command() {
   const target = useTargetFolder(prefs.defaultFolder);
   const store = useMemo(() => createScaffoldStore(raycastStorage), []);
   const custom = usePromise(() => store.read());
-  const selected = usePromise(selectedFolder);
+  const selected = usePromise(selectedFolder, [], { onError: () => undefined });
 
   if (target.error) {
     const { title, message } = describeError(target.error);
@@ -61,6 +62,22 @@ export default function Command() {
     />
   );
 
+  const newTemplateActions = (
+    <>
+      <Action.Push
+        title="New Project Template"
+        icon={Icon.Plus}
+        shortcut={Keyboard.Shortcut.Common.New}
+        target={<ScaffoldEditorForm onSaved={() => void custom.revalidate()} />}
+      />
+      <Action.Push
+        title="Save a Folder as Template…"
+        icon={Icon.SaveDocument}
+        target={<SaveScaffoldForm dir={selected.data} onSaved={() => void custom.revalidate()} />}
+      />
+    </>
+  );
+
   const item = (s: Scaffold) => (
     <List.Item
       key={s.id}
@@ -76,6 +93,22 @@ export default function Command() {
               icon={Icon.Hammer}
               target={<ProjectForm scaffold={s} dir={dir} prefs={prefs} />}
             />
+            {s.builtIn ? (
+              <Action.Push
+                title="Customize as My Template"
+                icon={Icon.Pencil}
+                shortcut={Keyboard.Shortcut.Common.Duplicate}
+                target={<ScaffoldEditorForm initial={s} onSaved={() => void custom.revalidate()} />}
+              />
+            ) : (
+              <Action.Push
+                title="Edit Template"
+                icon={Icon.Pencil}
+                shortcut={Keyboard.Shortcut.Common.Edit}
+                target={<ScaffoldEditorForm initial={s} onSaved={() => void custom.revalidate()} />}
+              />
+            )}
+            {newTemplateActions}
             {saveAction}
             {!s.builtIn && (
               <Action
@@ -111,6 +144,44 @@ export default function Command() {
       {(custom.data?.length ?? 0) > 0 && <List.Section title="Your Templates">{custom.data?.map(item)}</List.Section>}
       <List.Section title="Built-in" subtitle={where}>
         {BUILT_IN_SCAFFOLDS.map(item)}
+      </List.Section>
+      <List.Section title="Make Your Own">
+        <List.Item
+          title="New Project Template…"
+          subtitle="Write the files as text"
+          icon={Icon.Plus}
+          detail={
+            <List.Item.Detail
+              markdown={"Write each file after a `--- path` line:\n\n```\n" + SCAFFOLD_TEXT_EXAMPLE + "```"}
+            />
+          }
+          actions={
+            <ActionPanel>
+              <Action.Push
+                title="New Project Template"
+                icon={Icon.Plus}
+                target={<ScaffoldEditorForm onSaved={() => void custom.revalidate()} />}
+              />
+            </ActionPanel>
+          }
+        />
+        <List.Item
+          title="Save a Folder as Template…"
+          subtitle={selected.data ? `Selected: ${selected.data.split("/").pop()}` : "Pick any folder"}
+          icon={Icon.SaveDocument}
+          detail={
+            <List.Item.Detail markdown="Turns an existing folder into a template. Text files up to 1 MB are saved; .git, node_modules, build output, symlinks and binary files are left out." />
+          }
+          actions={
+            <ActionPanel>
+              <Action.Push
+                title="Save a Folder as Template"
+                icon={Icon.SaveDocument}
+                target={<SaveScaffoldForm dir={selected.data} onSaved={() => void custom.revalidate()} />}
+              />
+            </ActionPanel>
+          }
+        />
       </List.Section>
     </List>
   );

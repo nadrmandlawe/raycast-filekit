@@ -51,7 +51,7 @@ export default function Command() {
     () => allTemplates(prefs.customExtensions, user.templates).filter((t) => t.id !== "empty"),
     [prefs.customExtensions, user.templates],
   );
-  const { data, isLoading, error, revalidate } = usePromise(load, [prefs.defaultFolder]);
+  const { data, isLoading, error, revalidate } = usePromise(load, [prefs.defaultFolder], { onError: () => undefined });
 
   if (error) {
     const { title, message } = describeError(error);

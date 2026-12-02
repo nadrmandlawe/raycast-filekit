@@ -18,4 +18,6 @@ export interface FileAction {
   /** Either run something, or push a view. */
   run?: (paths: string[], prefs: Preferences) => Promise<void>;
   view?: (paths: string[], prefs: Preferences) => ReactNode;
+  /** A ready-made Raycast action, such as Action.OpenWith. */
+  element?: (paths: string[]) => ReactNode;
 }

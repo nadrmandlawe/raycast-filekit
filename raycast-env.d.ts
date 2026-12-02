@@ -18,10 +18,16 @@ type ExtensionPreferences = {
   "defaultType": "txt" | "md" | "json" | "ts" | "js" | "py" | "html" | "sh",
   /** undefined - Fill new files with a minimal template */
   "includeStarterContent": boolean,
-  /** Editor - App that opens new files. Leave empty for the system default. */
-  "defaultEditor"?: import("@raycast/api").Application,
-  /** Terminal - App for Open in Terminal. Leave empty for Terminal. */
+  /** Terminal - Terminal for Open in Terminal. Leave empty to use an installed terminal such as Ghostty or iTerm, else Terminal. */
   "preferredTerminal"?: import("@raycast/api").Application,
+  /** Code Editor - For Open in Editor and for opening new code files. Leave empty to use an installed editor such as Cursor, VS Code or Zed. */
+  "defaultEditor"?: import("@raycast/api").Application,
+  /** Text & Markdown Editor - For .txt, .md and other text files. Leave empty to use the Code Editor or the system default. */
+  "textEditor"?: import("@raycast/api").Application,
+  /** Image Editor - For Open in Image Editor and new images. Leave empty for the system default (Preview). */
+  "imageEditor"?: import("@raycast/api").Application,
+  /** Git Client - For Open in Git Client. Leave empty to use an installed client such as Tower, Fork or GitHub Desktop. */
+  "gitClient"?: import("@raycast/api").Application,
   /** New File List - Show the Favorites section */
   "showFavorites": boolean,
   /** undefined - Show the Recently Used section */
@@ -118,6 +124,8 @@ declare namespace Preferences {
   export type RunWorkflow = ExtensionPreferences & {}
   /** Preferences accessible in the `import-export-settings` command */
   export type ImportExportSettings = ExtensionPreferences & {}
+  /** Preferences accessible in the `open-in-git-client` command */
+  export type OpenInGitClient = ExtensionPreferences & {}
 }
 
 declare namespace Arguments {
@@ -200,5 +208,7 @@ declare namespace Arguments {
   export type RunWorkflow = {}
   /** Arguments passed to the `import-export-settings` command */
   export type ImportExportSettings = {}
+  /** Arguments passed to the `open-in-git-client` command */
+  export type OpenInGitClient = {}
 }
 

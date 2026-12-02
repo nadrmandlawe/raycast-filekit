@@ -243,3 +243,20 @@ describe("settings import and export", () => {
     expect(parsed.dropped).toBe(2);
   });
 });
+
+describe("project template text format", () => {
+  it("parses files, executables, folders and escaped markers", async () => {
+    const { parseScaffoldText, formatScaffoldText, SCAFFOLD_TEXT_EXAMPLE } =
+      await import("../../src/lib/scaffold/text");
+    const parsed = parseScaffoldText(SCAFFOLD_TEXT_EXAMPLE);
+    expect(parsed.files.map((f) => f.path)).toEqual(["README.md", "src/main.ts", "scripts/setup.sh"]);
+    expect(parsed.files[2].executable).toBe(true);
+    expect(parsed.folders).toEqual(["assets"]);
+    const tricky = [{ path: "notes.md", content: "--- not a marker\nend\n" }];
+    expect(parseScaffoldText(formatScaffoldText(tricky)).files).toEqual(tricky);
+    expect(parseScaffoldText(formatScaffoldText(parsed.files, parsed.folders))).toEqual(parsed);
+    expect(() => parseScaffoldText("hello")).toThrow(/start each file/);
+    expect(() => parseScaffoldText("--- ../evil\nx")).toThrow(/valid file path/);
+    expect(() => parseScaffoldText("--- a\n--- a\n")).toThrow(/twice/);
+  });
+});

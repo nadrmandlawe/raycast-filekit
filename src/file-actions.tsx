@@ -14,11 +14,15 @@ import {
   cutItems,
   duplicateItems,
   openInEditor,
+  openInGitClient,
+  openInImageEditor,
   openInTerminal,
   pasteHere,
   transferItems,
 } from "./lib/actions/flows";
 import { tildePath } from "./lib/actions/paths";
+import { IMAGE_EXTENSIONS } from "./lib/apps/catalog";
+import { extensionOf } from "./lib/filesystem/names";
 import { showFailure } from "./lib/feedback";
 import { getPrefs } from "./lib/prefs";
 import { raycastStorage } from "./lib/storage/kv";
@@ -142,6 +146,30 @@ const BASE_ACTIONS: FileAction[] = [
     icon: Icon.Code,
     run: (p, prefs) => openInEditor(p, prefs),
   },
+  {
+    id: "image-editor",
+    section: "Developer Tools",
+    title: "Open in Image Editor",
+    icon: Icon.Image,
+    applies: (i) => i.folders === 0 && i.paths.every((p) => IMAGE_EXTENSIONS.has(extensionOf(p))),
+    run: (p, prefs) => openInImageEditor(p, prefs),
+  },
+  {
+    id: "git-client",
+    section: "Developer Tools",
+    title: "Open in Git Client",
+    icon: Icon.Tree,
+    keywords: ["tower", "fork", "repository"],
+    run: (p, prefs) => openInGitClient(p, prefs),
+  },
+  {
+    id: "open-with",
+    section: "Developer Tools",
+    title: "Open With…",
+    icon: Icon.AppWindowGrid3x3,
+    applies: single,
+    element: (p) => <Action.OpenWith path={p[0]} />,
+  },
 ];
 
 const SECTIONS: FileAction["section"][] = ["Clipboard", "File Management", "Convert & Compress", "Developer Tools"];
@@ -156,7 +184,7 @@ async function inspect(paths: string[]): Promise<SelectionInfo> {
   return { paths, files: paths.length - folders, folders };
 }
 
-function Actions({ paths }: { paths: string[] }) {
+function Actions({ paths, usedFolder }: { paths: string[]; usedFolder: boolean }) {
   const prefs = useMemo(getPrefs, []);
   const info = usePromise(inspect, [paths]);
   const cut = usePromise(() => createCutStore(raycastStorage).read());
@@ -166,23 +194,31 @@ function Actions({ paths }: { paths: string[] }) {
   const visible = sel ? all.filter((a) => !a.applies || a.applies(sel)) : [];
   const names = paths.map((p) => basename(p));
   const summary = paths.length === 1 ? names[0] : `${paths.length} items`;
+  // With nothing selected, the actions apply to the Finder window's folder, and pasting goes into it.
+  const pasteDir = usedFolder ? paths[0] : dirname(paths[0]);
   const subtitle =
     paths.length === 1 ? tildePath(dirname(paths[0])) : names.slice(0, 3).join(", ") + (names.length > 3 ? "…" : "");
 
   return (
-    <List isLoading={info.isLoading} navigationTitle={summary} searchBarPlaceholder={`Actions for ${summary}`}>
+    <List
+      isLoading={info.isLoading}
+      navigationTitle={summary}
+      searchBarPlaceholder={
+        usedFolder ? `Nothing selected — actions for the folder ${summary}` : `Actions for ${summary}`
+      }
+    >
       {cut.data && (
         <List.Section title="File Kit Clipboard">
           <List.Item
             title={`Paste ${cut.data.items.length === 1 ? basename(cut.data.items[0].path) : `${cut.data.items.length} Cut Items`} Here`}
-            subtitle={`into ${basename(dirname(paths[0]))}`}
+            subtitle={`into ${basename(pasteDir)}`}
             icon={{ source: Icon.Clipboard, tintColor: Color.Orange }}
             actions={
               <ActionPanel>
                 <Action
                   title="Paste Here"
                   icon={Icon.Clipboard}
-                  onAction={() => pasteHere(dirname(paths[0]), prefs).catch(showFailure)}
+                  onAction={() => pasteHere(pasteDir, prefs).catch(showFailure)}
                 />
               </ActionPanel>
             }
@@ -201,7 +237,9 @@ function Actions({ paths }: { paths: string[] }) {
                 keywords={a.keywords}
                 actions={
                   <ActionPanel>
-                    {a.view ? (
+                    {a.element ? (
+                      a.element(paths)
+                    ) : a.view ? (
                       <Action.Push title={a.title} icon={a.icon} target={a.view(paths, prefs)} />
                     ) : (
                       <Action title={a.title} icon={a.icon} onAction={() => a.run?.(paths, prefs).catch(showFailure)} />
@@ -240,5 +278,9 @@ function Actions({ paths }: { paths: string[] }) {
 }
 
 export default function Command() {
-  return <SelectionGate>{(paths) => <Actions paths={paths} />}</SelectionGate>;
+  return (
+    <SelectionGate fallbackToFolder>
+      {(paths, usedFolder) => <Actions paths={paths} usedFolder={usedFolder} />}
+    </SelectionGate>
+  );
 }

@@ -1,7 +1,14 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { findProjectRoot, formatPaths, looksBinary, readTextContents, shellQuote } from "../../src/lib/actions/paths";
+import {
+  findProjectRoot,
+  formatPaths,
+  looksBinary,
+  readTextContents,
+  relativeBaseLabel,
+  shellQuote,
+} from "../../src/lib/actions/paths";
 import {
   addFavorite,
   destinationsSpec,
@@ -30,7 +37,12 @@ describe("formatPaths", () => {
     await mkdir(join(dir, "repo/src"));
     await writeFile(join(dir, "repo/src/index.ts"), "");
     expect(await findProjectRoot(join(dir, "repo/src/index.ts"))).toBe(join(dir, "repo"));
-    expect(await formatPaths([join(dir, "repo/src/index.ts"), join(dir, "repo")], "relative")).toBe("src/index.ts\n.");
+    expect(await formatPaths([join(dir, "repo/src/index.ts"), join(dir, "repo/src")], "relative")).toBe(
+      "src/index.ts\nsrc",
+    );
+    // A selected repo folder is not relative to itself (that used to give ".").
+    expect(await formatPaths([join(dir, "repo")], "relative", "/nowhere")).toBe(join(dir, "repo"));
+    expect(await relativeBaseLabel([join(dir, "repo/src/index.ts")])).toBe("the repo project");
   });
 
   it("quotes for the shell", () => {

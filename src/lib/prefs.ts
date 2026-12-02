@@ -15,6 +15,9 @@ interface RawPreferences {
   includeStarterContent?: boolean;
   defaultEditor?: Application;
   preferredTerminal?: Application;
+  textEditor?: Application;
+  imageEditor?: Application;
+  gitClient?: Application;
   showFavorites?: boolean;
   showRecents?: boolean;
   conflictPolicy?: string;
@@ -35,6 +38,9 @@ export interface Preferences {
   includeStarterContent: boolean;
   defaultEditor?: Application;
   preferredTerminal?: Application;
+  textEditor?: Application;
+  imageEditor?: Application;
+  gitClient?: Application;
   showFavorites: boolean;
   showRecents: boolean;
   conflictPolicy: ConflictPolicy;
@@ -66,6 +72,9 @@ export function getPrefs(): Preferences {
     includeStarterContent: raw.includeStarterContent ?? true,
     defaultEditor: raw.defaultEditor?.path ? raw.defaultEditor : undefined,
     preferredTerminal: raw.preferredTerminal?.path ? raw.preferredTerminal : undefined,
+    textEditor: raw.textEditor?.path ? raw.textEditor : undefined,
+    imageEditor: raw.imageEditor?.path ? raw.imageEditor : undefined,
+    gitClient: raw.gitClient?.path ? raw.gitClient : undefined,
     showFavorites: raw.showFavorites ?? true,
     showRecents: raw.showRecents ?? true,
     conflictPolicy: POLICIES.has(raw.conflictPolicy ?? "") ? (raw.conflictPolicy as ConflictPolicy) : "keep-both",

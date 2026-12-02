@@ -11,7 +11,9 @@ import type { Preferences } from "../prefs";
 import { runFile } from "../shell/run";
 import { raycastStorage } from "../storage/kv";
 import { buildCut, createCutStore, pasteCut } from "./cut";
-import { formatPaths, type PathFormat, readTextContents } from "./paths";
+import { findProjectRoot, formatPaths, type PathFormat, readTextContents, relativeBaseLabel } from "./paths";
+import { terminalOpenArgs } from "../apps/catalog";
+import { resolveCodeEditor, resolveGitClient, resolveImageEditor, resolveTerminal } from "../apps/resolve";
 
 export function plural(n: number, word: string): string {
   return `${n} ${word}${n === 1 ? "" : "s"}`;
@@ -185,7 +187,9 @@ export async function copyPaths(paths: string[], format: PathFormat) {
   const text = await formatPaths(paths, format);
   await Clipboard.copy(text);
   const what = paths.length === 1 ? FORMAT_LABEL[format] : `${paths.length} ${FORMAT_LABEL[format]}s`;
-  await showHUD(`Copied ${what}${paths.length === 1 ? `: ${text.length > 60 ? `${text.slice(0, 57)}…` : text}` : ""}`);
+  const preview = paths.length === 1 ? `: ${text.length > 60 ? `${text.slice(0, 57)}…` : text}` : "";
+  const base = format === "relative" ? ` (relative to ${await relativeBaseLabel(paths)})` : "";
+  await showHUD(`Copied ${what}${preview}${base}`);
 }
 
 export async function copyContents(paths: string[]) {
@@ -200,41 +204,53 @@ async function folderOf(path: string): Promise<string> {
 
 const OPEN = "/usr/bin/open";
 
-/** Opens a terminal at the folder of the first item. Ghostty gets its working directory as an argument. */
+/** Opens your terminal at the folder of the first item (the folder itself, or a file's folder). */
 export async function openInTerminal(paths: string[], prefs: Preferences) {
   const dir = await folderOf(paths[0]);
-  const app = prefs.preferredTerminal;
-  const isGhostty = app && (app.bundleId === "com.mitchellh.ghostty" || /ghostty/i.test(app.name));
-  if (app && isGhostty) {
-    await runFile(OPEN, ["-na", app.path, "--args", `--working-directory=${dir}`]);
-  } else {
-    await runFile(OPEN, ["-a", app?.path ?? "Terminal", dir]);
-  }
-  await showHUD(`Opened ${basename(dir) || "/"} in ${app?.name ?? "Terminal"}`);
+  const { app, source } = await resolveTerminal(prefs);
+  await runFile(OPEN, terminalOpenArgs(app, dir));
+  const hint = source === "default" ? " (set a Terminal in File Kit preferences to change)" : "";
+  await showHUD(`Opened ${basename(dir) || "/"} in ${app.name}${hint}`);
 }
 
 export async function openInEditor(paths: string[], prefs: Preferences) {
-  const editor = prefs.defaultEditor;
-  if (editor) {
-    await runFile(OPEN, ["-a", editor.path, ...paths]);
-    await showHUD(`Opened ${itemsLabel(paths)} in ${editor.name}`);
+  const { app } = await resolveCodeEditor(prefs);
+  if (app) {
+    await runFile(OPEN, ["-a", app.path, ...paths]);
+    await showHUD(`Opened ${itemsLabel(paths)} in ${app.name}`);
     return;
   }
-  const folders: string[] = [];
   for (const path of paths) {
     if ((await lstat(path)).isDirectory()) {
-      folders.push(path);
+      throw new FileKitError(
+        "not-supported",
+        "Choose a Code Editor to open folders",
+        "File Kit preferences → Code Editor.",
+      );
     }
-  }
-  if (folders.length > 0) {
-    throw new FileKitError(
-      "not-supported",
-      "Set an editor to open folders",
-      "Choose one in File Kit preferences → Editor.",
-    );
   }
   await runFile(OPEN, ["-t", ...paths]);
   await showHUD(`Opened ${itemsLabel(paths)} in the default text editor`);
+}
+
+export async function openInImageEditor(paths: string[], prefs: Preferences) {
+  const { app } = await resolveImageEditor(prefs);
+  await runFile(OPEN, app ? ["-a", app.path, ...paths] : ["-a", "Preview", ...paths]);
+  await showHUD(`Opened ${itemsLabel(paths)} in ${app?.name ?? "Preview"}`);
+}
+
+/** Opens the git project that contains the first item in your git client. */
+export async function openInGitClient(paths: string[], prefs: Preferences) {
+  const root = await findProjectRoot(paths[0]);
+  if (!root) {
+    throw new FileKitError("not-supported", `${basename(paths[0])} isn't in a git project`);
+  }
+  const { app } = await resolveGitClient(prefs);
+  if (!app) {
+    throw new FileKitError("not-supported", "No git client found", "Choose one in File Kit preferences → Git Client.");
+  }
+  await runFile(OPEN, ["-a", app.path, root]);
+  await showHUD(`Opened ${basename(root)} in ${app.name}`);
 }
 
 export async function revealItems(paths: string[]) {

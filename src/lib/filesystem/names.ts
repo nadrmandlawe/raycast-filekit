@@ -31,3 +31,11 @@ export function candidateName(name: string, n: number, isFolder = false): string
 export function extensionOf(name: string): string {
   return splitName(name).ext.slice(1).toLowerCase();
 }
+
+/**
+ * True when the name ends in something that looks like a real file extension: it starts with a
+ * letter ("notes.md", "a.tar.gz", "x.mp3"). "Clipboard 18.38.48" and "Report v1.2" don't.
+ */
+export function hasRealExtension(name: string): boolean {
+  return /^[a-z][a-z0-9_+-]{0,15}$/i.test(extensionOf(name));
+}

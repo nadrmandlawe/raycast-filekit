@@ -19,7 +19,9 @@ import { showFailure } from "../lib/feedback";
 import { fingerprint } from "../lib/filesystem/stat";
 import { assertWritableFolder } from "../lib/finder/context";
 import type { Preferences } from "../lib/prefs";
-import { captureFolder, createProject, createScaffoldStore } from "../lib/scaffold/engine";
+import { captureFolder, createProject, createScaffoldStore, SCAFFOLD_LIMITS } from "../lib/scaffold/engine";
+import { formatScaffoldText, parseScaffoldText, SCAFFOLD_TEXT_EXAMPLE } from "../lib/scaffold/text";
+import { randomUUID } from "node:crypto";
 import type { Scaffold } from "../lib/scaffold/types";
 import { which } from "../lib/shell/which";
 import { raycastStorage } from "../lib/storage/kv";
@@ -101,11 +103,16 @@ export function ProjectForm({ scaffold, dir, prefs }: { scaffold: Scaffold; dir:
   );
 }
 
-export function SaveScaffoldForm({ dir, onSaved }: { dir: string; onSaved?: () => void }) {
+export function SaveScaffoldForm({ dir, onSaved }: { dir?: string; onSaved?: () => void }) {
   const { pop } = useNavigation();
-  async function submit(values: { name: string; replaceName: boolean }) {
+  async function submit(values: { name: string; replaceName: boolean; folder?: string[] }) {
+    const source = dir ?? values.folder?.[0];
+    if (!source) {
+      await showToast({ style: Toast.Style.Failure, title: "Choose a folder" });
+      return;
+    }
     try {
-      const { scaffold, skipped } = await captureFolder(dir, values.name, values.replaceName);
+      const { scaffold, skipped } = await captureFolder(source, values.name, values.replaceName);
       await createScaffoldStore(raycastStorage).update((list) => [...list, scaffold]);
       onSaved?.();
       await showToast({
@@ -127,10 +134,105 @@ export function SaveScaffoldForm({ dir, onSaved }: { dir: string; onSaved?: () =
         </ActionPanel>
       }
     >
-      <Form.Description title="Folder" text={dir} />
-      <Form.TextField id="name" title="Template Name" defaultValue={basename(dir)} />
-      <Form.Checkbox id="replaceName" label={`Replace “${basename(dir)}” with the new project's name`} defaultValue />
+      {dir ? (
+        <Form.Description title="Folder" text={dir} />
+      ) : (
+        <Form.FilePicker
+          id="folder"
+          title="Folder"
+          allowMultipleSelection={false}
+          canChooseDirectories
+          canChooseFiles={false}
+        />
+      )}
+      <Form.TextField
+        id="name"
+        title="Template Name"
+        defaultValue={dir ? basename(dir) : ""}
+        placeholder="My Project Template"
+      />
+      <Form.Checkbox id="replaceName" label="Replace the folder's name with the new project's name" defaultValue />
       <Form.Description text="Text files up to 1 MB are saved (500 files, 5 MB in all). .git, node_modules, build output, symlinks and binary files are left out." />
+    </Form>
+  );
+}
+
+/** Write or edit a project template as text: "--- path" starts each file. */
+export function ScaffoldEditorForm({ initial, onSaved }: { initial?: Scaffold; onSaved?: () => void }) {
+  const { pop } = useNavigation();
+  const [errors, setErrors] = useState<{ name?: string; files?: string }>({});
+  const editing = initial && !initial.builtIn;
+
+  async function submit(values: { name: string; description: string; git: boolean; files: string }) {
+    const name = values.name.trim();
+    if (!name) {
+      setErrors({ name: "Give it a name" });
+      return;
+    }
+    let parsed;
+    try {
+      parsed = parseScaffoldText(values.files);
+    } catch (error) {
+      setErrors({ files: (error as Error).message });
+      return;
+    }
+    if (parsed.files.length > SCAFFOLD_LIMITS.files || Buffer.byteLength(values.files) > SCAFFOLD_LIMITS.totalBytes) {
+      setErrors({ files: "Up to 500 files and 5 MB in total" });
+      return;
+    }
+    const scaffold: Scaffold = {
+      id: editing ? initial.id : `scaffold-${randomUUID()}`,
+      name: name.slice(0, 60),
+      description: values.description.trim().slice(0, 120) || `${parsed.files.length} files`,
+      files: parsed.files,
+      folders: parsed.folders,
+      ...(values.git ? { git: true } : {}),
+    };
+    await createScaffoldStore(raycastStorage).update((list) =>
+      list.some((s) => s.id === scaffold.id)
+        ? list.map((s) => (s.id === scaffold.id ? scaffold : s))
+        : [...list, scaffold],
+    );
+    onSaved?.();
+    await showHUD(`Saved project template “${scaffold.name}”`);
+    pop();
+  }
+
+  return (
+    <Form
+      navigationTitle={editing ? "Edit Project Template" : "New Project Template"}
+      actions={
+        <ActionPanel>
+          <Action.SubmitForm title="Save Template" icon={Icon.Check} onSubmit={submit} />
+        </ActionPanel>
+      }
+    >
+      <Form.TextField
+        id="name"
+        title="Name"
+        defaultValue={initial ? (editing ? initial.name : `My ${initial.name}`) : ""}
+        placeholder="My Web App"
+        error={errors.name}
+        onChange={() => setErrors((e) => ({ ...e, name: undefined }))}
+      />
+      <Form.TextField
+        id="description"
+        title="Description"
+        defaultValue={initial?.description ?? ""}
+        placeholder="Optional"
+      />
+      <Form.Checkbox id="git" label="Suggest git init" defaultValue={initial?.git ?? false} />
+      <Form.TextArea
+        id="files"
+        title="Files"
+        enableMarkdown={false}
+        defaultValue={initial ? formatScaffoldText(initial.files, initial.folders) : SCAFFOLD_TEXT_EXAMPLE}
+        error={errors.files}
+        onChange={() => setErrors((e) => ({ ...e, files: undefined }))}
+        info={
+          'Start each file with "--- path/to/file". Add " +x" to make it executable. End a path with "/" for an empty folder. Use {{project}}, {{slug}}, {{module}}, {{date}} and {{year}}.'
+        }
+      />
     </Form>
   );
 }

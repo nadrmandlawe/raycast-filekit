@@ -1,5 +1,24 @@
 # File Kit Changelog
 
+## [v1.4.1] - {PR_MERGE_DATE}
+
+### Added
+
+- Default apps in preferences: Terminal, Code Editor, Text & Markdown Editor, Image Editor and Git Client. Left empty, File Kit detects an installed one (Ghostty, iTerm, Warp…; Cursor, VS Code, Zed…; Tower, Fork, GitHub Desktop…)
+- Open in Git Client command, plus Open in Image Editor, Open in Git Client and Open With… in File Actions
+- Copy to / Move to: Suggested folders next to the selection, more places, Spotlight folder search as you type, and path browsing (`~/Developer/`, ⌘→ into a folder, ⌘← up)
+- Create Project: write your own project templates as text, save any folder as a template, edit them, or customize a built-in one
+- File Info and File Actions use the Finder window's folder when nothing is selected
+- Diagnostics shows which app each role resolves to, and links to the preferences
+
+### Fixed
+
+- Files from the clipboard got no extension when the suggested name ended in a time such as "18.38.48"
+- Copy Relative Path copied "." for a folder that is itself a git project
+- Open in Terminal ignored an installed terminal such as Ghostty
+- Calculate Checksum failed with an error on folders; folders are now listed as skipped
+- "Nothing is selected in Finder" showed as an error with a stack trace instead of a message
+
 ## [v1.4.0] - {PR_MERGE_DATE}
 
 ### Added

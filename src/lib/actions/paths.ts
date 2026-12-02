@@ -60,8 +60,9 @@ export async function formatPaths(paths: string[], format: PathFormat, home: str
         lines.push(tildePath(path, home));
         break;
       case "relative": {
-        const root = await findProjectRoot(path);
-        lines.push(root ? relative(root, path) || "." : tildePath(path, home));
+        // Look from the parent, so a selected repo folder is relative to its enclosing project, not itself.
+        const root = await findProjectRoot(dirname(path));
+        lines.push(root ? relative(root, path) : tildePath(path, home));
         break;
       }
     }
@@ -110,4 +111,15 @@ export async function readTextContents(paths: string[]): Promise<string> {
     parts.push(paths.length > 1 ? `==> ${basename(path)} <==\n${text}` : text);
   }
   return parts.join("\n\n");
+}
+
+/** Describes what "relative" paths are relative to, for the HUD. */
+export async function relativeBaseLabel(paths: string[]): Promise<string> {
+  const roots = new Set<string>();
+  for (const path of paths) {
+    roots.add((await findProjectRoot(dirname(path))) ?? "~");
+  }
+  if (roots.size !== 1) return "their projects";
+  const [root] = [...roots];
+  return root === "~" ? "your home folder (not in a git project)" : `the ${basename(root)} project`;
 }

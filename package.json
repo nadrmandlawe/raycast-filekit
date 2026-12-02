@@ -296,6 +296,13 @@
       "description": "Back up or move your templates, workflows and favorite folders",
       "mode": "view",
       "subtitle": "File Kit"
+    },
+    {
+      "name": "open-in-git-client",
+      "title": "Open in Git Client",
+      "description": "Open the git project of the selection in Tower, Fork, GitHub Desktop or your chosen client",
+      "mode": "no-view",
+      "subtitle": "File Kit"
     }
   ],
   "preferences": [
@@ -391,16 +398,37 @@
       "default": true
     },
     {
-      "name": "defaultEditor",
-      "title": "Editor",
-      "description": "App that opens new files. Leave empty for the system default.",
+      "name": "preferredTerminal",
+      "title": "Terminal",
+      "description": "Terminal for Open in Terminal. Leave empty to use an installed terminal such as Ghostty or iTerm, else Terminal.",
       "type": "appPicker",
       "required": false
     },
     {
-      "name": "preferredTerminal",
-      "title": "Terminal",
-      "description": "App for Open in Terminal. Leave empty for Terminal.",
+      "name": "defaultEditor",
+      "title": "Code Editor",
+      "description": "For Open in Editor and for opening new code files. Leave empty to use an installed editor such as Cursor, VS Code or Zed.",
+      "type": "appPicker",
+      "required": false
+    },
+    {
+      "name": "textEditor",
+      "title": "Text & Markdown Editor",
+      "description": "For .txt, .md and other text files. Leave empty to use the Code Editor or the system default.",
+      "type": "appPicker",
+      "required": false
+    },
+    {
+      "name": "imageEditor",
+      "title": "Image Editor",
+      "description": "For Open in Image Editor and new images. Leave empty for the system default (Preview).",
+      "type": "appPicker",
+      "required": false
+    },
+    {
+      "name": "gitClient",
+      "title": "Git Client",
+      "description": "For Open in Git Client. Leave empty to use an installed client such as Tower, Fork or GitHub Desktop.",
       "type": "appPicker",
       "required": false
     },

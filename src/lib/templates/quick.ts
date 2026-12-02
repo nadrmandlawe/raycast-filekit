@@ -1,4 +1,4 @@
-import { extensionOf } from "../filesystem/names";
+import { hasRealExtension } from "../filesystem/names";
 import { defaultNameFor, matchTemplateForName } from "./registry";
 import type { FileTemplate } from "./types";
 
@@ -17,7 +17,7 @@ export function planQuickFile(
   if (match) {
     return { name: trimmed, template: match };
   }
-  if (extensionOf(trimmed) || trimmed.startsWith(".")) {
+  if (hasRealExtension(trimmed) || (trimmed.startsWith(".") && !trimmed.slice(1).includes("."))) {
     // Unknown extension or dotfile: create it empty, exactly as typed.
     return { name: trimmed };
   }

@@ -1,4 +1,5 @@
-import { Alert, confirmAlert, open, showHUD, showInFinder, trash } from "@raycast/api";
+import { Alert, type Application, confirmAlert, open, showHUD, showInFinder, trash } from "@raycast/api";
+import { IMAGE_EXTENSIONS, TEXT_EXTENSIONS } from "./apps/catalog";
 import { basename } from "node:path";
 import {
   type ConflictDecision,
@@ -87,6 +88,14 @@ export interface CreateOptions {
   fill?: (path: string) => Promise<void>;
 }
 
+/** The app chosen in preferences for this kind of file, if any: image editor, text editor, else code editor. */
+export function appForFile(path: string, prefs: Preferences): Application | undefined {
+  const ext = extensionOf(path);
+  if (IMAGE_EXTENSIONS.has(ext)) return prefs.imageEditor;
+  if (TEXT_EXTENSIONS.has(ext)) return prefs.textEditor ?? prefs.defaultEditor;
+  return prefs.defaultEditor;
+}
+
 async function afterCreate(path: string, isFolder: boolean, prefs: Preferences, fromClipboard: boolean) {
   const action = prefs.afterCreate;
   if (action === "none") {
@@ -97,19 +106,14 @@ async function afterCreate(path: string, isFolder: boolean, prefs: Preferences, 
   const runnable = RUNNABLE_EXTENSIONS.has(extensionOf(path));
   // Never hand a script or app-like file to its default handler: that could run it.
   // Clipboard-created files of these types are only ever revealed, even with an editor set.
-  const safeToOpen = isFolder || !runnable || (prefs.defaultEditor !== undefined && !fromClipboard);
+  const safeToOpen = isFolder || !runnable || (appForFile(path, prefs) !== undefined && !fromClipboard);
 
   if (wantsReveal || (wantsOpen && !safeToOpen)) {
     await showInFinder(path);
   }
   if (wantsOpen && safeToOpen) {
-    if (isFolder) {
-      await open(path);
-    } else if (prefs.defaultEditor) {
-      await open(path, prefs.defaultEditor);
-    } else {
-      await open(path);
-    }
+    const app = isFolder ? undefined : appForFile(path, prefs);
+    await (app ? open(path, app) : open(path));
   }
 }
 

@@ -5,8 +5,8 @@ import { describeItem } from "../lib/file-info";
 import { ChecksumList } from "./ChecksumList";
 
 function Item({ path }: { path: string }) {
-  const { data, isLoading } = usePromise(describeItem, [path]);
-  const rows = data ?? [];
+  const { data, isLoading, error } = usePromise(describeItem, [path], { onError: () => undefined });
+  const rows = error ? [{ label: "Error", value: error.message }] : (data ?? []);
   const text = rows.map((r) => `${r.label}: ${r.value}`).join("\n");
   return (
     <List.Item
