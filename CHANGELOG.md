@@ -1,5 +1,25 @@
 # FileKit Changelog
 
+## [v1.5.0] - {PR_MERGE_DATE}
+
+### Added
+
+- Smart Organize: pick a rule or preset and see exactly what would move where before anything changes. Undo puts every file back and removes the folders it created. It reopens on the last rule you used for that folder (Quick Organize)
+- Manage Organize Rules: filters (kind, extension, name, regex, size, age, subfolders) plus a destination template with `{kind}`, `{ext}`, `{EXT}`, `{yyyy}`, `{mm}`, `{mon}`, `{yyyy-mm}`, `{size}`, `{match:1}` and `{parent}`. Presets: By Type, By Month, By Extension, Screenshots by Month, Installers, Archives, Old Files
+- Find Duplicates: exact matches by size, then the first and last 64 KB, then SHA-256. Choose which copy to keep, then move the extra copies to the Trash or to a Review folder
+- Analyze Folder: size, counts, contents, kinds, extensions, largest and oldest files, drill into subfolders, export as Markdown or CSV
+- Storage Cleanup: large files, files untouched for 6 months to 2 years (with Spotlight's last-opened date), and empty folders
+- Select Files: find files by kind, name, size or age, then select them in Finder, run File Actions or a workflow on all of them
+- Move to Review Folder (`~/FileKit Review/<date>`), an undoable alternative to the Trash
+- File Actions offers Smart Organize, Analyze Folder, Find Duplicates and Storage Cleanup for a selected folder
+- Organize rules are part of settings import and export
+- Quick Look in the new file lists
+
+### Notes
+
+- Scans stream the folder, never follow symlinks, treat apps and other packages as one item, count hard links once, can be cancelled, and stop at 200,000 items.
+- Nothing is removed automatically. Every removal shows the items and asks first; the Trash can be restored from Finder, the Review folder with Undo.
+
 ## [v1.4.2] - {PR_MERGE_DATE}
 
 ### Changed

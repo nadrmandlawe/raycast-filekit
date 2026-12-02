@@ -463,6 +463,74 @@ let icons: [(String, Accent, Draw)] = [
     }
     fill(rounded([(178 + 6, 140), (150, 182), (174, 182), (166, 214), (204, 168), (180, 168)], 4), T)
   }),
+  // Organize & analyze (v1.5)
+  ("smart-organize", .green, {
+    folder(110, 120)
+    for (i, w) in [150.0, 116.0, 82.0].enumerated() {
+      let y = 228 + CGFloat(i) * 34
+      stroke(line([(156, y), (156 + CGFloat(w), y)]), P, 20)
+    }
+    badge(.sparkle)
+  }),
+  ("manage-organize-rules", .green, {
+    let funnel = rounded([(112, 128), (400, 128), (288, 272), (288, 380), (224, 412), (224, 272)], 22)
+    shape(funnel)
+    badge(.pencil)
+  }),
+  ("find-duplicates", .teal, {
+    let x: CGFloat = 112, y: CGFloat = 86
+    shape(rounded([(x + 66, y + 44), (x + 200, y + 44), (x + 262, y + 106), (x + 262, y + 296), (x + 66, y + 296)], 30))
+    fill(rounded([(x, y), (x + 134, y), (x + 196, y + 62), (x + 196, y + 252), (x, y + 252)], 30), T)
+    doc(x, y, lines: false)
+    // "=" badge: identical contents
+    fill(circle(364, 364, 92), T)
+    fill(circle(364, 364, 78), P)
+    stroke(line([(334, 346), (394, 346)]), T, 20)
+    stroke(line([(334, 384), (394, 384)]), T, 20)
+  }),
+  ("analyze-folder", .teal, {
+    let ring = circle(256, 256, 132)
+    stroke(ring, P.withAlphaComponent(0.28), 64)
+    let a1 = NSBezierPath()
+    a1.appendArc(withCenter: NSPoint(x: 256, y: 256), radius: 132, startAngle: -90, endAngle: 120, clockwise: false)
+    stroke(a1, P, 64)
+    let a2 = NSBezierPath()
+    a2.appendArc(withCenter: NSPoint(x: 256, y: 256), radius: 132, startAngle: 132, endAngle: 200, clockwise: false)
+    stroke(a2, P.withAlphaComponent(0.6), 64)
+    a1.lineCapStyle = .butt
+  }),
+  ("clean-up-storage", .teal, {
+    // broom
+    stroke(line([(388, 96), (268, 262)]), P, 32)
+    let brush = rounded([(196, 226), (330, 300), (290, 420), (96, 324)], 26)
+    shape(brush)
+    stroke(line([(214, 240), (318, 298)]), P, 22)
+    for i in 0..<3 {
+      let t = CGFloat(i)
+      stroke(line([(178 + t * 40, 330 + t * 18), (156 + t * 40, 382 + t * 14)]), P, 16)
+    }
+    // sparkle
+    let cx: CGFloat = 392, cy: CGFloat = 352
+    let p = NSBezierPath()
+    p.move(to: NSPoint(x: cx, y: cy - 46))
+    p.curve(to: NSPoint(x: cx + 46, y: cy), controlPoint1: NSPoint(x: cx + 6, y: cy - 6), controlPoint2: NSPoint(x: cx + 6, y: cy - 6))
+    p.curve(to: NSPoint(x: cx, y: cy + 46), controlPoint1: NSPoint(x: cx + 6, y: cy + 6), controlPoint2: NSPoint(x: cx + 6, y: cy + 6))
+    p.curve(to: NSPoint(x: cx - 46, y: cy), controlPoint1: NSPoint(x: cx - 6, y: cy + 6), controlPoint2: NSPoint(x: cx - 6, y: cy + 6))
+    p.curve(to: NSPoint(x: cx, y: cy - 46), controlPoint1: NSPoint(x: cx - 6, y: cy - 6), controlPoint2: NSPoint(x: cx - 6, y: cy - 6))
+    fill(p, P)
+  }),
+  ("select-files", .teal, {
+    let marquee = rect(104, 112, 264, 224, 30)
+    fill(marquee)
+    marquee.setLineDash([30, 24], count: 2, phase: 0)
+    stroke(marquee)
+    fill(rect(140, 150, 80, 80, 18), P.withAlphaComponent(0.55))
+    fill(rect(240, 150, 80, 80, 18), P.withAlphaComponent(0.55))
+    let arrow = rounded([(300, 268), (412, 330), (360, 344), (392, 404), (364, 418), (334, 356), (300, 392)], 6)
+    fill(arrow, T)
+    let inner = rounded([(310, 286), (392, 332), (352, 342), (380, 398), (366, 404), (338, 348), (310, 376)], 4)
+    fill(inner, P)
+  }),
 ]
 
 // MARK: Rendering

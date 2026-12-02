@@ -209,10 +209,13 @@ describe("settings import and export", () => {
       workflows: [workflow],
       favoriteFolders: [{ path: "/Users/me/Work" }],
       typeUsage: { favorites: ["md"], recents: [] },
+      organizeRules: [],
     });
     const parsed = parseBundle(text);
     expect(parsed.dropped).toBe(0);
-    expect(bundleSummary(parsed.parts)).toBe("1 file template, 0 project templates, 1 workflow, 1 favorite folder");
+    expect(bundleSummary(parsed.parts)).toBe(
+      "1 file template, 0 project templates, 1 workflow, 0 organize rules, 1 favorite folder",
+    );
 
     const current = {
       templates: [],
@@ -220,6 +223,7 @@ describe("settings import and export", () => {
       workflows: [],
       favoriteFolders: [{ path: "/a" }],
       typeUsage: { favorites: ["ts"], recents: ["ts"] },
+      organizeRules: [],
     };
     const merged = combine(current, parsed.parts, "merge");
     expect(merged.favoriteFolders.map((f) => f.path)).toEqual(["/a", "/Users/me/Work"]);

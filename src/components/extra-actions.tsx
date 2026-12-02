@@ -8,6 +8,11 @@ import type { FileAction } from "./file-action-types";
 import { FileInfoList } from "./FileInfoList";
 import { SaveScaffoldForm } from "./ProjectForms";
 import { TemplateFromFile } from "./TemplateFromFile";
+import { AnalyzeView } from "./AnalyzeView";
+import { CleanupView } from "./CleanupView";
+import { DuplicatesView } from "./DuplicatesView";
+import { OrganizeView } from "./OrganizeView";
+import { removeItems } from "../lib/actions/organize-flows";
 
 /** Actions from later versions (archives, bulk rename, info). Kept separate so File Actions stays small. */
 export function extraFileActions(): FileAction[] {
@@ -98,6 +103,50 @@ export function extraFileActions(): FileAction[] {
       keywords: ["scaffold", "boilerplate", "project"],
       applies: (i) => i.paths.length === 1 && i.folders === 1,
       view: (p) => <SaveScaffoldForm dir={p[0]} />,
+    },
+    {
+      id: "smart-organize",
+      section: "File Management",
+      title: "Smart Organize…",
+      icon: Icon.Folder,
+      keywords: ["sort", "tidy", "clean"],
+      applies: (i) => i.paths.length === 1 && i.folders === 1,
+      view: (p, prefs) => <OrganizeView root={p[0]} prefs={prefs} />,
+    },
+    {
+      id: "analyze-folder",
+      section: "File Management",
+      title: "Analyze Folder",
+      icon: Icon.PieChart,
+      keywords: ["size", "space", "storage"],
+      applies: (i) => i.paths.length === 1 && i.folders === 1,
+      view: (p, prefs) => <AnalyzeView root={p[0]} prefs={prefs} />,
+    },
+    {
+      id: "find-duplicates",
+      section: "File Management",
+      title: "Find Duplicates",
+      icon: Icon.CopyClipboard,
+      keywords: ["duplicate", "same", "copies"],
+      applies: (i) => i.paths.length === 1 && i.folders === 1,
+      view: (p, prefs) => <DuplicatesView root={p[0]} prefs={prefs} />,
+    },
+    {
+      id: "clean-up",
+      section: "File Management",
+      title: "Clean Up Storage",
+      icon: Icon.Trash,
+      keywords: ["large", "old", "empty"],
+      applies: (i) => i.paths.length === 1 && i.folders === 1,
+      view: (p, prefs) => <CleanupView root={p[0]} prefs={prefs} />,
+    },
+    {
+      id: "review",
+      section: "File Management",
+      title: "Move to Review Folder",
+      icon: Icon.Tray,
+      keywords: ["later", "trash", "remove", "declutter"],
+      run: (p, prefs) => removeItems(p, "review", prefs).then(() => undefined),
     },
   ];
 }

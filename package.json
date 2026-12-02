@@ -339,6 +339,54 @@
       "mode": "no-view",
       "subtitle": "FileKit",
       "icon": "open-in-git-client.png"
+    },
+    {
+      "name": "smart-organize",
+      "title": "Smart Organize",
+      "description": "Preview and sort a folder by type, date or your own rules, with Undo",
+      "mode": "view",
+      "subtitle": "File Kit",
+      "icon": "smart-organize.png"
+    },
+    {
+      "name": "manage-organize-rules",
+      "title": "Manage Organize Rules",
+      "description": "Create and edit reusable rules for Smart Organize",
+      "mode": "view",
+      "subtitle": "File Kit",
+      "icon": "manage-organize-rules.png"
+    },
+    {
+      "name": "find-duplicates",
+      "title": "Find Duplicates",
+      "description": "Find files with identical contents and clear out the extra copies",
+      "mode": "view",
+      "subtitle": "File Kit",
+      "icon": "find-duplicates.png"
+    },
+    {
+      "name": "analyze-folder",
+      "title": "Analyze Folder",
+      "description": "See what takes up space: contents, kinds, extensions, largest and oldest files",
+      "mode": "view",
+      "subtitle": "File Kit",
+      "icon": "analyze-folder.png"
+    },
+    {
+      "name": "clean-up-storage",
+      "title": "Storage Cleanup",
+      "description": "Find large files, old files and empty folders, and review them before removing",
+      "mode": "view",
+      "subtitle": "File Kit",
+      "icon": "clean-up-storage.png"
+    },
+    {
+      "name": "select-files",
+      "title": "Select Files",
+      "description": "Find files by kind, name, size or age, then act on all of them",
+      "mode": "view",
+      "subtitle": "File Kit",
+      "icon": "select-files.png"
     }
   ],
   "preferences": [

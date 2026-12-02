@@ -8,6 +8,8 @@ import type { FileTemplate } from "../templates/types";
 import { type TypeUsage, typeUsageSpec } from "../templates/usage";
 import { validateWorkflow } from "../workflows/engine";
 import type { Workflow } from "../workflows/types";
+import { validateRule } from "../organize/rules";
+import type { OrganizeRule } from "../organize/types";
 
 export const BUNDLE_LIMIT_BYTES = 10 * 1024 * 1024;
 
@@ -20,6 +22,7 @@ export interface SettingsBundle {
   workflows: Workflow[];
   favoriteFolders: FavoriteFolder[];
   typeUsage: TypeUsage;
+  organizeRules: OrganizeRule[];
 }
 
 export type BundleParts = Omit<SettingsBundle, "app" | "format" | "exportedAt">;
@@ -61,6 +64,7 @@ export function parseBundle(text: string): ParsedBundle {
   const templates = keep(raw.templates, validateTemplate);
   const scaffolds = keep(raw.scaffolds, validateScaffold);
   const workflows = keep(raw.workflows, validateWorkflow);
+  const rules = keep(raw.organizeRules, validateRule);
   const favorites = destinationsSpec.validate({ favorites: raw.favoriteFolders, recents: [] })?.favorites ?? [];
   const usage = typeUsageSpec.validate(raw.typeUsage) ?? typeUsageSpec.fallback();
   const favoritesDropped = Array.isArray(raw.favoriteFolders) ? raw.favoriteFolders.length - favorites.length : 0;
@@ -71,8 +75,9 @@ export function parseBundle(text: string): ParsedBundle {
       workflows: workflows.items,
       favoriteFolders: favorites,
       typeUsage: usage,
+      organizeRules: rules.items,
     },
-    dropped: templates.dropped + scaffolds.dropped + workflows.dropped + favoritesDropped,
+    dropped: templates.dropped + scaffolds.dropped + workflows.dropped + favoritesDropped + rules.dropped,
   };
 }
 
@@ -93,6 +98,7 @@ export function combine(current: BundleParts, incoming: BundleParts, mode: Impor
     templates: mergeById(current.templates, incoming.templates),
     scaffolds: mergeById(current.scaffolds, incoming.scaffolds),
     workflows: mergeById(current.workflows, incoming.workflows),
+    organizeRules: mergeById(current.organizeRules, incoming.organizeRules),
     favoriteFolders: [...favorites.values()],
     typeUsage: {
       favorites: [...new Set([...current.typeUsage.favorites, ...incoming.typeUsage.favorites])],
@@ -110,6 +116,7 @@ export function bundleSummary(parts: BundleParts): string {
     n(parts.templates.length, "file template"),
     n(parts.scaffolds.length, "project template"),
     n(parts.workflows.length, "workflow"),
+    n(parts.organizeRules.length, "organize rule"),
     n(parts.favoriteFolders.length, "favorite folder"),
   ].join(", ");
 }

@@ -27,6 +27,7 @@ const TYPE_ICON: Record<FileOperation["type"], string> = {
   scaffold: "create-project.png",
   move: "move-to.png",
   rename: "batch-rename.png",
+  organize: "smart-organize.png",
 };
 
 function ago(timestamp: number): string {

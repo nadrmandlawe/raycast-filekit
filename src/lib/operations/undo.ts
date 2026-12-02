@@ -1,5 +1,5 @@
-import { readdir } from "node:fs/promises";
-import { basename } from "node:path";
+import { readdir, rm, rmdir } from "node:fs/promises";
+import { basename, join } from "node:path";
 import { compareWithDisk, IGNORABLE_NAMES } from "../filesystem/stat";
 import { relocateAll } from "../rename/relocate";
 import { type FileOperation, isRelocating, type OperationItem, type OperationStatus } from "./types";
@@ -80,6 +80,19 @@ export async function undoOperation(op: FileOperation, trash: (path: string) => 
         ? `Something else is now at ${basename(f.relocation.to)}`
         : f.reason;
       outcomes.push({ path: f.relocation.from, result: "refused", reason });
+    }
+  }
+
+  // Remove folders this operation created, deepest first, but only while they hold nothing of value.
+  for (const folder of [...(op.createdFolders ?? [])].reverse()) {
+    try {
+      const entries = await readdir(folder);
+      if (entries.every((e) => IGNORABLE_NAMES.has(e))) {
+        for (const e of entries) await rm(join(folder, e), { force: true });
+        await rmdir(folder);
+      }
+    } catch {
+      // gone already, or not empty: leave it
     }
   }
 

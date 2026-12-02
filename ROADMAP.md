@@ -17,8 +17,8 @@ This roadmap is the product-level source of truth. Each release also gets its ow
 | v1.4.0  | Power User Toolkit       | Completed |
 | v1.4.1  | Fixes and default apps   | Completed |
 | v1.4.2  | FileKit name and icons   | Completed |
-| v1.5.0  | Smart File Organization  | Next      |
-| v1.6.0  | Developer Toolkit        | Planned   |
+| v1.5.0  | Smart File Organization  | Completed |
+| v1.6.0  | Developer Toolkit        | Next      |
 | v1.7.0  | Advanced Automation      | Planned   |
 | v1.8.0  | Native macOS Integration | Planned   |
 | v1.9.0  | Product Maturity         | Planned   |

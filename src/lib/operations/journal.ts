@@ -73,6 +73,13 @@ function validateOperation(value: unknown): FileOperation | undefined {
     status: value.status as OperationStatus,
     items: items as OperationItem[],
     undoable: value.undoable,
+    ...(Array.isArray(value.createdFolders)
+      ? {
+          createdFolders: value.createdFolders
+            .filter((f): f is string => typeof f === "string" && f.startsWith("/"))
+            .slice(0, 1000),
+        }
+      : {}),
   };
 }
 
@@ -111,7 +118,13 @@ export function createJournal(storage: KeyValueStore, options: JournalOptions) {
   const now = options.now ?? Date.now;
 
   return {
-    async record(input: { type: OperationType; label: string; items: OperationItem[]; status?: OperationStatus }) {
+    async record(input: {
+      type: OperationType;
+      label: string;
+      items: OperationItem[];
+      status?: OperationStatus;
+      createdFolders?: string[];
+    }) {
       if (!options.enabled) {
         return undefined;
       }
@@ -123,6 +136,7 @@ export function createJournal(storage: KeyValueStore, options: JournalOptions) {
         status: input.status ?? "completed",
         items: input.items,
         undoable: true,
+        ...(input.createdFolders?.length ? { createdFolders: input.createdFolders } : {}),
       };
       await store.update((ops) => [op, ...ops].slice(0, max));
       return op;

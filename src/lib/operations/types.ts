@@ -12,7 +12,7 @@ export const PRODUCING_TYPES = [
   "scaffold",
 ] as const;
 /** Operations that relocated an existing item. Undo moves it back if it is unchanged and the old spot is free. */
-export const RELOCATING_TYPES = ["move", "rename"] as const;
+export const RELOCATING_TYPES = ["move", "rename", "organize"] as const;
 
 export type ProducingType = (typeof PRODUCING_TYPES)[number];
 export type RelocatingType = (typeof RELOCATING_TYPES)[number];
@@ -42,4 +42,6 @@ export interface FileOperation {
   status: OperationStatus;
   items: OperationItem[];
   undoable: boolean;
+  /** Folders this operation created (deepest last). Undo removes them again if they are empty. */
+  createdFolders?: string[];
 }

@@ -126,6 +126,18 @@ declare namespace Preferences {
   export type ImportExportSettings = ExtensionPreferences & {}
   /** Preferences accessible in the `open-in-git-client` command */
   export type OpenInGitClient = ExtensionPreferences & {}
+  /** Preferences accessible in the `smart-organize` command */
+  export type SmartOrganize = ExtensionPreferences & {}
+  /** Preferences accessible in the `manage-organize-rules` command */
+  export type ManageOrganizeRules = ExtensionPreferences & {}
+  /** Preferences accessible in the `find-duplicates` command */
+  export type FindDuplicates = ExtensionPreferences & {}
+  /** Preferences accessible in the `analyze-folder` command */
+  export type AnalyzeFolder = ExtensionPreferences & {}
+  /** Preferences accessible in the `clean-up-storage` command */
+  export type CleanUpStorage = ExtensionPreferences & {}
+  /** Preferences accessible in the `select-files` command */
+  export type SelectFiles = ExtensionPreferences & {}
 }
 
 declare namespace Arguments {
@@ -210,5 +222,17 @@ declare namespace Arguments {
   export type ImportExportSettings = {}
   /** Arguments passed to the `open-in-git-client` command */
   export type OpenInGitClient = {}
+  /** Arguments passed to the `smart-organize` command */
+  export type SmartOrganize = {}
+  /** Arguments passed to the `manage-organize-rules` command */
+  export type ManageOrganizeRules = {}
+  /** Arguments passed to the `find-duplicates` command */
+  export type FindDuplicates = {}
+  /** Arguments passed to the `analyze-folder` command */
+  export type AnalyzeFolder = {}
+  /** Arguments passed to the `clean-up-storage` command */
+  export type CleanUpStorage = {}
+  /** Arguments passed to the `select-files` command */
+  export type SelectFiles = {}
 }
 

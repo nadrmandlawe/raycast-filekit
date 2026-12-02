@@ -42,6 +42,19 @@ Give any no-view command a hotkey in Raycast for one-keystroke use.
 | Open in Terminal, Open in Editor                      | Uses your Terminal and Editor preferences (Ghostty supported).                                                                   |
 | Run Workflow, Manage Workflows                        | Saved chains such as resize → remove metadata → zip → move.                                                                      |
 
+### Organize and clean up
+
+| Command               | What it does                                                                                           |
+| --------------------- | ------------------------------------------------------------------------------------------------------ |
+| Smart Organize        | Sort a folder by type, date or your own rules. Shows every move first; Undo restores it all.           |
+| Manage Organize Rules | Filters plus a destination template such as `{kind}` or `Screenshots/{yyyy-mm}`.                       |
+| Find Duplicates       | Files with identical contents. Keep one, send the extra copies to the Trash or the Review folder.      |
+| Analyze Folder        | What takes up space: contents, kinds, extensions, largest and oldest files. Export as Markdown or CSV. |
+| Storage Cleanup       | Large files, files you haven't touched in months, and empty folders.                                   |
+| Select Files          | Find files by kind, name, size or age, then select them in Finder or run File Actions or a workflow.   |
+
+Folder commands work on the selected folder, or the front Finder window's folder when nothing is selected. Nothing is ever deleted automatically: you choose between the Trash (restore from Finder) and `~/FileKit Review` (restore with Undo).
+
 ### Manage
 
 | Command                     | What it does                                                                     |
