@@ -409,3 +409,60 @@ function main(input) {
   $.CGPDFContextClose(ctx);
   return input.pages;
 }`;
+
+/**
+ * {input, password, output, terms, dpi} → a copy where every occurrence of the terms is covered by a
+ * black box and each page is flattened to an image, so no text survives underneath.
+ */
+export const REDACT = `${HELPERS}
+function main(input) {
+  const doc = openPdf(input.input, input.password);
+  const boxes = {};
+  for (const term of input.terms) {
+    const found = doc.findStringWithOptions($(term), 1);
+    for (let i = 0; i < Number(found.count); i++) {
+      const sel = found.objectAtIndex(i);
+      const pages = sel.pages;
+      for (let j = 0; j < Number(pages.count); j++) {
+        const page = pages.objectAtIndex(j);
+        const index = Number(doc.indexForPage(page));
+        const b = sel.boundsForPage(page);
+        (boxes[index] = boxes[index] || []).push([b.origin.x - 1, b.origin.y - 1, b.size.width + 2, b.size.height + 2]);
+      }
+    }
+  }
+  const out = $.PDFDocument.alloc.init;
+  let covered = 0;
+  const total = Number(doc.pageCount);
+  for (let i = 0; i < total; i++) {
+    const page = doc.pageAtIndex(i);
+    const b = page.boundsForBox(0);
+    const scale = input.dpi / 72;
+    const W = Math.round(b.size.width * scale), H = Math.round(b.size.height * scale);
+    const rep = $.NSBitmapImageRep.alloc.initWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBytesPerRowBitsPerPixel(null, W, H, 8, 4, true, false, $.NSDeviceRGBColorSpace, 0, 0);
+    const g = $.NSGraphicsContext.graphicsContextWithBitmapImageRep(rep);
+    $.NSGraphicsContext.saveGraphicsState;
+    $.NSGraphicsContext.setCurrentContext(g);
+    $.NSColor.whiteColor.setFill;
+    $.NSRectFill($.NSMakeRect(0, 0, W, H));
+    const ctx = g.CGContext;
+    $.CGContextScaleCTM(ctx, scale, scale);
+    $.CGContextTranslateCTM(ctx, -b.origin.x, -b.origin.y);
+    page.drawWithBoxToContext(0, ctx);
+    $.NSColor.blackColor.setFill;
+    for (const r of boxes[i] || []) {
+      $.NSRectFill($.NSMakeRect(r[0], r[1], r[2], r[3]));
+      covered += 1;
+    }
+    g.flushGraphics;
+    $.NSGraphicsContext.restoreGraphicsState;
+    const image = $.NSImage.alloc.initWithSize($.NSMakeSize(b.size.width, b.size.height));
+    image.addRepresentation(rep);
+    const np = $.PDFPage.alloc.initWithImage(image);
+    np.setRotation(Number(page.rotation));
+    out.insertPageAtIndex(np, i);
+    progress((i + 1) / total);
+  }
+  save(out, input.output);
+  return covered;
+}`;

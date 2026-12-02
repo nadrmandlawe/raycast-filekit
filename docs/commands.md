@@ -1,6 +1,6 @@
 # Commands
 
-FileKit has 60 commands. Every one can get its own hotkey or alias in Raycast Settings → Extensions → FileKit, and any you don't use can be disabled there.
+FileKit has 61 commands. Every one can get its own hotkey or alias in Raycast Settings → Extensions → FileKit, and any you don't use can be disabled there.
 
 | Command                     | Type    | What it does                                                                                                                                                                                                                 |
 | --------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -38,6 +38,7 @@ FileKit has 60 commands. Every one can get its own hotkey or alias in Raycast Se
 | PDF Toolkit                 | Window  | Merge, split, extract, rotate and compress PDFs, recognize text, protect with a password, add watermarks and page numbers, and turn images into PDFs, all on your Mac.                                                       |
 | Recognize Text              | Window  | Reads the text in selected images and PDFs, or in a screenshot on the clipboard, with Apple Vision on your Mac.                                                                                                              |
 | Media Toolkit               | Window  | Edit images, video and audio on your Mac: crop, rotate, borders, thumbnails, watermarks, contact sheets, palettes and photo info; trim, split, compress, frames and remove audio; bit rate, tags and artwork. Saves presets. |
+| Security & Privacy          | Window  | Secure Share, encrypted disk images, privacy reports, metadata removal, secret and personal-data scans, redaction, permissions and code signatures.                                                                          |
 | Manage File Templates       | Window  | Create your own file types and starter content for New File                                                                                                                                                                  |
 | Create Project              | Window  | Start a new project folder from a built-in or saved project template                                                                                                                                                         |
 | Manage Workflows            | Window  | Build reusable chains of steps such as resize, rename, zip and move                                                                                                                                                          |

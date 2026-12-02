@@ -1,4 +1,4 @@
-import { lstat, symlink, utimes } from "node:fs/promises";
+import { chmod, lstat, symlink, utimes } from "node:fs/promises";
 import { basename, dirname } from "node:path";
 import { FileKitError } from "../errors";
 import { type ConflictHandlers, type CreateResult, createExclusive } from "../filesystem/create";
@@ -105,4 +105,11 @@ export async function revealForAirDrop(paths: string[]): Promise<void> {
 /** Opens Quick Look on the files (the window stays until closed). */
 export function quickLook(paths: string[]): void {
   runFile("/usr/bin/qlmanage", ["-p", ...paths.slice(0, 50)], { timeoutMs: 60 * 60 * 1000 }).catch(() => undefined);
+}
+
+/** Sets permission bits (never on a symlink's target). */
+export async function setMode(path: string, mode: number): Promise<void> {
+  const info = await lstat(path);
+  if (info.isSymbolicLink()) throw new FileKitError("not-supported", "Symbolic links' permissions can't be changed");
+  await chmod(path, mode & 0o7777);
 }

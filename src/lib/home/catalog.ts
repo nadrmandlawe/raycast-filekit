@@ -44,6 +44,7 @@ export const COMMAND_CATEGORY: Record<string, HomeCategory> = {
   "pdf-toolkit": "Convert",
   "recognize-text": "Convert",
   "media-toolkit": "Convert",
+  "security-privacy": "Manage",
   "compress-files": "Convert",
   "extract-archive": "Convert",
   "smart-organize": "Organize",

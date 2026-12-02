@@ -157,7 +157,7 @@ Focus: capabilities Finder doesn't offer, local-first, modular, and no paid serv
 | v2.1.0  | Document & PDF Toolkit                 | Critical | Completed |
 | v2.2.0  | Advanced Media Toolkit                 | High     | Completed |
 | v2.3.0  | File Discovery & Search                | High     | Completed |
-| v2.4.0  | File Security & Privacy                | High     | Planned   |
+| v2.4.0  | File Security & Privacy                | High     | Completed |
 | v2.5.0  | Directory Comparison & Synchronization | High     | Planned   |
 | v2.6.0  | Intelligent File Management            | High     | Planned   |
 | v2.7.0  | Automation & External Integrations     | Medium   | Planned   |

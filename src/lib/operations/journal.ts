@@ -27,6 +27,7 @@ function validatePrevious(p: Record<string, unknown>) {
     ...(isFiniteNumber(p.modifiedMs) ? { modifiedMs: p.modifiedMs } : {}),
     ...(isFiniteNumber(p.createdMs) ? { createdMs: p.createdMs } : {}),
     ...(typeof p.comment === "string" ? { comment: p.comment.slice(0, 1000) } : {}),
+    ...(isFiniteNumber(p.mode) && p.mode >= 0 && p.mode <= 0o7777 ? { mode: p.mode } : {}),
   };
 }
 

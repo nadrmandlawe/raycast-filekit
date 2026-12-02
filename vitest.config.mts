@@ -13,7 +13,9 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       // The filesystem and operation engines carry FileKit's safety guarantees; keep them well tested.
-      include: ["src/lib/{filesystem,operations,rename,archive,organize,scan,workflows,pdf,native,media,search}/**"],
+      include: [
+        "src/lib/{filesystem,operations,rename,archive,organize,scan,workflows,pdf,native,media,search,security}/**",
+      ],
       reporter: ["text-summary"],
       thresholds: { lines: 90, functions: 85 },
     },

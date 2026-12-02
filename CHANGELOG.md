@@ -1,5 +1,24 @@
 # FileKit Changelog
 
+## [v2.4.0] - {PR_MERGE_DATE}
+
+### Added
+
+- **Security & Privacy** command, also in File Actions:
+  - **Secure Share**: scan for secrets (stops if any are found), remove metadata, verify nothing personal is left, add SHA256SUMS, and encrypt
+  - **Encrypt to Disk Image** (AES-256 .dmg) and **Open Encrypted Disk Image**
+  - **Privacy Report** and **Remove Metadata** (clean copies): location, camera, author, title, download source, quarantine flag, tags and Finder comments
+  - **Scan for Secrets** and **Scan for Personal Data**, with masked previews and Open at Line
+  - **Redact** text files and PDFs; redacted PDF pages are flattened so no text survives
+  - **Permissions** presets, undoable
+  - **Code Signature** for apps, tools, disk images and installers
+- Undo restores permissions, not just tags, dates and comments
+
+### Security notes
+
+- Passwords are passed to macOS on standard input only, never stored or logged
+- No password-protected zip (weak encryption, password exposed to other programs) and no "secure delete" (not possible to guarantee on SSDs)
+
 ## [v2.3.0] - {PR_MERGE_DATE}
 
 ### Added

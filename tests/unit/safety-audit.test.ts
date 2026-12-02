@@ -19,7 +19,10 @@ const ALLOWED: Record<string, string> = {
   "src/lib/operations/undo.ts": "removes .DS_Store and empty folders an operation created",
   "src/lib/scaffold/engine.ts": "writes new files with wx inside a project folder it just created",
   "src/lib/workflows/engine.ts": "removes in-between files it made, only when unchanged",
-  "src/lib/macos/metadata.ts": "symlink via exclusive create, utimes for Change Dates",
+  "src/lib/macos/metadata.ts":
+    "symlink via exclusive create, utimes for Change Dates, chmod for permissions (undoable)",
+  "src/lib/security/vault.ts":
+    "clones into its own private temp staging folder, copies out of a mounted image into a new folder, removes its own temp folders",
 };
 
 const RAW = /\b(writeFile|rename|rm|unlink|rmdir|copyFile|cp|symlink|utimes|chmod|appendFile|truncate)\(/;

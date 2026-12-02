@@ -376,6 +376,20 @@ let icons: [(String, Accent, Draw)] = [
   ("optimize-images", .pink, { frame(104, 112); badge(.bolt) }),
   ("media-toolkit", .pink, { frame(104, 112); badge(.play) }),
 
+  // Security
+  ("security-privacy", .indigo, {
+    // shield with a keyhole
+    let p = NSBezierPath()
+    p.move(to: NSPoint(x: 256, y: 96))
+    p.line(to: NSPoint(x: 392, y: 146))
+    p.curve(to: NSPoint(x: 256, y: 420), controlPoint1: NSPoint(x: 392, y: 300), controlPoint2: NSPoint(x: 330, y: 380))
+    p.curve(to: NSPoint(x: 120, y: 146), controlPoint1: NSPoint(x: 182, y: 380), controlPoint2: NSPoint(x: 120, y: 300))
+    p.close()
+    shape(p)
+    fill(circle(256, 232, 34), P)
+    fill(rounded([(242, 240), (270, 240), (280, 320), (232, 320)], 8), P)
+  }),
+
   // Documents
   ("pdf-toolkit", .red, {
     doc(146, 108, 220, 286, lines: false)

@@ -3,7 +3,7 @@ import { basename, join } from "node:path";
 import { compareWithDisk, IGNORABLE_NAMES } from "../filesystem/stat";
 import { relocateAll } from "../rename/relocate";
 import { renameNoReplace } from "../filesystem/transfer";
-import { setDates, writeComment } from "../macos/metadata";
+import { setDates, setMode, writeComment } from "../macos/metadata";
 import { writeTags } from "../macos/tags";
 import { type FileOperation, isRelocating, type OperationItem, type OperationStatus } from "./types";
 
@@ -67,6 +67,7 @@ export async function undoOperation(op: FileOperation, trash: (path: string) => 
         if (prev.modifiedMs !== undefined || prev.createdMs !== undefined)
           await setDates(item.path, { modifiedMs: prev.modifiedMs, createdMs: prev.createdMs });
         if (prev.comment !== undefined) await writeComment(item.path, prev.comment);
+        if (prev.mode !== undefined) await setMode(item.path, prev.mode);
         outcomes.push({ path: item.path, result: "restored" });
       } catch (error) {
         outcomes.push({
@@ -157,7 +158,7 @@ export async function undoOperation(op: FileOperation, trash: (path: string) => 
   } else if (op.type === "edit") {
     summary = `Restored the original ${count(done)}`;
   } else if (op.type === "metadata") {
-    summary = `Restored the previous tags or dates of ${count(done)}`;
+    summary = `Restored the previous tags, dates or permissions of ${count(done)}`;
   } else if (relocating) {
     summary = `Moved ${count(done)} back`;
   } else {

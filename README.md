@@ -16,7 +16,7 @@ To keep Raycast's search tidy, only the main commands are on at first: FileKit (
 
 ### Turn on more commands
 
-Any of the 60 commands can have its own entry in root search and its own hotkey: open Raycast Settings → Extensions → FileKit and tick the commands you want. [docs/commands.md](docs/commands.md) lists them all.
+Any of the 61 commands can have its own entry in root search and its own hotkey: open Raycast Settings → Extensions → FileKit and tick the commands you want. [docs/commands.md](docs/commands.md) lists them all.
 
 ## Commands
 
@@ -76,6 +76,19 @@ Every PDF operation writes a new file next to the original (Edit Details changes
 Built on ImageIO and AVFoundation, so it needs nothing installed. With ffmpeg (`brew install ffmpeg`) it can also normalize volume, merge clips or audio, change frame rates, edit tags and cover art, and draw waveforms; those items say "Needs ffmpeg" until it's there.
 
 Batch Rename and workflow renames can use the file's own metadata: `{taken}` (date taken), `{width}`, `{height}`, `{camera}`, `{artist}`, `{album}`, `{title}` and `{duration}`, for example `{taken} {camera} {n}`.
+
+### Security and privacy
+
+**Security & Privacy** works on the Finder selection (or the front Finder window's folder):
+
+- **Secure Share**: scan for secrets (it stops if it finds any, unless you say otherwise), make clean copies, check that nothing personal is left, add a SHA256SUMS file, and optionally encrypt the result.
+- **Encrypt to Disk Image**: an AES-256 `.dmg` that opens on any Mac with the password. **Open Encrypted Disk Image** copies its contents back out and ejects it.
+- **Privacy Report** and **Remove Metadata**: location, camera, author, download source, quarantine flag, tags and Finder comments, removed in copies.
+- **Scan for Secrets** (keys, tokens, private keys, passwords in URLs and config) and **Scan for Personal Data** (emails, card numbers, IBANs, phone numbers).
+- **Redact**: `[REDACTED]` in text files; black boxes in PDFs, with every page flattened to an image so the hidden text is really gone.
+- **Permissions** (Only Me, Others Can Read, Read-Only, executable, all undoable), **Verify Integrity** (SHA256SUMS), and **Code Signature** (signer, Gatekeeper, notarization).
+
+Passwords go to macOS privately (on standard input, never as an argument) and are never stored or logged. Secret scanning is a safety net, not a guarantee. FileKit doesn't offer password-protected zip files (the built-in zip tool can only use weak encryption with the password visible to other programs) or "secure delete" (on SSDs, ordinary programs can't guarantee that deleted data is physically erased; FileVault is what protects deleted data).
 
 ### Find files
 

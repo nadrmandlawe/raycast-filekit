@@ -122,6 +122,8 @@ declare namespace Preferences {
   export type RecognizeText = ExtensionPreferences & {}
   /** Preferences accessible in the `media-toolkit` command */
   export type MediaToolkit = ExtensionPreferences & {}
+  /** Preferences accessible in the `security-privacy` command */
+  export type SecurityPrivacy = ExtensionPreferences & {}
   /** Preferences accessible in the `manage-templates` command */
   export type ManageTemplates = ExtensionPreferences & {}
   /** Preferences accessible in the `create-project` command */
@@ -254,6 +256,8 @@ declare namespace Arguments {
   export type RecognizeText = {}
   /** Arguments passed to the `media-toolkit` command */
   export type MediaToolkit = {}
+  /** Arguments passed to the `security-privacy` command */
+  export type SecurityPrivacy = {}
   /** Arguments passed to the `manage-templates` command */
   export type ManageTemplates = {}
   /** Arguments passed to the `create-project` command */

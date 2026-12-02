@@ -17,6 +17,7 @@ import {
   OCR_CLIPBOARD,
   OCR_IMAGES,
   OCR_PDF,
+  REDACT,
   RENDER,
   STAMP,
   TEXT,
@@ -541,4 +542,33 @@ export interface FormField {
 
 export function pdfFormFields(path: string, ctx: Pick<PdfContext, "passwords"> = {}): Promise<FormField[]> {
   return runJxa<FormField[]>(FORM_FIELDS, { input: path, password: ctx.passwords?.[path] });
+}
+
+/**
+ * A redacted copy: every occurrence of the terms is blacked out and every page becomes an image, so
+ * the hidden text can't be selected, searched or copied. Returns how many areas were covered.
+ */
+export async function redactPdf(
+  path: string,
+  terms: string[],
+  ctx: PdfContext,
+  dpi = 200,
+): Promise<{ result: CreateResult; covered: number }> {
+  const clean = [...new Set(terms.map((t) => t.trim()).filter((t) => t.length >= 2))];
+  if (clean.length === 0) throw new FileKitError("not-supported", "Nothing to redact");
+  let covered = 0;
+  const result = await produceViaTemp(
+    dirname(path),
+    derivedName(path, " (redacted)"),
+    async (temp) => {
+      covered = await runJxa<number>(
+        REDACT,
+        { input: path, password: ctx.passwords?.[path], output: temp, terms: clean, dpi },
+        jxaOptions(ctx),
+      );
+      if (covered === 0) throw new FileKitError("not-supported", "None of that text was found in the PDF");
+    },
+    ctx.handlers,
+  );
+  return { result, covered };
 }

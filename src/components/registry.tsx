@@ -10,6 +10,7 @@ import { extraFileActions } from "./extra-actions";
 import { pdfFileActions } from "./pdf/pdf-actions";
 import { mediaFileActions } from "./media/media-actions";
 import { searchFileActions } from "./search/search-actions";
+import { securityFileActions } from "./security/security-actions";
 import type { FileAction, SelectionInfo } from "./file-action-types";
 import {
   copyContents,
@@ -220,6 +221,10 @@ export const ASSET_ICON: Record<string, string> = {
   "media-info": "media-toolkit.png",
   "search-here": "search-files.png",
   "find-similar": "find-duplicates.png",
+  "security-toolkit": "security-privacy.png",
+  "secure-share": "security-privacy.png",
+  encrypt: "security-privacy.png",
+  "scan-secrets": "security-privacy.png",
 };
 
 /** A source of actions. Providers are how new groups of actions plug in without touching the views. */
@@ -234,6 +239,7 @@ export const ACTION_PROVIDERS: ActionProvider[] = [
   { id: "documents", actions: pdfFileActions },
   { id: "media", actions: mediaFileActions },
   { id: "search", actions: searchFileActions },
+  { id: "security", actions: securityFileActions },
 ];
 
 export function allFileActions(): FileAction[] {

@@ -33,6 +33,8 @@ export interface PreviousMetadata {
   modifiedMs?: number;
   createdMs?: number;
   comment?: string;
+  /** Permission bits (since v2.4). */
+  mode?: number;
 }
 
 export interface OperationItem {

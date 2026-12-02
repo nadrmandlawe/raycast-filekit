@@ -370,6 +370,24 @@
       ]
     },
     {
+      "name": "security-privacy",
+      "title": "Security & Privacy",
+      "subtitle": "FileKit",
+      "description": "Secure Share, encrypted disk images, privacy reports, metadata removal, secret and personal-data scans, redaction, permissions and code signatures.",
+      "mode": "view",
+      "disabledByDefault": true,
+      "icon": "security-privacy.png",
+      "keywords": [
+        "encrypt",
+        "password",
+        "privacy",
+        "metadata",
+        "secrets",
+        "redact",
+        "permissions"
+      ]
+    },
+    {
       "name": "manage-templates",
       "title": "Manage File Templates",
       "description": "Create your own file types and starter content for New File",
