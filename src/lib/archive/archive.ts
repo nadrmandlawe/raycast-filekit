@@ -16,6 +16,8 @@ const LONG_TIMEOUT = 60 * 60 * 1000;
 
 export interface ToolOptions {
   signal?: AbortSignal;
+  /** Archive name (with or without .zip). Defaults to the item's name, or "Archive.zip". */
+  name?: string;
 }
 
 /** Zips the items into their shared folder. One item keeps its name; several become "Archive.zip". */
@@ -28,7 +30,14 @@ export async function compressItems(
   if (paths.some((p) => dirname(p) !== parent)) {
     throw new FileKitError("not-supported", "Select items from a single folder to zip them together");
   }
-  const name = paths.length === 1 ? `${basename(paths[0])}.zip` : "Archive.zip";
+  const requested = options.name?.trim();
+  const name = requested
+    ? /\.zip$/i.test(requested)
+      ? requested
+      : `${requested}.zip`
+    : paths.length === 1
+      ? `${basename(paths[0])}.zip`
+      : "Archive.zip";
   const temp = tempPathIn(parent, ".zip");
   try {
     if (paths.length === 1) {

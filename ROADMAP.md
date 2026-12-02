@@ -19,8 +19,8 @@ This roadmap is the product-level source of truth. Each release also gets its ow
 | v1.4.2  | FileKit name and icons   | Completed |
 | v1.5.0  | Smart File Organization  | Completed |
 | v1.6.0  | Developer Toolkit        | Completed |
-| v1.7.0  | Advanced Automation      | Next      |
-| v1.8.0  | Native macOS Integration | Planned   |
+| v1.7.0  | Advanced Automation      | Completed |
+| v1.8.0  | Native macOS Integration | Next      |
 | v1.9.0  | Product Maturity         | Planned   |
 | v2.0.0  | FileKit Next Generation  | Planned   |
 

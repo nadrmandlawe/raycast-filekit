@@ -1,43 +1,101 @@
-import { showHUD, showToast, Toast } from "@raycast/api";
-import { conflictHandlers } from "../create-flow";
-import { FileKitError } from "../errors";
-import type { Preferences } from "../prefs";
-import { describeStep, runWorkflow } from "../workflows/engine";
-import type { Workflow } from "../workflows/types";
+import { Clipboard, environment, showToast, Toast, trash } from "@raycast/api";
 import { capabilities } from "./convert-flows";
-import { plural, recordOperation } from "./flows";
+import { conflictHandlers, journalFor } from "../create-flow";
+import { createRuleStore, PRESET_RULES } from "../organize/rules";
+import { undoOperation } from "../operations/undo";
+import type { Preferences } from "../prefs";
+import { raycastStorage } from "../storage/kv";
+import { describeStep, runWorkflow, type StepRecord, type WorkflowResult } from "../workflows/engine";
+import { createRunStore, newRunId, type WorkflowRun } from "../workflows/history";
+import type { Workflow } from "../workflows/types";
+import { reviewFolder } from "./organize-flows";
+import { join } from "node:path";
 
-export async function runWorkflowOnSelection(paths: string[], workflow: Workflow, prefs: Preferences) {
-  if (workflow.steps.length === 0) {
-    throw new FileKitError("not-supported", `“${workflow.name}” has no steps yet`);
-  }
+export async function allRules() {
+  return [...(await createRuleStore(raycastStorage).read()), ...PRESET_RULES];
+}
+
+/**
+ * Runs a workflow on paths with live progress. Each step's operations are journaled as they happen,
+ * so Undo and Roll Back work even after a failure. The run is saved to the run history.
+ */
+export async function executeWorkflow(
+  paths: string[],
+  workflow: Workflow,
+  inputs: Record<string, string>,
+  prefs: Preferences,
+): Promise<{ result: WorkflowResult; run: WorkflowRun }> {
   const controller = new AbortController();
   const toast = await showToast({
     style: Toast.Style.Animated,
     title: `${workflow.name}…`,
     primaryAction: { title: "Cancel", onAction: () => controller.abort() },
   });
-  try {
-    const result = await runWorkflow(paths, workflow, {
-      caps: await capabilities(prefs),
-      handlers: conflictHandlers(prefs),
-      quality: prefs.quality,
-      signal: controller.signal,
-      onStep: (i, step) => {
-        toast.message = `Step ${i + 1} of ${workflow.steps.length}: ${describeStep(step)}`;
-      },
-    });
-    for (const record of result.records) {
-      await recordOperation(prefs, record.type, record.label, record.items);
-    }
-    await toast.hide();
-    let title = `${workflow.name}: ${plural(result.paths.length, "result")}`;
-    if (result.removedIntermediates > 0)
-      title += `, ${plural(result.removedIntermediates, "intermediate file")} removed`;
-    if (result.notes.length > 0) title += ` (${result.notes[0]})`;
-    await showHUD(title);
-  } catch (error) {
-    await toast.hide();
-    throw error;
+  const journal = journalFor(prefs);
+  const operationIds: string[] = [];
+  const startedAt = Date.now();
+  const result = await runWorkflow(paths, workflow, {
+    caps: await capabilities(prefs),
+    handlers: conflictHandlers(prefs),
+    quality: prefs.quality,
+    signal: controller.signal,
+    rules: await allRules(),
+    backupRoot: join(environment.supportPath, "backups"),
+    reviewDir: () => reviewFolder(),
+    trash: (p) => trash(p),
+    copyText: (t) => Clipboard.copy(t),
+    inputs,
+    onStep: (i, step) => {
+      toast.message = `Step ${i + 1} of ${workflow.steps.length}: ${describeStep(step)}`;
+    },
+    onRecords: async (records: StepRecord[]) => {
+      for (const r of records) {
+        const op = await journal.record({
+          type: r.type,
+          label: r.label,
+          items: r.items,
+          createdFolders: r.createdFolders,
+        });
+        if (op) operationIds.push(op.id);
+      }
+    },
+  });
+  await toast.hide();
+  const run: WorkflowRun = {
+    id: newRunId(),
+    workflowId: workflow.id,
+    workflowName: workflow.name,
+    startedAt,
+    finishedAt: Date.now(),
+    status: result.status,
+    inputCount: paths.length,
+    outputCount: result.paths.length,
+    steps: result.logs,
+    operationIds,
+    notes: result.notes.slice(0, 50),
+  };
+  await createRunStore(raycastStorage).update((runs) => [run, ...runs].slice(0, 50));
+  return { result, run };
+}
+
+/** Undoes everything a run did, newest first. Items changed since are left alone and reported. */
+export async function rollbackRun(
+  run: WorkflowRun,
+  prefs: Preferences,
+): Promise<{ undone: number; refused: string[] }> {
+  const journal = journalFor(prefs);
+  let undone = 0;
+  const refused: string[] = [];
+  for (const id of [...run.operationIds].reverse()) {
+    const op = await journal.get(id);
+    if (!op || op.status === "undone") continue;
+    const r = await undoOperation(op, (p) => trash(p));
+    await journal.setStatus(op.id, r.status);
+    if (r.status === "undone") undone += 1;
+    else refused.push(r.summary);
   }
+  await createRunStore(raycastStorage).update((runs) =>
+    runs.map((x) => (x.id === run.id ? { ...x, status: refused.length ? x.status : "rolled-back" } : x)),
+  );
+  return { undone, refused };
 }

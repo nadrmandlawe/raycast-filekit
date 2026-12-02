@@ -26,7 +26,7 @@ import { showFailure } from "../lib/feedback";
 import { getPrefs } from "../lib/prefs";
 import { raycastStorage } from "../lib/storage/kv";
 import { createCutStore } from "../lib/actions/cut";
-import { runWorkflowOnSelection } from "../lib/actions/workflow-flows";
+import { RunWorkflowView } from "./workflows/RunWorkflowView";
 import { createWorkflowStore, describeStep } from "../lib/workflows/engine";
 
 const onlyFiles = (i: SelectionInfo) => i.folders === 0;
@@ -304,10 +304,10 @@ export function FileActionsList({ paths, usedFolder = false }: { paths: string[]
               keywords={["workflow"]}
               actions={
                 <ActionPanel>
-                  <Action
+                  <Action.Push
                     title={`Run ${w.name}`}
                     icon={Icon.Play}
-                    onAction={() => runWorkflowOnSelection(paths, w, prefs).catch(showFailure)}
+                    target={<RunWorkflowView paths={paths} workflow={w} prefs={prefs} />}
                   />
                 </ActionPanel>
               }

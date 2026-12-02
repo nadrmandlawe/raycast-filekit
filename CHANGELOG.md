@@ -1,5 +1,25 @@
 # FileKit Changelog
 
+## [v1.7.0] - {PR_MERGE_DATE}
+
+### Added
+
+- Workflow builder with 13 step types: keep matching files, convert, rename, organize with a rule, compress, copy, move, format data, write SHA256SUMS, write TREE.md, copy result paths, Review folder and Trash
+- Conditional steps: any step can apply only to files matching a filter; the rest pass through unchanged
+- Error policies per step: stop, skip and continue, or retry twice
+- Workflow inputs, asked for when a workflow runs and used as `{input.key}`, plus `{date}`, `{time}`, `{year}` and `{month}` in names and folders
+- Dry Run shows exactly what every step would receive and produce, without touching a file
+- Checks before running (missing rules, undefined inputs, steps with no effect), and an explicit approval for workflows that use the Trash
+- Run results with a step-by-step report, Select Results in Finder, and Roll Back, which undoes the whole run newest first
+- Run History for the last 50 runs
+- Seven templates: Optimize Screenshots, Clean Downloads, Prepare Documents, Developer Backup, Prepare Images for Web, Export Project Structure, Process Data Files
+- Deeplinks and Quicklinks that run a workflow on the Finder selection, and import/export of single workflows as JSON
+- Parallel conversion for independent files
+
+### Changed
+
+- Saved workflows move to schema version 2 automatically
+
 ## [v1.6.0] - {PR_MERGE_DATE}
 
 ### Added
