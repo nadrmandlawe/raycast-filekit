@@ -247,7 +247,7 @@ typealias Draw = () -> Void
 
 let icons: [(String, Accent, Draw)] = [
   // Extension icon
-  ("icon", .blue, {
+  ("extension-icon", .blue, {
     let x: CGFloat = 172, y: CGFloat = 128, w: CGFloat = 212, h: CGFloat = 284, fold: CGFloat = 72
     // a second sheet behind: a kit of files
     fill(rounded([(x - 52, y - 32), (x + w - 52, y - 32), (x + w - 52, y + h - 32), (x - 52, y + h - 32)], 34), P.withAlphaComponent(0.38))

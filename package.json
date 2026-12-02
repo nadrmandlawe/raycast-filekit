@@ -3,7 +3,7 @@
   "name": "filekit",
   "title": "FileKit",
   "description": "Keyboard-first file toolkit: create files from templates or the clipboard, act on the Finder selection, batch rename, zip safely, convert formats, scaffold projects and run workflows.",
-  "icon": "icon.png",
+  "icon": "extension-icon.png",
   "author": "nader_mandalawi",
   "platforms": [
     "macOS"

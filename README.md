@@ -1,6 +1,6 @@
 # FileKit
 
-![FileKit icon](assets/icon@dark.png)
+![FileKit icon](assets/extension-icon@dark.png)
 
 **Your everyday file operations, one keystroke away.**
 
