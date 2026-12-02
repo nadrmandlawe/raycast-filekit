@@ -1,6 +1,7 @@
-import { readdir } from "node:fs/promises";
+import { readdir, stat } from "node:fs/promises";
 import { join } from "node:path";
-import { IGNORABLE_NAMES } from "../filesystem/stat";
+import { createHash } from "node:crypto";
+import { hashFile, IGNORABLE_NAMES, treeDigest } from "../filesystem/stat";
 import { runFile } from "../shell/run";
 import { LinkTracker, type ScanEntry, walk, type WalkOptions, type WalkStats } from "../scan/walk";
 
@@ -91,4 +92,78 @@ export async function lastUsedDates(paths: string[]): Promise<Map<string, number
     }
   }
   return result;
+}
+
+/** Symbolic links whose target is missing. */
+export async function findBrokenLinks(root: string, options: WalkOptions = {}): Promise<CleanupResult> {
+  const stats: WalkStats = { count: 0, truncated: false, unreadable: [] };
+  const found: ScanEntry[] = [];
+  for await (const e of walk(root, options, stats)) {
+    if (e.isLink && !(await stat(e.path).catch(() => undefined))) found.push(e);
+  }
+  return { entries: found, stats };
+}
+
+/**
+ * Folders with exactly the same contents (names, sizes and bytes), largest first. Each group lists
+ * the folders; nested matches inside a matching folder are left out.
+ */
+export async function findIdenticalFolders(
+  root: string,
+  options: WalkOptions = {},
+): Promise<{ groups: ScanEntry[][]; stats: WalkStats }> {
+  const stats: WalkStats = { count: 0, truncated: false, unreadable: [] };
+  const folders: ScanEntry[] = [];
+  const sizes = new Map<string, number>();
+  for await (const e of walk(root, options, stats)) {
+    if (e.isDir && !e.isBundle) folders.push(e);
+    else if (!e.isDir) {
+      // Credit the file's size to each ancestor folder under the root.
+      let dir = e.path.slice(0, e.path.lastIndexOf("/"));
+      while (dir.length > root.length) {
+        sizes.set(dir, (sizes.get(dir) ?? 0) + e.size);
+        dir = dir.slice(0, dir.lastIndexOf("/"));
+      }
+    }
+  }
+  // Only folders that share a total size with another one need hashing.
+  const bySize = new Map<number, ScanEntry[]>();
+  for (const f of folders) {
+    const size = sizes.get(f.path) ?? 0;
+    if (size === 0) continue;
+    bySize.set(size, [...(bySize.get(size) ?? []), f]);
+  }
+  const byDigest = new Map<string, ScanEntry[]>();
+  for (const [, group] of bySize) {
+    if (group.length < 2) continue;
+    for (const f of group) {
+      // Names and sizes first (cheap); file contents only for folders that still look alike.
+      const shape = await treeDigest(f.path, { mtimes: false, limit: 20_000 }).catch(() => undefined);
+      if (shape) byDigest.set(shape, [...(byDigest.get(shape) ?? []), { ...f, size: sizes.get(f.path) ?? 0 }]);
+    }
+  }
+  const groups: ScanEntry[][] = [];
+  for (const candidates of byDigest.values()) {
+    if (candidates.length < 2) continue;
+    const byContent = new Map<string, ScanEntry[]>();
+    for (const f of candidates) {
+      const digest = await contentDigest(f.path, options.signal).catch(() => undefined);
+      if (digest) byContent.set(digest, [...(byContent.get(digest) ?? []), f]);
+    }
+    for (const g of byContent.values()) if (g.length > 1) groups.push(g);
+  }
+  // Drop groups whose folders all sit inside another reported folder.
+  const reported = groups.flat().map((f) => f.path);
+  const top = groups.filter((g) => !g.every((f) => reported.some((r) => r !== f.path && f.path.startsWith(`${r}/`))));
+  return { groups: top.sort((a, b) => b[0].size - a[0].size), stats };
+}
+
+/** SHA-256 over every file's relative path and contents, in sorted order. */
+async function contentDigest(root: string, signal?: AbortSignal): Promise<string> {
+  const files: string[] = [];
+  for await (const e of walk(root, { includeHidden: true, signal })) if (!e.isDir) files.push(e.rel);
+  files.sort();
+  const h = createHash("sha256");
+  for (const rel of files) h.update(`${rel}\0${await hashFile(join(root, rel), "sha256", signal)}\n`);
+  return h.digest("hex");
 }

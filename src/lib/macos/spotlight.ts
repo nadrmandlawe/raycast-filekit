@@ -4,7 +4,7 @@ import { type FileKind } from "../kinds";
 import { runFile } from "../shell/run";
 
 /** Spotlight content types for FileKit kinds. */
-const KIND_TYPES: Partial<Record<FileKind, string>> = {
+export const KIND_TYPES: Partial<Record<FileKind, string>> = {
   Images: "public.image",
   Audio: "public.audio",
   Video: "public.movie",

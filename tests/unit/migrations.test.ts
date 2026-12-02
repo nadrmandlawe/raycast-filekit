@@ -12,6 +12,7 @@ import { runsSpec } from "../../src/lib/workflows/history";
 import { workflowsSpec } from "../../src/lib/workflows/engine";
 import { homeSpec } from "../../src/lib/home/state";
 import { mediaPresetsSpec } from "../../src/lib/media/presets";
+import { savedSearchesSpec } from "../../src/lib/search/saved";
 
 /** Every stored document, as each released version wrote it. Loading must never throw or lose valid data. */
 const FIXTURES: [string, VersionedSpec<unknown>, string, (v: unknown) => void][] = [
@@ -86,6 +87,19 @@ const FIXTURES: [string, VersionedSpec<unknown>, string, (v: unknown) => void][]
     mediaPresetsSpec as VersionedSpec<unknown>,
     '{"version":1,"data":[{"id":"preset-1","name":"Square","op":"image-ratio","params":{"rw":1,"rh":1}},{"id":"bad","name":"x","op":"image-ratio","params":{}},{"id":"preset-2","name":"Nope","op":"rm-rf","params":{}}]}',
     (v) => expect(v).toEqual([{ id: "preset-1", name: "Square", op: "image-ratio", params: { rw: 1, rh: 1 } }]),
+  ],
+  [
+    "saved searches v2.3",
+    savedSearchesSpec as VersionedSpec<unknown>,
+    '{"version":1,"data":[{"id":"search-1","name":"Old PDFs","query":{"folders":["/Users/x"],"match":"all","conditions":[{"field":"extension","values":["pdf"]}]}},{"id":"search-2","name":"Empty","query":{"folders":["/x"],"conditions":[]}}]}',
+    (v) =>
+      expect(v).toEqual([
+        {
+          id: "search-1",
+          name: "Old PDFs",
+          query: { folders: ["/Users/x"], match: "all", conditions: [{ field: "extension", values: ["pdf"] }] },
+        },
+      ]),
   ],
   [
     "recent tags v1.8",

@@ -24,6 +24,7 @@ export function suggestActions(sel: SelectionShape): string[] {
       "terminal",
       "project-inspector",
       "find-duplicates",
+      "search-here",
       "directory-tree",
       "search-in-files",
       "copy-path",

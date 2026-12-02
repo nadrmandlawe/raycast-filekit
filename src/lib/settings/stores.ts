@@ -12,6 +12,7 @@ import { journalSpec } from "../operations/journal";
 import { createVersionedStore } from "../storage/versioned";
 import { createRunStore } from "../workflows/history";
 import { createMediaPresetStore } from "../media/presets";
+import { createSavedSearchStore } from "../search/saved";
 
 export async function readAllSettings(includeHistory = false): Promise<BundleParts> {
   const [templates, scaffolds, workflows, destinations, typeUsage, organizeRules] = await Promise.all([
@@ -22,10 +23,11 @@ export async function readAllSettings(includeHistory = false): Promise<BundlePar
     createTypeUsageStore(raycastStorage).read(),
     createRuleStore(raycastStorage).read(),
   ]);
-  const [recentTags, home, mediaPresets] = await Promise.all([
+  const [recentTags, home, mediaPresets, savedSearches] = await Promise.all([
     createVersionedStore(raycastStorage, recentTagsSpec).read(),
     createHomeStore(raycastStorage).read(),
     createMediaPresetStore(raycastStorage).read(),
+    createSavedSearchStore(raycastStorage).read(),
   ]);
   const history = includeHistory
     ? {
@@ -41,6 +43,7 @@ export async function readAllSettings(includeHistory = false): Promise<BundlePar
     typeUsage,
     organizeRules,
     mediaPresets,
+    savedSearches,
     extras: { recentDestinations: destinations.recents, recentTags, home, ...history },
   };
 }
@@ -62,4 +65,5 @@ export async function writeAllSettings(parts: BundleParts): Promise<void> {
   await createTypeUsageStore(raycastStorage).write(parts.typeUsage);
   await createRuleStore(raycastStorage).write(parts.organizeRules);
   if (parts.mediaPresets) await createMediaPresetStore(raycastStorage).write(parts.mediaPresets);
+  if (parts.savedSearches) await createSavedSearchStore(raycastStorage).write(parts.savedSearches);
 }

@@ -1,5 +1,19 @@
 # FileKit Changelog
 
+## [v2.3.0] - {PR_MERGE_DATE}
+
+### Added
+
+- **Advanced Search** in Search Files: combine conditions with all or any across several folders, by name (or pattern), extension, kind, size, modified and created dates, contents (text files and PDFs), tags, path, checksum, and names inside zip and tar archives. It uses Spotlight when it can and scans the folders when Spotlight can't answer, such as for patterns, paths, folders it doesn't index, or an empty Spotlight result
+- **Saved Searches**: save a search, run it from Search Files, or save it as a **Finder Smart Folder**. Saved searches are part of backups
+- Results act like a selection: the count and total size, File Actions on all results, Select in Finder, copy paths, and **export as CSV, JSON or Markdown**
+- **Find Similar Files** for a folder: visually similar images, similar names, identical folders (confirmed by contents), and broken symbolic links, each with Review folder and Trash actions
+- Advanced Search in This Folder in File Actions
+
+### Not included
+
+- A private search index: Spotlight already indexes most folders, and FileKit scans the rest on demand
+
 ## [v2.2.0] - {PR_MERGE_DATE}
 
 ### Added

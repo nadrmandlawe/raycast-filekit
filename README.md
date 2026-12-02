@@ -77,6 +77,17 @@ Built on ImageIO and AVFoundation, so it needs nothing installed. With ffmpeg (`
 
 Batch Rename and workflow renames can use the file's own metadata: `{taken}` (date taken), `{width}`, `{height}`, `{camera}`, `{artist}`, `{album}`, `{title}` and `{duration}`, for example `{taken} {camera} {n}`.
 
+### Find files
+
+**Search Files** searches by name as you type, with tokens such as `tag:Red kind:pdf ext:key in:~/Documents days:7 contents:yes`. With the search bar empty it offers:
+
+- **Advanced Search**: combine conditions with all or any, across several folders: name (contains, is, starts or ends with, or a pattern), extension, kind, size, modified and created dates, contents (text files and PDFs), tags, path, checksum, and names inside zip and tar archives. Spotlight answers when it can; otherwise FileKit scans the folders.
+- **Saved Searches**: save any advanced search, run it again, or save it as a Finder Smart Folder.
+
+Results show the count and total size, and work like a selection: File Actions on all results, Select in Finder, Run a workflow, copy paths, or export as CSV, JSON or Markdown.
+
+For a selected folder, File Actions adds **Find Similar Files**: visually similar images (resized or re-saved copies), similar names (`Report (1)`, `report_final`), identical folders, and broken symbolic links.
+
 ### Organize and clean up
 
 | Command               | What it does                                                                                           |
