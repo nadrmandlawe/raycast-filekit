@@ -1,3 +1,4 @@
+import type { VersionedSpec } from "../storage/versioned";
 import { runFile } from "../shell/run";
 
 /** Finder's standard tags, in Finder's menu order. */
@@ -62,3 +63,11 @@ function dedupe(tags: string[]): string[] {
   const seen = new Set<string>();
   return tags.filter((t) => (seen.has(t.toLowerCase()) ? false : (seen.add(t.toLowerCase()), true)));
 }
+
+/** Tags you used recently, for suggestions. */
+export const recentTagsSpec: VersionedSpec<string[]> = {
+  key: "recent-tags",
+  version: 1,
+  fallback: () => [],
+  validate: (d) => (Array.isArray(d) ? d.filter((t): t is string => typeof t === "string").slice(0, 30) : undefined),
+};

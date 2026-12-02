@@ -29,6 +29,14 @@
   ],
   "commands": [
     {
+      "name": "filekit-home",
+      "title": "FileKit",
+      "subtitle": "Home",
+      "description": "Every FileKit command, the actions that fit your Finder selection, workflows, pins and recent activity",
+      "mode": "view",
+      "icon": "extension-icon.png"
+    },
+    {
       "name": "new-file",
       "title": "New File",
       "subtitle": "FileKit",

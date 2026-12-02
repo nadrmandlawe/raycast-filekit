@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { cutSpec } from "../../src/lib/actions/cut";
-import { recentTagsSpec } from "../../src/lib/actions/metadata-flows";
+import { recentTagsSpec } from "../../src/lib/macos/tags";
 import { destinationsSpec } from "../../src/lib/destinations";
 import { journalSpec } from "../../src/lib/operations/journal";
 import { lastRuleSpec, rulesSpec } from "../../src/lib/organize/rules";
@@ -10,6 +10,7 @@ import { userTemplatesSpec } from "../../src/lib/templates/custom";
 import { typeUsageSpec } from "../../src/lib/templates/usage";
 import { runsSpec } from "../../src/lib/workflows/history";
 import { workflowsSpec } from "../../src/lib/workflows/engine";
+import { homeSpec } from "../../src/lib/home/state";
 
 /** Every stored document, as each released version wrote it. Loading must never throw or lose valid data. */
 const FIXTURES: [string, VersionedSpec<unknown>, string, (v: unknown) => void][] = [
@@ -72,6 +73,12 @@ const FIXTURES: [string, VersionedSpec<unknown>, string, (v: unknown) => void][]
     runsSpec as VersionedSpec<unknown>,
     '{"version":1,"data":[{"id":"r","workflowId":"w","workflowName":"W","startedAt":1,"finishedAt":2,"status":"success","steps":[],"operationIds":[]}]}',
     (v) => expect((v as unknown[]).length).toBe(1),
+  ],
+  [
+    "home v2.0",
+    homeSpec as VersionedSpec<unknown>,
+    '{"version":1,"data":{"pinned":["cmd:new-file"],"recent":["action:copy-path"],"onboarded":true}}',
+    (v) => expect(v).toEqual({ pinned: ["cmd:new-file"], recent: ["action:copy-path"], onboarded: true }),
   ],
   [
     "recent tags v1.8",

@@ -8,9 +8,19 @@ FileKit is a keyboard-first file toolkit for Raycast. Create files from template
 
 Everything runs on your Mac. Nothing is ever overwritten silently, and core features need no extra installs.
 
+## Start here
+
+Open **FileKit** in Raycast. It's the home for everything below: search any command, workflow or action, see what fits the files you've selected in Finder, pin your favorites, and undo recent work. The first time, it walks you through Finder access and choosing your apps.
+
+Every command also works on its own, so you can give the ones you use most a hotkey. A good set to keep in root search: New File, Quick New File, New File from Clipboard, File Actions, Smart Organize, Convert Files, Search Files and Run Workflow. [docs/commands.md](docs/commands.md) lists all 57.
+
 ## Commands
 
-Give any no-view command a hotkey in Raycast for one-keystroke use.
+Give any command a hotkey in Raycast for one-keystroke use.
+
+| Command | What it does                                                                                     |
+| ------- | ------------------------------------------------------------------------------------------------ |
+| FileKit | Home: search everything, suggested actions for the selection, pins, recent activity, onboarding. |
 
 ### Create
 
@@ -81,13 +91,13 @@ Folder commands work on the selected folder, or the front Finder window's folder
 
 ### Manage
 
-| Command                     | What it does                                                                     |
-| --------------------------- | -------------------------------------------------------------------------------- |
-| Undo Last FileKit Operation | Undoes the last create, copy, move, rename, archive or conversion, if unchanged. |
-| FileKit History             | Recent operations, each with Undo.                                               |
-| Manage Favorite Folders     | Folders shown first in Copy to and Move to.                                      |
-| Import & Export Settings    | Back up or move your templates, workflows and favorite folders.                  |
-| FileKit Diagnostics         | Checks Finder permission, folders, storage and tools. Copy a report.             |
+| Command                     | What it does                                                                       |
+| --------------------------- | ---------------------------------------------------------------------------------- |
+| Undo Last FileKit Operation | Undoes the last create, copy, move, rename, archive or conversion, if unchanged.   |
+| FileKit History             | Recent operations, each with Undo.                                                 |
+| Manage Favorite Folders     | Folders shown first in Copy to and Move to.                                        |
+| Import & Export Settings    | Export settings, a full backup with history, or share just workflows or templates. |
+| FileKit Diagnostics         | Checks Finder permission, folders, storage and tools. Copy a report.               |
 
 ## Default apps
 

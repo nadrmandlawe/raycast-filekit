@@ -1,5 +1,24 @@
 # FileKit Changelog
 
+## [v2.0.0] - {PR_MERGE_DATE}
+
+### Added
+
+- **FileKit Home**: one place for every command, workflow and action. It suggests the actions that fit your Finder selection (organize a folder, convert images, format a JSON file…), shows your pins, recently used items and recent activity with Undo, and filters by Create, Manage, Convert, Organize, Develop, Automate, Analyze, Metadata and Settings
+- First-run welcome in Home: a short tour, a Finder access check and default-apps setup
+- Pin anything to Home (⌘⇧P), and create a Quicklink or copy a deeplink for any command or workflow
+- Full Backup: settings plus recent places and tags, Home pins, and operation and workflow history
+- Share Workflows and Share Templates: export just those as a file others can import; shared files always merge
+
+### Changed
+
+- Every selection action is defined once in a central action registry with providers, used by File Actions, Home and Select Files
+- Import & Export Settings offers Export Settings, Full Backup, Share Workflows and Share Templates
+
+### Compatibility
+
+- Settings, templates, workflows, rules and history from every release since v1.0 load unchanged; this is checked by tests with stored data from each version. Standalone commands and their hotkeys are unchanged.
+
 ## [v1.9.0] - {PR_MERGE_DATE}
 
 ### Added

@@ -8,16 +8,12 @@ import { makeAlias, makeSymlink, readComment, setDates, writeComment } from "../
 import { applyTagChange, readTags, type TagChange, writeTags } from "../macos/tags";
 import type { OperationItem } from "../operations/types";
 import type { Preferences } from "../prefs";
-import { type VersionedSpec, createVersionedStore } from "../storage/versioned";
+import { createVersionedStore } from "../storage/versioned";
+import { recentTagsSpec } from "../macos/tags";
 import { raycastStorage } from "../storage/kv";
 import { itemsLabel, recordOperation } from "./flows";
 
-export const recentTagsSpec: VersionedSpec<string[]> = {
-  key: "recent-tags",
-  version: 1,
-  fallback: () => [],
-  validate: (d) => (Array.isArray(d) ? d.filter((t): t is string => typeof t === "string").slice(0, 30) : undefined),
-};
+export { recentTagsSpec };
 
 export const recentTags = () => createVersionedStore(raycastStorage, recentTagsSpec);
 

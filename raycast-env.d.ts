@@ -54,6 +54,8 @@ type ExtensionPreferences = {
 declare type Preferences = ExtensionPreferences
 
 declare namespace Preferences {
+  /** Preferences accessible in the `filekit-home` command */
+  export type FilekitHome = ExtensionPreferences & {}
   /** Preferences accessible in the `new-file` command */
   export type NewFile = ExtensionPreferences & {}
   /** Preferences accessible in the `quick-new-file` command */
@@ -169,6 +171,8 @@ declare namespace Preferences {
 }
 
 declare namespace Arguments {
+  /** Arguments passed to the `filekit-home` command */
+  export type FilekitHome = {}
   /** Arguments passed to the `new-file` command */
   export type NewFile = {}
   /** Arguments passed to the `quick-new-file` command */

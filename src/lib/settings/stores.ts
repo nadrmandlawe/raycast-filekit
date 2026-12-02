@@ -6,8 +6,13 @@ import { createTypeUsageStore } from "../templates/usage";
 import { createWorkflowStore } from "../workflows/engine";
 import type { BundleParts } from "./bundle";
 import { createRuleStore } from "../organize/rules";
+import { createHomeStore } from "../home/state";
+import { recentTagsSpec } from "../macos/tags";
+import { journalSpec } from "../operations/journal";
+import { createVersionedStore } from "../storage/versioned";
+import { createRunStore } from "../workflows/history";
 
-export async function readAllSettings(): Promise<BundleParts> {
+export async function readAllSettings(includeHistory = false): Promise<BundleParts> {
   const [templates, scaffolds, workflows, destinations, typeUsage, organizeRules] = await Promise.all([
     createUserTemplateStore(raycastStorage).read(),
     createScaffoldStore(raycastStorage).read(),
@@ -16,14 +21,41 @@ export async function readAllSettings(): Promise<BundleParts> {
     createTypeUsageStore(raycastStorage).read(),
     createRuleStore(raycastStorage).read(),
   ]);
-  return { templates, scaffolds, workflows, favoriteFolders: destinations.favorites, typeUsage, organizeRules };
+  const [recentTags, home] = await Promise.all([
+    createVersionedStore(raycastStorage, recentTagsSpec).read(),
+    createHomeStore(raycastStorage).read(),
+  ]);
+  const history = includeHistory
+    ? {
+        journal: await createVersionedStore(raycastStorage, journalSpec).read(),
+        runs: await createRunStore(raycastStorage).read(),
+      }
+    : {};
+  return {
+    templates,
+    scaffolds,
+    workflows,
+    favoriteFolders: destinations.favorites,
+    typeUsage,
+    organizeRules,
+    extras: { recentDestinations: destinations.recents, recentTags, home, ...history },
+  };
 }
 
 export async function writeAllSettings(parts: BundleParts): Promise<void> {
   await createUserTemplateStore(raycastStorage).write(parts.templates);
   await createScaffoldStore(raycastStorage).write(parts.scaffolds);
   await createWorkflowStore(raycastStorage).write(parts.workflows);
-  await createDestinationsStore(raycastStorage).update((d) => ({ ...d, favorites: parts.favoriteFolders }));
+  await createDestinationsStore(raycastStorage).update((d) => ({
+    ...d,
+    favorites: parts.favoriteFolders,
+    recents: parts.extras?.recentDestinations ?? d.recents,
+  }));
+  const x = parts.extras;
+  if (x?.recentTags) await createVersionedStore(raycastStorage, recentTagsSpec).write(x.recentTags);
+  if (x?.home) await createHomeStore(raycastStorage).write(x.home);
+  if (x?.journal?.length) await createVersionedStore(raycastStorage, journalSpec).write(x.journal);
+  if (x?.runs?.length) await createRunStore(raycastStorage).write(x.runs);
   await createTypeUsageStore(raycastStorage).write(parts.typeUsage);
   await createRuleStore(raycastStorage).write(parts.organizeRules);
 }

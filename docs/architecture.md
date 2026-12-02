@@ -25,6 +25,12 @@ src/lib/
   shell/                   which (absolute paths, Homebrew aware), runFile/spawnFile with timeout and abort
 ```
 
+## Presentation layer
+
+- **Commands** (`src/<command>.tsx`) are thin: they resolve the selection or folder (`SelectionGate`, `FolderGate`) and render a view from `src/components/`.
+- **Action registry** (`src/components/registry.tsx`): every action that works on a selection is a `FileAction` from an `ActionProvider` (`core`, `extended`). File Actions, FileKit Home and Select Files all read `allFileActions()`, so an action is defined once. Adding a provider is how a new group of actions plugs in.
+- **FileKit Home** (`src/components/home/HomeView.tsx`): commands from `package.json` (categorised in `lib/home/catalog.ts`, checked by a test), the registry's actions for the current selection (ranked by `lib/home/suggest.ts`), workflows, pins and recents (`lib/home/state.ts`) and recent journal activity.
+
 ## Invariants
 
 - **Never check-then-write.** Every new item goes through `createExclusive`, which claims the path with `open(..., "wx")`, `mkdir` or `COPYFILE_EXCL` and retries `name N` on `EEXIST`. Moves claim the target with a placeholder and rename onto it (`renameNoReplace`).

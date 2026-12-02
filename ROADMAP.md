@@ -8,21 +8,21 @@ This roadmap is the product-level source of truth. Each release also gets its ow
 
 ## Status
 
-| Version | Release                  | Status    |
-| ------- | ------------------------ | --------- |
-| v1.0.0  | File Creation            | Completed |
-| v1.1.0  | File Actions             | Completed |
-| v1.2.0  | Advanced File Management | Completed |
-| v1.3.0  | File Conversion          | Completed |
-| v1.4.0  | Power User Toolkit       | Completed |
-| v1.4.1  | Fixes and default apps   | Completed |
-| v1.4.2  | FileKit name and icons   | Completed |
-| v1.5.0  | Smart File Organization  | Completed |
-| v1.6.0  | Developer Toolkit        | Completed |
-| v1.7.0  | Advanced Automation      | Completed |
-| v1.8.0  | Native macOS Integration | Completed |
-| v1.9.0  | Product Maturity         | Completed |
-| v2.0.0  | FileKit Next Generation  | Next      |
+| Version | Release                  | Status                               |
+| ------- | ------------------------ | ------------------------------------ |
+| v1.0.0  | File Creation            | Completed                            |
+| v1.1.0  | File Actions             | Completed                            |
+| v1.2.0  | Advanced File Management | Completed                            |
+| v1.3.0  | File Conversion          | Completed                            |
+| v1.4.0  | Power User Toolkit       | Completed                            |
+| v1.4.1  | Fixes and default apps   | Completed                            |
+| v1.4.2  | FileKit name and icons   | Completed                            |
+| v1.5.0  | Smart File Organization  | Completed                            |
+| v1.6.0  | Developer Toolkit        | Completed                            |
+| v1.7.0  | Advanced Automation      | Completed                            |
+| v1.8.0  | Native macOS Integration | Completed                            |
+| v1.9.0  | Product Maturity         | Completed                            |
+| v2.0.0  | FileKit Next Generation  | Completed (store submission pending) |
 
 ### Delivered ahead of schedule
 

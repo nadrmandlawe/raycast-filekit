@@ -264,3 +264,53 @@ describe("project template text format", () => {
     expect(() => parseScaffoldText("--- a\n--- a\n")).toThrow(/twice/);
   });
 });
+
+describe("backups and shared collections", () => {
+  it("round-trips extras and history, and marks collections", async () => {
+    const { collectionParts } = await import("../../src/lib/settings/bundle");
+    const wfl = { ...newWorkflow("Share me"), steps: [{ type: "compress" as const }] };
+    const base = {
+      templates: [],
+      scaffolds: [],
+      workflows: [wfl],
+      favoriteFolders: [{ path: "/fav" }],
+      typeUsage: { favorites: ["md"], recents: [] },
+      organizeRules: [],
+    };
+    const op = {
+      id: "op1",
+      type: "create-file" as const,
+      label: "x",
+      timestamp: 5,
+      status: "completed" as const,
+      undoable: true,
+      items: [],
+    };
+    const full = {
+      ...base,
+      extras: {
+        recentDestinations: ["/r"],
+        recentTags: ["Red"],
+        home: { pinned: ["cmd:new-file"], recent: [], onboarded: true },
+        journal: [op],
+        runs: [],
+      },
+    };
+    const back = parseBundle(serializeBundle(full));
+    expect(back.parts.extras).toMatchObject({
+      recentDestinations: ["/r"],
+      recentTags: ["Red"],
+      home: { pinned: ["cmd:new-file"] },
+    });
+    expect(back.parts.extras?.journal?.[0].id).toBe("op1");
+
+    const shared = parseBundle(serializeBundle(collectionParts(full, "workflows"), new Date(), "workflows"));
+    expect(shared.collection).toBe("workflows");
+    expect(shared.parts.workflows.map((w) => w.name)).toEqual(["Share me"]);
+    expect(shared.parts.favoriteFolders).toEqual([]);
+
+    const merged = combine({ ...base, extras: { journal: [{ ...op, id: "op0", timestamp: 1 }] } }, back.parts, "merge");
+    expect(merged.extras?.journal?.map((o) => o.id)).toEqual(["op1", "op0"]);
+    expect(merged.extras?.home?.onboarded).toBe(true);
+  });
+});

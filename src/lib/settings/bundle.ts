@@ -10,6 +10,22 @@ import { validateWorkflow } from "../workflows/engine";
 import type { Workflow } from "../workflows/types";
 import { validateRule } from "../organize/rules";
 import type { OrganizeRule } from "../organize/types";
+import { homeSpec, type HomeState } from "../home/state";
+import { recentTagsSpec } from "../macos/tags";
+import { journalSpec } from "../operations/journal";
+import type { FileOperation } from "../operations/types";
+import { runsSpec, type WorkflowRun } from "../workflows/history";
+
+/** Everything beyond settings: recent places and tags, Home pins, and (optionally) history. */
+export interface BundleExtras {
+  recentDestinations?: string[];
+  recentTags?: string[];
+  home?: HomeState;
+  journal?: FileOperation[];
+  runs?: WorkflowRun[];
+}
+
+export type Collection = "workflows" | "templates";
 
 export const BUNDLE_LIMIT_BYTES = 10 * 1024 * 1024;
 
@@ -23,17 +39,39 @@ export interface SettingsBundle {
   favoriteFolders: FavoriteFolder[];
   typeUsage: TypeUsage;
   organizeRules: OrganizeRule[];
+  extras?: BundleExtras;
+  /** Set for shareable subsets; these always merge into what you have. */
+  collection?: Collection;
 }
 
-export type BundleParts = Omit<SettingsBundle, "app" | "format" | "exportedAt">;
+export type BundleParts = Omit<SettingsBundle, "app" | "format" | "exportedAt" | "collection">;
 
-export function serializeBundle(parts: BundleParts, now: Date = new Date()): string {
-  const bundle: SettingsBundle = { app: "filekit", format: 1, exportedAt: now.toISOString(), ...parts };
+/** Only the parts a collection shares. */
+export function collectionParts(parts: BundleParts, collection: Collection): BundleParts {
+  return {
+    templates: collection === "templates" ? parts.templates : [],
+    scaffolds: collection === "templates" ? parts.scaffolds : [],
+    workflows: collection === "workflows" ? parts.workflows : [],
+    favoriteFolders: [],
+    typeUsage: { favorites: [], recents: [] },
+    organizeRules: collection === "workflows" ? parts.organizeRules : [],
+  };
+}
+
+export function serializeBundle(parts: BundleParts, now: Date = new Date(), collection?: Collection): string {
+  const bundle: SettingsBundle = {
+    app: "filekit",
+    format: 1,
+    exportedAt: now.toISOString(),
+    ...parts,
+    ...(collection ? { collection } : {}),
+  };
   return `${JSON.stringify(bundle, null, 2)}\n`;
 }
 
 export interface ParsedBundle {
   parts: BundleParts;
+  collection?: Collection;
   /** Entries that were dropped because they were invalid. */
   dropped: number;
 }
@@ -76,8 +114,43 @@ export function parseBundle(text: string): ParsedBundle {
       favoriteFolders: favorites,
       typeUsage: usage,
       organizeRules: rules.items,
+      ...(isRecord(raw.extras) ? { extras: parseExtras(raw.extras) } : {}),
     },
+    ...(raw.collection === "workflows" || raw.collection === "templates" ? { collection: raw.collection } : {}),
     dropped: templates.dropped + scaffolds.dropped + workflows.dropped + favoritesDropped + rules.dropped,
+  };
+}
+
+function parseExtras(e: Record<string, unknown>): BundleExtras {
+  const out: BundleExtras = {};
+  const recents = destinationsSpec.validate({ favorites: [], recents: e.recentDestinations })?.recents;
+  if (recents?.length) out.recentDestinations = recents;
+  const tags = recentTagsSpec.validate(e.recentTags);
+  if (tags?.length) out.recentTags = tags;
+  if (e.home !== undefined) out.home = homeSpec.validate(e.home);
+  if (e.journal !== undefined) out.journal = journalSpec.validate(e.journal);
+  if (e.runs !== undefined) out.runs = runsSpec.validate(e.runs);
+  return Object.fromEntries(Object.entries(out).filter(([, v]) => v !== undefined)) as BundleExtras;
+}
+
+function mergeExtras(a: BundleExtras = {}, b: BundleExtras = {}): BundleExtras {
+  const byId = <T extends { id: string }>(x: T[] = [], y: T[] = []) => [
+    ...new Map([...x, ...y].map((i) => [i.id, i])).values(),
+  ];
+  return {
+    recentDestinations: [...new Set([...(a.recentDestinations ?? []), ...(b.recentDestinations ?? [])])].slice(0, 10),
+    recentTags: [...new Set([...(a.recentTags ?? []), ...(b.recentTags ?? [])])].slice(0, 30),
+    home: {
+      pinned: [...new Set([...(a.home?.pinned ?? []), ...(b.home?.pinned ?? [])])],
+      recent: a.home?.recent ?? b.home?.recent ?? [],
+      onboarded: Boolean(a.home?.onboarded || b.home?.onboarded),
+    },
+    journal: byId(a.journal, b.journal)
+      .sort((x, y) => y.timestamp - x.timestamp)
+      .slice(0, 1000),
+    runs: byId(a.runs, b.runs)
+      .sort((x, y) => y.startedAt - x.startedAt)
+      .slice(0, 50),
   };
 }
 
@@ -99,6 +172,7 @@ export function combine(current: BundleParts, incoming: BundleParts, mode: Impor
     scaffolds: mergeById(current.scaffolds, incoming.scaffolds),
     workflows: mergeById(current.workflows, incoming.workflows),
     organizeRules: mergeById(current.organizeRules, incoming.organizeRules),
+    ...(current.extras || incoming.extras ? { extras: mergeExtras(current.extras, incoming.extras) } : {}),
     favoriteFolders: [...favorites.values()],
     typeUsage: {
       favorites: [...new Set([...current.typeUsage.favorites, ...incoming.typeUsage.favorites])],
