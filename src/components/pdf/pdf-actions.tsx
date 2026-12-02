@@ -1,5 +1,5 @@
 import { Icon } from "@raycast/api";
-import { runPdfTask } from "../../lib/actions/pdf-flows";
+import { runProcessTask } from "../../lib/actions/process-flows";
 import { mergePdfs } from "../../lib/pdf/kit";
 import type { FileAction, SelectionInfo } from "../file-action-types";
 import { ImagesToPdfForm, RecognizedTextView } from "./PdfForms";
@@ -27,7 +27,7 @@ export function pdfFileActions(): FileAction[] {
       keywords: ["pdf", "combine", "join"],
       applies: (i) => files(i) && i.paths.length >= 2 && i.paths.every(isPdf),
       run: async (p, prefs) => {
-        await runPdfTask("Merge PDFs", prefs, (ctx) => mergePdfs(p, ctx));
+        await runProcessTask("Merge PDFs", prefs, (ctx) => mergePdfs(p, ctx));
       },
     },
     {

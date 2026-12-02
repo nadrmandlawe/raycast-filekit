@@ -155,7 +155,7 @@ Focus: capabilities Finder doesn't offer, local-first, modular, and no paid serv
 | Version | Release                                | Priority | Status    |
 | ------- | -------------------------------------- | -------- | --------- |
 | v2.1.0  | Document & PDF Toolkit                 | Critical | Completed |
-| v2.2.0  | Advanced Media Toolkit                 | High     | Planned   |
+| v2.2.0  | Advanced Media Toolkit                 | High     | Completed |
 | v2.3.0  | File Discovery & Search                | High     | Planned   |
 | v2.4.0  | File Security & Privacy                | High     | Planned   |
 | v2.5.0  | Directory Comparison & Synchronization | High     | Planned   |
@@ -164,7 +164,7 @@ Focus: capabilities Finder doesn't offer, local-first, modular, and no paid serv
 | v2.8.0  | Advanced Developer Toolkit             | Medium   | Planned   |
 | v2.9.0  | Performance & Platform Maturity        | Critical | Planned   |
 
-- **v2.1.0:** merge, split, extract, delete, reorder and rotate pages; compress; images ↔ PDF; extract text; OCR of images and scanned PDFs; searchable PDFs; passwords; watermark, page numbers, metadata. Built on PDFKit and Vision, with optional qpdf and Ghostscript.
+- **v2.1.0:** merge, split, extract, delete, reorder and rotate pages; compress; images ↔ PDF; extract text; OCR of images and scanned PDFs; searchable PDFs; passwords; watermark, page numbers, metadata. Built on PDFKit and Vision, with optional Ghostscript.
 - **v2.2.0:** image crop, rotate, borders, thumbnails, contact sheets, palettes, EXIF and GPS; video trim, compress, frames, audio extraction and codec info; audio trim, split and metadata; presets, size estimates and batch queues; rename by photo date, size, camera and music tags. Optional ffmpeg, ExifTool and ImageMagick.
 - **v2.3.0:** an advanced query builder over several folders, saved searches, Finder Smart Folders, actions and workflows on results, search inside archives and PDFs, by checksum, similar names and images, broken links and identical folders.
 - **v2.4.0:** encrypted disk images, checksum and folder verification, sensitive metadata inspection and removal, secret detection, redaction, permissions, signature inspection and a Secure Share flow. No password zips and no "secure delete" (see the release notes for why).

@@ -352,6 +352,24 @@
       ]
     },
     {
+      "name": "media-toolkit",
+      "title": "Media Toolkit",
+      "subtitle": "FileKit",
+      "description": "Edit images, video and audio on your Mac: crop, rotate, borders, thumbnails, watermarks, contact sheets, palettes and photo info; trim, split, compress, frames and remove audio; bit rate, tags and artwork. Saves presets.",
+      "mode": "view",
+      "disabledByDefault": true,
+      "icon": "media-toolkit.png",
+      "keywords": [
+        "image",
+        "video",
+        "audio",
+        "trim",
+        "crop",
+        "frames",
+        "exif"
+      ]
+    },
+    {
       "name": "manage-templates",
       "title": "Manage File Templates",
       "description": "Create your own file types and starter content for New File",

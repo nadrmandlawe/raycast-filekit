@@ -10,7 +10,10 @@ export interface RenameRules {
   replace: string;
   useRegex: boolean;
   caseSensitive: boolean;
-  /** Template for the whole base name. Tokens: {name} {n} {date} {parent} {ext}. "{name}" keeps it. */
+  /**
+   * Template for the whole base name. Tokens: {name} {n} {date} {parent} {ext}, plus metadata tokens
+   * (see META_TOKENS) such as {taken} and {artist}. "{name}" keeps it.
+   */
   template: string;
   start: number;
   step: number;
@@ -58,6 +61,17 @@ export interface PlanContext {
   /** Names currently in each affected folder. */
   listing: Map<string, string[]>;
   now?: Date;
+  /** Values for metadata tokens, per path (see readRenameMetadata). Missing values become "". */
+  metadata?: Map<string, Partial<Record<MetaToken, string>>>;
+}
+
+/** Tokens filled from the file's own metadata: photos, video and music. */
+export const META_TOKENS = ["taken", "width", "height", "camera", "artist", "album", "title", "duration"] as const;
+export type MetaToken = (typeof META_TOKENS)[number];
+
+/** Whether a template needs metadata to be read first. */
+export function usesMetadata(template: string): boolean {
+  return META_TOKENS.some((t) => template.includes(`{${t}}`));
 }
 
 function words(text: string): string[] {
@@ -121,13 +135,15 @@ export function newNameFor(
   rules: RenameRules,
   pattern: RegExp | undefined,
   now: Date,
+  meta: Partial<Record<MetaToken, string>> = {},
 ): string {
   const name = basename(item.path);
   const { base, ext } = item.isDirectory ? { base: name, ext: "" } : splitName(name);
   let next = pattern ? base.replace(pattern, rules.replace) : base;
   const n = rules.start + index * rules.step;
   const date = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
-  next = rules.template.replace(/\{(name|n|date|parent|ext)\}/g, (_, token: string) => {
+  next = rules.template.replace(/\{(name|n|date|parent|ext|[a-z]+)\}/g, (whole, token: string) => {
+    if ((META_TOKENS as readonly string[]).includes(token)) return meta[token as MetaToken] ?? "";
     switch (token) {
       case "name":
         return next;
@@ -137,10 +153,14 @@ export function newNameFor(
         return date;
       case "parent":
         return basename(dirname(item.path));
-      default:
+      case "ext":
         return ext.slice(1);
+      default:
+        return whole;
     }
   });
+  // A missing metadata value shouldn't leave "  " or a leading " - " behind.
+  if (usesMetadata(rules.template)) next = next.replace(/\s{2,}/g, " ").replace(/^[\s_.-]+|[\s_.-]+$/g, "");
   next = `${rules.prefix}${applyCase(next, rules.caseMode)}${rules.suffix}`;
 
   let newExt = ext;
@@ -181,7 +201,7 @@ export function planRenames(items: RenameItem[], rules: RenameRules, context: Pl
     if (patternError) {
       return { from: item.path, to: item.path, oldName, newName: oldName, status: "error", reason: patternError };
     }
-    const raw = newNameFor(item, index, rules, pattern, now);
+    const raw = newNameFor(item, index, rules, pattern, now, context.metadata?.get(item.path));
     const check = validateFileName(raw);
     if (!check.ok) {
       return { from: item.path, to: item.path, oldName, newName: raw, status: "error", reason: check.reason };

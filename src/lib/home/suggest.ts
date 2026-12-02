@@ -37,11 +37,19 @@ export function suggestActions(sel: SelectionShape): string[] {
         ? ["merge-pdfs", "pdf-toolkit", "recognize-text", "compress", "copy-path"]
         : ["pdf-toolkit", "recognize-text", "copy-contents", "copy-path", "move-to"];
     if (kinds.size === 1 && kinds.has("Images"))
-      return ["convert", "images-to-pdf", "recognize-text", "strip-metadata", "optimize", "tags", "batch-rename"];
+      return [
+        "convert",
+        "media-toolkit",
+        "images-to-pdf",
+        "recognize-text",
+        "strip-metadata",
+        "optimize",
+        "batch-rename",
+      ];
     if (files === 1 && names.every((n) => dataFormatOf(extensionOf(n))))
       return ["format-data", "convert", "copy-contents", "editor"];
     if (kinds.size === 1 && (kinds.has("Audio") || kinds.has("Video")))
-      return ["convert", "info", "copy-path", "move-to"];
+      return ["media-toolkit", "convert", "media-info", "copy-path", "move-to"];
     const textual = names.every(
       (n) => kindOf(n) === "Code" || kindOf(n) === "Documents" || dataFormatOf(extensionOf(n)),
     );

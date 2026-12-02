@@ -10,20 +10,20 @@ import type { PdfContext, Passwords } from "../pdf/kit";
 import type { Preferences } from "../prefs";
 import { plural, recordOperation } from "./flows";
 
-export interface PdfTaskOutcome {
+export interface ProcessOutcome {
   results: CreateResult[];
   /** Shown under the success title, e.g. "2.4 MB → 0.9 MB". */
   message?: string;
 }
 
 /**
- * Runs a PDF/OCR job with a progress toast that can be cancelled, records what it created for Undo,
+ * Runs a processing job (PDF, OCR, media) with a progress toast that can be cancelled, records what it created for Undo,
  * and offers to reveal or open the result. Returns the created paths.
  */
-export async function runPdfTask(
+export async function runProcessTask(
   title: string,
   prefs: Preferences,
-  work: (ctx: PdfContext) => Promise<PdfTaskOutcome | CreateResult | CreateResult[]>,
+  work: (ctx: PdfContext) => Promise<ProcessOutcome | CreateResult | CreateResult[]>,
   passwords: Passwords = {},
 ): Promise<string[]> {
   const controller = new AbortController();
@@ -41,7 +41,7 @@ export async function runPdfTask(
         toast.message = `${Math.round(f * 100)}%`;
       },
     });
-    const outcome: PdfTaskOutcome = Array.isArray(raw) ? { results: raw } : "results" in raw ? raw : { results: [raw] };
+    const outcome: ProcessOutcome = Array.isArray(raw) ? { results: raw } : "results" in raw ? raw : { results: [raw] };
     const paths = outcome.results.flatMap((r) => (r.status === "created" ? [r.path] : []));
     const items: OperationItem[] = [];
     for (const path of paths) {

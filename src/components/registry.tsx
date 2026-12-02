@@ -8,6 +8,7 @@ import { DestinationPicker } from "./DestinationPicker";
 import { RenameForm } from "./RenameForm";
 import { extraFileActions } from "./extra-actions";
 import { pdfFileActions } from "./pdf/pdf-actions";
+import { mediaFileActions } from "./media/media-actions";
 import type { FileAction, SelectionInfo } from "./file-action-types";
 import {
   copyContents,
@@ -214,6 +215,8 @@ export const ASSET_ICON: Record<string, string> = {
   "merge-pdfs": "pdf-toolkit.png",
   "images-to-pdf": "pdf-toolkit.png",
   "recognize-text": "recognize-text.png",
+  "media-toolkit": "media-toolkit.png",
+  "media-info": "media-toolkit.png",
 };
 
 /** A source of actions. Providers are how new groups of actions plug in without touching the views. */
@@ -226,6 +229,7 @@ export const ACTION_PROVIDERS: ActionProvider[] = [
   { id: "core", actions: () => BASE_ACTIONS },
   { id: "extended", actions: extraFileActions },
   { id: "documents", actions: pdfFileActions },
+  { id: "media", actions: mediaFileActions },
 ];
 
 export function allFileActions(): FileAction[] {

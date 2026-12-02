@@ -14,7 +14,7 @@ import { usePromise } from "@raycast/utils";
 import { basename } from "node:path";
 import { useState } from "react";
 import { saveNextTo } from "../../lib/actions/dev-flows";
-import { formatBytes, runPdfTask } from "../../lib/actions/pdf-flows";
+import { formatBytes, runProcessTask } from "../../lib/actions/process-flows";
 import { unifiedDiff } from "../../lib/dev/diff";
 import { showFailure } from "../../lib/feedback";
 import { splitName } from "../../lib/filesystem/names";
@@ -136,7 +136,7 @@ export function ExtractForm({ paths, info, prefs, passwords }: PdfFormProps) {
       placeholder="1-3, 5, 8-"
       help="The pages go into a new PDF in the order you list them. 8- means page 8 to the end; last is the last page."
       submitTitle="Extract Pages"
-      run={(pages) => runPdfTask("Extract pages", prefs, (ctx) => extractPages(path, pages, ctx), passwords)}
+      run={(pages) => runProcessTask("Extract pages", prefs, (ctx) => extractPages(path, pages, ctx), passwords)}
     />
   );
 }
@@ -152,7 +152,7 @@ export function DeleteForm({ paths, info, prefs, passwords }: PdfFormProps) {
       help="Creates a copy without these pages. The original stays as it is."
       submitTitle="Delete Pages"
       run={(pages) =>
-        runPdfTask("Delete pages", prefs, (ctx) => deletePages(path, uniqueSorted(pages), ctx), passwords)
+        runProcessTask("Delete pages", prefs, (ctx) => deletePages(path, uniqueSorted(pages), ctx), passwords)
       }
     />
   );
@@ -175,7 +175,7 @@ export function ReorderForm({ paths, info, prefs, passwords }: PdfFormProps) {
           await showFailure(new Error(r.reason), "Can't reorder");
           return [];
         }
-        return runPdfTask("Reorder pages", prefs, (ctx) => reorderPdf(path, r.pages, ctx), passwords);
+        return runProcessTask("Reorder pages", prefs, (ctx) => reorderPdf(path, r.pages, ctx), passwords);
       }}
     />
   );
@@ -198,7 +198,7 @@ export function SplitForm({ paths, info, prefs, passwords }: PdfFormProps) {
       if (!r.ok) return setError(r.reason);
       groups = r.groups;
     }
-    const done = await runPdfTask("Split PDF", prefs, (ctx) => splitPdf(path, groups, ctx), passwords);
+    const done = await runProcessTask("Split PDF", prefs, (ctx) => splitPdf(path, groups, ctx), passwords);
     if (done.length > 0) pop();
   }
   return (
@@ -240,7 +240,7 @@ export function RotateForm({ paths, info, prefs, passwords }: PdfFormProps) {
       if (!r.ok) return setError(r.reason);
       jobs.push({ path, pages: r.pages });
     }
-    const done = await runPdfTask(
+    const done = await runProcessTask(
       "Rotate pages",
       prefs,
       async (ctx) => {
@@ -283,7 +283,7 @@ export function CompressForm({ paths, prefs, passwords, ghostscript }: PdfFormPr
   async function submit(values: { level: CompressLevel }) {
     let before = 0;
     let after = 0;
-    const done = await runPdfTask(
+    const done = await runProcessTask(
       "Compress PDF",
       prefs,
       async (ctx) => {
@@ -342,7 +342,7 @@ export function ToImagesForm({ paths, info, prefs, passwords }: PdfFormProps) {
         pageLists.push(uniqueSorted(r.pages));
       } else pageLists.push(undefined);
     }
-    const done = await runPdfTask(
+    const done = await runProcessTask(
       "Convert to images",
       prefs,
       async (ctx) => {
@@ -393,7 +393,7 @@ export function OcrForm({ paths, prefs, passwords }: PdfFormProps) {
   async function submit(values: { output: string; language: string; fast: boolean }) {
     const options = { languages: values.language ? [values.language] : [], fast: values.fast };
     if (values.output === "searchable") {
-      const done = await runPdfTask(
+      const done = await runProcessTask(
         "Make searchable",
         prefs,
         async (ctx) => {
@@ -531,7 +531,7 @@ export function ProtectForm({ paths, prefs, passwords }: PdfFormProps) {
   async function submit(values: { password: string; confirm: string; owner: string }) {
     if (!values.password) return setError("Enter a password");
     if (values.password !== values.confirm) return setError("The passwords don't match");
-    const done = await runPdfTask(
+    const done = await runProcessTask(
       "Protect PDF",
       prefs,
       async (ctx) => {
@@ -579,7 +579,7 @@ export function PasswordForm({
       pop();
       return;
     }
-    const done = await runPdfTask("Remove password", prefs, (ctx) => unlockPdf(path, values.password, ctx));
+    const done = await runProcessTask("Remove password", prefs, (ctx) => unlockPdf(path, values.password, ctx));
     if (done.length > 0) pop();
   }
   return (
@@ -613,7 +613,7 @@ export function WatermarkForm({ paths, prefs, passwords }: PdfFormProps) {
       opacity: Number(values.opacity),
       angle: Number(values.angle),
     };
-    const done = await runPdfTask(
+    const done = await runProcessTask(
       "Add watermark",
       prefs,
       async (ctx) => {
@@ -662,7 +662,7 @@ export function NumbersForm({ paths, prefs, passwords }: PdfFormProps) {
   const { pop } = useNavigation();
   async function submit(values: { format: string; position: NumberPosition; start: string }) {
     const numbers = { format: values.format, position: values.position, start: Math.max(1, Number(values.start) || 1) };
-    const done = await runPdfTask(
+    const done = await runProcessTask(
       "Add page numbers",
       prefs,
       async (ctx) => {
@@ -712,7 +712,7 @@ export function ImagesToPdfForm({ paths, prefs }: { paths: string[]; prefs: Pref
       values.order === "name"
         ? [...paths].sort((a, b) => name(a).localeCompare(name(b), undefined, { numeric: true }))
         : paths;
-    const done = await runPdfTask("Images to PDF", prefs, (ctx) =>
+    const done = await runProcessTask("Images to PDF", prefs, (ctx) =>
       imagesToPdf(ordered, ctx, {
         pageSize: values.pageSize,
         margin: values.pageSize === "image" ? 0 : Number(values.margin),

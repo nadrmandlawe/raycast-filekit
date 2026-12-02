@@ -16,7 +16,7 @@ To keep Raycast's search tidy, only the main commands are on at first: FileKit (
 
 ### Turn on more commands
 
-Any of the 59 commands can have its own entry in root search and its own hotkey: open Raycast Settings → Extensions → FileKit and tick the commands you want. [docs/commands.md](docs/commands.md) lists them all.
+Any of the 60 commands can have its own entry in root search and its own hotkey: open Raycast Settings → Extensions → FileKit and tick the commands you want. [docs/commands.md](docs/commands.md) lists them all.
 
 ## Commands
 
@@ -66,6 +66,16 @@ Everything runs on your Mac with Apple's PDFKit and Vision. No upload, no accoun
 | Recognize Text | Reads the text in selected images and PDFs, or in a screenshot on the clipboard. Copy, paste or save it.                                                                                                                                                                                            |
 
 Every PDF operation writes a new file next to the original (Edit Details changes the file itself and keeps a backup), and Undo removes or restores it. Password-protected PDFs can be unlocked for the session: the password is passed to macOS privately and never stored. Watermarks, page numbers and searchable PDFs redraw each page, so links and form fields aren't kept in those copies. Built-in compression re-encodes scanned and image-only pages; install Ghostscript (`brew install ghostscript`) to compress everything.
+
+### Images, video and audio
+
+| Command       | What it does                                                                                                                                                                                                                                                                                                                                                                                              |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Media Toolkit | Images: rotate and flip, crop to a ratio, borders, thumbnails, watermarks, contact sheets, color palettes, photo info (camera, exposure, location), remove location only. Video: trim and split without re-encoding, compress or resize (480p to 4K, HEVC) with a size estimate, extract frames, remove the audio track, codec info. Audio: trim, split, bit rate, artwork. Save any setting as a preset. |
+
+Built on ImageIO and AVFoundation, so it needs nothing installed. With ffmpeg (`brew install ffmpeg`) it can also normalize volume, merge clips or audio, change frame rates, edit tags and cover art, and draw waveforms; those items say "Needs ffmpeg" until it's there.
+
+Batch Rename and workflow renames can use the file's own metadata: `{taken}` (date taken), `{width}`, `{height}`, `{camera}`, `{artist}`, `{album}`, `{title}` and `{duration}`, for example `{taken} {camera} {n}`.
 
 ### Organize and clean up
 

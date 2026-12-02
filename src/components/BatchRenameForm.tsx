@@ -1,5 +1,6 @@
 import { Action, ActionPanel, Alert, confirmAlert, Form, Icon, showHUD, showToast, Toast } from "@raycast/api";
 import { usePromise } from "@raycast/utils";
+import { readRenameMetadata } from "../lib/media/rename-metadata";
 import { lstat, readdir } from "node:fs/promises";
 import { basename, dirname } from "node:path";
 import { useMemo, useState } from "react";
@@ -13,6 +14,7 @@ import {
   DEFAULT_RULES,
   type ExtensionMode,
   planRenames,
+  usesMetadata,
   type RenameItem,
   type RenameRules,
   summarizePlan,
@@ -102,7 +104,9 @@ function RenameForm({ paths, prefs }: { paths: string[]; prefs: Preferences }) {
     pad: toInt(values.pad, 1, 1, 10),
   };
   const ordered = useMemo(() => (data ? sortItems(data.items, values.sortBy) : []), [data, values.sortBy]);
-  const plan = data ? planRenames(ordered, rules, { listing: data.listing }) : [];
+  const needsMeta = usesMetadata(rules.template);
+  const meta = usePromise(readRenameMetadata, [paths], { execute: needsMeta, onError: () => undefined });
+  const plan = data ? planRenames(ordered, rules, { listing: data.listing, metadata: meta.data }) : [];
   const summary = summarizePlan(plan);
 
   const preview =
@@ -164,7 +168,7 @@ function RenameForm({ paths, prefs }: { paths: string[]; prefs: Preferences }) {
 
   return (
     <Form
-      isLoading={isLoading}
+      isLoading={isLoading || (needsMeta && meta.isLoading)}
       navigationTitle={`Rename ${plural(paths.length, "item")}`}
       actions={
         <ActionPanel>
@@ -198,7 +202,7 @@ function RenameForm({ paths, prefs }: { paths: string[]; prefs: Preferences }) {
         title="Name Template"
         value={values.template}
         onChange={set("template")}
-        info="{name} the current name · {n} counter · {date} today · {parent} folder name · {ext} extension"
+        info="{name} the current name · {n} counter · {date} today · {parent} folder name · {ext} extension. From the file itself: {taken} date taken · {width} {height} · {camera} · {artist} {album} {title} · {duration}"
       />
       <Form.TextField id="start" title="Counter Start" value={values.start} onChange={set("start")} />
       <Form.TextField id="step" title="Counter Step" value={values.step} onChange={set("step")} />

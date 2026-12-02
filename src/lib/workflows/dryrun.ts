@@ -8,7 +8,8 @@ import { compileFilter } from "../filter/filter";
 import { expandHome } from "../finder/context";
 import { renderDestination } from "../organize/plan";
 import type { OrganizeRule } from "../organize/types";
-import { planRenames } from "../rename/plan";
+import { planRenames, usesMetadata } from "../rename/plan";
+import { readRenameMetadata } from "../media/rename-metadata";
 import { describeStep } from "./engine";
 import { isDestructive, type Workflow } from "./types";
 import { expandVariables } from "./variables";
@@ -98,7 +99,13 @@ export async function dryRunWorkflow(
         const plan = planRenames(
           targets.map((t) => ({ path: t.path, isDirectory: t.isDir })),
           rules,
-          { listing, now },
+          {
+            listing,
+            now,
+            metadata: usesMetadata(rules.template)
+              ? await readRenameMetadata(targets.map((t) => t.path)).catch(() => undefined)
+              : undefined,
+          },
         );
         out = targets.map((t, k) => (plan[k].status === "ok" ? { ...t, path: plan[k].to } : t));
         const errors = plan.filter((p) => p.status === "error").length;

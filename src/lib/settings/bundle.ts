@@ -15,6 +15,7 @@ import { recentTagsSpec } from "../macos/tags";
 import { journalSpec } from "../operations/journal";
 import type { FileOperation } from "../operations/types";
 import { runsSpec, type WorkflowRun } from "../workflows/history";
+import { type MediaPreset, validatePresets } from "../media/presets";
 
 /** Everything beyond settings: recent places and tags, Home pins, and (optionally) history. */
 export interface BundleExtras {
@@ -39,6 +40,8 @@ export interface SettingsBundle {
   favoriteFolders: FavoriteFolder[];
   typeUsage: TypeUsage;
   organizeRules: OrganizeRule[];
+  /** Since v2.2; older files don't have it. */
+  mediaPresets?: MediaPreset[];
   extras?: BundleExtras;
   /** Set for shareable subsets; these always merge into what you have. */
   collection?: Collection;
@@ -55,6 +58,7 @@ export function collectionParts(parts: BundleParts, collection: Collection): Bun
     favoriteFolders: [],
     typeUsage: { favorites: [], recents: [] },
     organizeRules: collection === "workflows" ? parts.organizeRules : [],
+    mediaPresets: collection === "workflows" ? parts.mediaPresets : [],
   };
 }
 
@@ -114,6 +118,7 @@ export function parseBundle(text: string): ParsedBundle {
       favoriteFolders: favorites,
       typeUsage: usage,
       organizeRules: rules.items,
+      ...(Array.isArray(raw.mediaPresets) ? { mediaPresets: validatePresets(raw.mediaPresets) } : {}),
       ...(isRecord(raw.extras) ? { extras: parseExtras(raw.extras) } : {}),
     },
     ...(raw.collection === "workflows" || raw.collection === "templates" ? { collection: raw.collection } : {}),
@@ -172,6 +177,7 @@ export function combine(current: BundleParts, incoming: BundleParts, mode: Impor
     scaffolds: mergeById(current.scaffolds, incoming.scaffolds),
     workflows: mergeById(current.workflows, incoming.workflows),
     organizeRules: mergeById(current.organizeRules, incoming.organizeRules),
+    mediaPresets: mergeById(current.mediaPresets ?? [], incoming.mediaPresets ?? []),
     ...(current.extras || incoming.extras ? { extras: mergeExtras(current.extras, incoming.extras) } : {}),
     favoriteFolders: [...favorites.values()],
     typeUsage: {

@@ -1,5 +1,18 @@
 # FileKit Changelog
 
+## [v2.2.0] - {PR_MERGE_DATE}
+
+### Added
+
+- **Media Toolkit**: edit images, video and audio on your Mac
+  - Images: rotate and flip, crop to a ratio (square, 4:5, 16:9, story or custom), borders, thumbnails, text watermarks, contact sheets, color palettes (copy as hex, CSS or JSON), photo info with camera, exposure and a map link, and Remove Location, which strips GPS but keeps the rest
+  - Video: trim and split without re-encoding, compress or resize from 480p to 4K (H.264 or HEVC) with an estimated size, extract frames or a thumbnail, remove the audio track, codec and track info
+  - Audio: trim, split, change bit rate, extract cover art, tags and track info
+  - With ffmpeg: normalize volume, merge clips or audio, change frame rate, edit tags and cover art (undoable), waveform images
+- **Presets**: save any image, video or audio setting and run it again on a new selection; presets are part of backups and shared workflows
+- **Rename by metadata**: Batch Rename and workflows can use `{taken}`, `{width}`, `{height}`, `{camera}`, `{artist}`, `{album}`, `{title}` and `{duration}`, read from the files themselves
+- File Actions and Home offer Media Toolkit and Media Info for images, video and audio
+
 ## [v2.1.0] - {PR_MERGE_DATE}
 
 ### Added

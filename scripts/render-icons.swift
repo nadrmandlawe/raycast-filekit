@@ -374,6 +374,7 @@ let icons: [(String, Accent, Draw)] = [
     stroke(line([(140, 116), (380, 384)]), P, 26)
   }),
   ("optimize-images", .pink, { frame(104, 112); badge(.bolt) }),
+  ("media-toolkit", .pink, { frame(104, 112); badge(.play) }),
 
   // Documents
   ("pdf-toolkit", .red, {

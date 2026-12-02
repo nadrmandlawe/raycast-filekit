@@ -11,7 +11,7 @@ import { extensionOf } from "../../lib/filesystem/names";
 import { fingerprint } from "../../lib/filesystem/stat";
 import { mergePdfs, type Passwords, pdfInfo, type PdfInfo, setPdfMetadata } from "../../lib/pdf/kit";
 import type { Preferences } from "../../lib/prefs";
-import { runPdfTask } from "../../lib/actions/pdf-flows";
+import { runProcessTask } from "../../lib/actions/process-flows";
 import {
   CompareTextView,
   CompressForm,
@@ -124,7 +124,7 @@ export function PdfToolkit({ paths, prefs }: { paths: string[]; prefs: Preferenc
       subtitle: `${pdfs.length} documents, ${totalPages} pages`,
       icon: Icon.Layers,
       section: "Page Operations",
-      run: () => runPdfTask("Merge PDFs", prefs, (ctx) => mergePdfs(pdfs, ctx), passwords),
+      run: () => runProcessTask("Merge PDFs", prefs, (ctx) => mergePdfs(pdfs, ctx), passwords),
     });
   }
   if (one) {

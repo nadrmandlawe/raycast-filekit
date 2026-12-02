@@ -120,6 +120,8 @@ declare namespace Preferences {
   export type PdfToolkit = ExtensionPreferences & {}
   /** Preferences accessible in the `recognize-text` command */
   export type RecognizeText = ExtensionPreferences & {}
+  /** Preferences accessible in the `media-toolkit` command */
+  export type MediaToolkit = ExtensionPreferences & {}
   /** Preferences accessible in the `manage-templates` command */
   export type ManageTemplates = ExtensionPreferences & {}
   /** Preferences accessible in the `create-project` command */
@@ -250,6 +252,8 @@ declare namespace Arguments {
   export type PdfToolkit = {}
   /** Arguments passed to the `recognize-text` command */
   export type RecognizeText = {}
+  /** Arguments passed to the `media-toolkit` command */
+  export type MediaToolkit = {}
   /** Arguments passed to the `manage-templates` command */
   export type ManageTemplates = {}
   /** Arguments passed to the `create-project` command */

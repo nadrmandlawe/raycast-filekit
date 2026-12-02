@@ -21,7 +21,8 @@ import type { OperationItem, OperationType } from "../operations/types";
 import { ensureFolder, executeMoves, planIntoFolder } from "../organize/execute";
 import { planOrganize } from "../organize/plan";
 import type { OrganizeRule } from "../organize/types";
-import { DEFAULT_RULES, planRenames, type RenameRules } from "../rename/plan";
+import { DEFAULT_RULES, planRenames, type RenameRules, usesMetadata } from "../rename/plan";
+import { readRenameMetadata } from "../media/rename-metadata";
 import { relocateAll } from "../rename/relocate";
 import { mapLimit } from "../scan/limit";
 import type { ScanEntry } from "../scan/walk";
@@ -267,7 +268,9 @@ async function execStep(
       const infos = await Promise.all(
         targets.map(async (p) => ({ path: p, isDirectory: (await lstat(p)).isDirectory() })),
       );
-      const plan = planRenames(infos, expandRules(step.rules, inputs, now), { listing, now });
+      const rules = expandRules(step.rules, inputs, now);
+      const metadata = usesMetadata(rules.template) ? await readRenameMetadata(targets) : undefined;
+      const plan = planRenames(infos, rules, { listing, now, metadata });
       const ready = plan.filter((p) => p.status === "ok");
       const result = await relocateAll(ready.map((p) => ({ from: p.from, to: p.to })));
       const moved = new Map(result.done.map((r) => [r.from, r.to]));

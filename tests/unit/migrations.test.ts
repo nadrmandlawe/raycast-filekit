@@ -11,6 +11,7 @@ import { typeUsageSpec } from "../../src/lib/templates/usage";
 import { runsSpec } from "../../src/lib/workflows/history";
 import { workflowsSpec } from "../../src/lib/workflows/engine";
 import { homeSpec } from "../../src/lib/home/state";
+import { mediaPresetsSpec } from "../../src/lib/media/presets";
 
 /** Every stored document, as each released version wrote it. Loading must never throw or lose valid data. */
 const FIXTURES: [string, VersionedSpec<unknown>, string, (v: unknown) => void][] = [
@@ -79,6 +80,12 @@ const FIXTURES: [string, VersionedSpec<unknown>, string, (v: unknown) => void][]
     homeSpec as VersionedSpec<unknown>,
     '{"version":1,"data":{"pinned":["cmd:new-file"],"recent":["action:copy-path"],"onboarded":true}}',
     (v) => expect(v).toEqual({ pinned: ["cmd:new-file"], recent: ["action:copy-path"], onboarded: true }),
+  ],
+  [
+    "media presets v2.2",
+    mediaPresetsSpec as VersionedSpec<unknown>,
+    '{"version":1,"data":[{"id":"preset-1","name":"Square","op":"image-ratio","params":{"rw":1,"rh":1}},{"id":"bad","name":"x","op":"image-ratio","params":{}},{"id":"preset-2","name":"Nope","op":"rm-rf","params":{}}]}',
+    (v) => expect(v).toEqual([{ id: "preset-1", name: "Square", op: "image-ratio", params: { rw: 1, rh: 1 } }]),
   ],
   [
     "recent tags v1.8",
