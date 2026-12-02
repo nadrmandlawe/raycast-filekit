@@ -1,5 +1,25 @@
 # FileKit Changelog
 
+## [v1.9.0] - {PR_MERGE_DATE}
+
+### Added
+
+- Diagnostics: Save Report to Downloads, and Run Again now also refreshes the cached tool detection
+- Documentation: a generated command reference (`docs/commands.md`), keyboard shortcut conventions (`docs/shortcuts.md`), performance targets and results (`docs/performance.md`) and a store release checklist with screenshot plan and command visibility advice (`docs/store.md`)
+
+### Changed
+
+- Converter tool detection is cached for a day instead of running on every Convert
+- File names with a dotted part that contains a space ("a.txt link", "v1.0 final") are no longer treated as having an extension
+
+### Quality
+
+- Safety audit test: any raw filesystem write outside the reviewed modules, any `writeFile` without exclusive creation, any shell execution or direct subprocess call fails the build
+- Stored-data fixtures from every release (v1.0 to v1.8) are loaded in tests, including damaged and future-version data
+- Coverage is measured in CI, with at least 90% of lines in the filesystem, operation, rename, archive, organize, scan and workflow engines (currently 91.8%)
+- `npm run measure:startup` loads every built command and fails above 500 ms (slowest is about 0.1 s)
+- 0 known vulnerabilities in dependencies (`npm audit`)
+
 ## [v1.8.0] - {PR_MERGE_DATE}
 
 ### Added

@@ -21,8 +21,8 @@ This roadmap is the product-level source of truth. Each release also gets its ow
 | v1.6.0  | Developer Toolkit        | Completed |
 | v1.7.0  | Advanced Automation      | Completed |
 | v1.8.0  | Native macOS Integration | Completed |
-| v1.9.0  | Product Maturity         | Next      |
-| v2.0.0  | FileKit Next Generation  | Planned   |
+| v1.9.0  | Product Maturity         | Completed |
+| v2.0.0  | FileKit Next Generation  | Next      |
 
 ### Delivered ahead of schedule
 
@@ -139,7 +139,7 @@ Requirements: declarative definitions, schema validation, deterministic executio
 
 Command startup, storage and memory optimization, large-filesystem performance, a full safety audit, a complete regression suite, consistent error handling, unified shortcuts, first-run onboarding, command visibility guidance, settings migration audit, dependency audit, enhanced diagnostics with export, accessibility review, complete documentation, store screenshots, localization readiness.
 
-Targets (to be measured, not yet measured): lightweight command startup ≤ 500 ms, core logic coverage ≥ 90%, 0 silent overwrites, 0 mandatory external tools.
+Targets, now measured (see docs/performance.md): command startup ≤ 500 ms (about 0.1 s), core logic coverage ≥ 90% (91.8%), 0 silent overwrites (enforced by a test), 0 mandatory external tools.
 
 ## v2.0.0 — FileKit Next Generation
 

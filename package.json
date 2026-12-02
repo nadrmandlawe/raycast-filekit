@@ -749,6 +749,7 @@
     "@types/papaparse": "5.5.2",
     "@types/react": "19.3.3",
     "@types/turndown": "5.0.6",
+    "@vitest/coverage-v8": "5.1.1",
     "eslint": "10.15.0",
     "prettier": "3.10.1",
     "typescript": "6.0.3",
@@ -766,6 +767,8 @@
     "publish": "npx @raycast/api@latest publish",
     "typecheck": "tsc --noEmit",
     "icons": "swift scripts/render-icons.swift assets",
-    "typecheck:tests": "tsc --noEmit -p tsconfig.test.json"
+    "typecheck:tests": "tsc --noEmit -p tsconfig.test.json",
+    "test:coverage": "vitest run --coverage",
+    "measure:startup": "node scripts/measure-startup.cjs"
   }
 }

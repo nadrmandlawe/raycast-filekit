@@ -10,5 +10,12 @@ export default defineConfig({
   test: {
     include: ["tests/**/*.test.ts"],
     environment: "node",
+    coverage: {
+      provider: "v8",
+      // The filesystem and operation engines carry FileKit's safety guarantees; keep them well tested.
+      include: ["src/lib/{filesystem,operations,rename,archive,organize,scan,workflows}/**"],
+      reporter: ["text-summary"],
+      thresholds: { lines: 90, functions: 85 },
+    },
   },
 });

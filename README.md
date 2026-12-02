@@ -144,7 +144,8 @@ Every command has its own icon, drawn for dark mode first with a matching light 
 ```sh
 npm install
 npm run dev          # load into Raycast
-npm run format:check && npm run lint && npm run typecheck && npm test && npm run build
+npm run format:check && npm run lint && npm run typecheck && npm run typecheck:tests && npm run test:coverage && npm run build
+npm run measure:startup   # after a build
 ```
 
-Tests use Vitest against real temporary folders and the real macOS tools, so run them on a Mac. See [docs/architecture.md](docs/architecture.md) and [docs/roadmap.md](docs/roadmap.md).
+Tests use Vitest against real temporary folders and the real macOS tools, so run them on a Mac. See [docs/commands.md](docs/commands.md), [docs/shortcuts.md](docs/shortcuts.md), [docs/architecture.md](docs/architecture.md), [docs/performance.md](docs/performance.md), [docs/store.md](docs/store.md) and [ROADMAP.md](ROADMAP.md).

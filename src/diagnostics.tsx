@@ -8,15 +8,22 @@ import {
   LocalStorage,
   open,
   openExtensionPreferences,
+  showHUD,
+  showInFinder,
+  trash,
 } from "@raycast/api";
 import { usePromise } from "@raycast/utils";
-import { release } from "node:os";
+import { homedir, release } from "node:os";
 import { useMemo } from "react";
 import { describeError } from "./lib/errors";
 import { AUTOMATION_SETTINGS_URL, assertWritableFolder, isPermissionError } from "./lib/finder/context";
 import { queryFrontFinderWindow } from "./lib/finder/target";
 import { getPrefs, type Preferences } from "./lib/prefs";
 import { which } from "./lib/shell/which";
+import { clearCapabilitiesCache } from "./lib/actions/convert-flows";
+import { createFile } from "./lib/filesystem/create";
+import { showFailure } from "./lib/feedback";
+import { join } from "node:path";
 import {
   describeResolved,
   type ResolvedApp,
@@ -185,6 +192,20 @@ function report(checks: Check[]): string {
   ].join("\n");
 }
 
+async function saveReport(text: string) {
+  try {
+    const date = new Date().toISOString().slice(0, 10);
+    const r = await createFile(
+      { dir: join(homedir(), "Downloads"), name: `FileKit Diagnostics ${date}.txt`, content: text },
+      { policy: "keep-both", trash: (p) => trash(p) },
+    );
+    await showInFinder(r.path);
+    await showHUD("Saved the diagnostics report to Downloads");
+  } catch (e) {
+    await showFailure(e);
+  }
+}
+
 export default function Command() {
   const prefs = useMemo(getPrefs, []);
   const { data, isLoading, revalidate } = usePromise(runChecks, [prefs]);
@@ -198,8 +219,9 @@ export default function Command() {
         title="Run Again"
         icon={Icon.ArrowClockwise}
         shortcut={Keyboard.Shortcut.Common.Refresh}
-        onAction={revalidate}
+        onAction={() => clearCapabilitiesCache().then(revalidate)}
       />
+      <Action title="Save Report to Downloads" icon={Icon.SaveDocument} onAction={() => saveReport(report(checks))} />
       <Action title="Choose Default Apps…" icon={Icon.AppWindowGrid3x3} onAction={openExtensionPreferences} />
       <Action title="Open Automation Settings" icon={Icon.Gear} onAction={() => open(AUTOMATION_SETTINGS_URL)} />
     </ActionPanel>

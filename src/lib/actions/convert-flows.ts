@@ -1,4 +1,4 @@
-import { showHUD, showToast, Toast } from "@raycast/api";
+import { LocalStorage, showHUD, showToast, Toast } from "@raycast/api";
 import { basename } from "node:path";
 import { conflictHandlers } from "../create-flow";
 import { probeCapabilities } from "../convert/capabilities";
@@ -12,10 +12,51 @@ import { plural, recordOperation } from "./flows";
 
 let cached: Promise<Capabilities> | undefined;
 
-/** Tool detection, done once per command run. */
+const CACHE_KEY = "capabilities-cache";
+const CACHE_TTL = 24 * 60 * 60 * 1000;
+
+interface StoredCaps {
+  at: number;
+  paths: string;
+  sipsRead: string[];
+  sipsWrite: string[];
+  tools: Capabilities["tools"];
+}
+
+async function cachedProbe(paths: string[]): Promise<Capabilities> {
+  const key = paths.join(":");
+  try {
+    const raw = await LocalStorage.getItem<string>(CACHE_KEY);
+    if (raw) {
+      const c = JSON.parse(raw) as StoredCaps;
+      if (c.paths === key && Date.now() - c.at < CACHE_TTL && Array.isArray(c.sipsRead)) {
+        return { sipsRead: new Set(c.sipsRead), sipsWrite: new Set(c.sipsWrite), tools: c.tools };
+      }
+    }
+  } catch {
+    // a damaged cache is simply rebuilt
+  }
+  const caps = await probeCapabilities(paths);
+  const stored: StoredCaps = {
+    at: Date.now(),
+    paths: key,
+    sipsRead: [...caps.sipsRead],
+    sipsWrite: [...caps.sipsWrite],
+    tools: caps.tools,
+  };
+  await LocalStorage.setItem(CACHE_KEY, JSON.stringify(stored)).catch(() => undefined);
+  return caps;
+}
+
+/** Tool detection, cached for a day (Diagnostics → Run Again refreshes it). */
 export function capabilities(prefs: Preferences): Promise<Capabilities> {
-  cached ??= probeCapabilities(prefs.executablePaths);
+  cached ??= cachedProbe(prefs.executablePaths);
   return cached;
+}
+
+export async function clearCapabilitiesCache(): Promise<void> {
+  cached = undefined;
+  await LocalStorage.removeItem(CACHE_KEY);
 }
 
 export async function availableConversions(paths: string[], prefs: Preferences): Promise<Conversion[]> {
