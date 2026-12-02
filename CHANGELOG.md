@@ -1,5 +1,23 @@
 # FileKit Changelog
 
+## [v1.8.0] - {PR_MERGE_DATE}
+
+### Added
+
+- Manage Tags: add, remove and find Finder tags on the selection, with recent tags and Undo
+- Search Files: Spotlight search by name, `tag:`, `kind:`, `ext:`, `in:`, `days:` and `contents:yes`, with Quick Look and File Actions on any result
+- Finder Windows: bring a window to the front, close it, or move or copy the selection into it
+- Go to Folder: point Finder at a favorite, suggested, recent or typed folder
+- Drives: mounted volumes with free space, open, analyze and eject
+- Quick Look Selection and Change File Dates (created and modified, with Undo)
+- File Actions: Tags, Change Dates, Finder Comment, Make Alias, Make Symbolic Link, Reveal for AirDrop, Quick Look
+- File Info shows tags, comment, owner and group, ACL entries and extended attributes
+
+### Notes
+
+- macOS has no scriptable AirDrop send, so Reveal for AirDrop opens the AirDrop window with the items revealed for dragging.
+- Finder comments and aliases use Finder automation; tags and dates use Foundation directly.
+
 ## [v1.7.0] - {PR_MERGE_DATE}
 
 ### Added

@@ -449,7 +449,8 @@
       "title": "Manage Tags",
       "description": "Add, remove and find Finder tags on the selection, with Undo",
       "mode": "view",
-      "subtitle": "File Kit"
+      "subtitle": "File Kit",
+      "icon": "manage-tags.png"
     },
     {
       "name": "search-files",
@@ -464,42 +465,48 @@
           "required": false
         }
       ],
-      "subtitle": "File Kit"
+      "subtitle": "File Kit",
+      "icon": "search-files.png"
     },
     {
       "name": "finder-windows",
       "title": "Finder Windows",
       "description": "Switch between, close, or move the selection into open Finder windows",
       "mode": "view",
-      "subtitle": "File Kit"
+      "subtitle": "File Kit",
+      "icon": "finder-windows.png"
     },
     {
       "name": "go-to-folder",
       "title": "Go to Folder",
       "description": "Point Finder at a favorite, recent or typed folder",
       "mode": "view",
-      "subtitle": "File Kit"
+      "subtitle": "File Kit",
+      "icon": "go-to-folder.png"
     },
     {
       "name": "drives",
       "title": "Drives",
       "description": "Mounted drives with free space; open, analyze or eject",
       "mode": "view",
-      "subtitle": "File Kit"
+      "subtitle": "File Kit",
+      "icon": "drives.png"
     },
     {
       "name": "quick-look",
       "title": "Quick Look Selection",
       "description": "Preview the selected Finder items with Quick Look",
       "mode": "no-view",
-      "subtitle": "File Kit"
+      "subtitle": "File Kit",
+      "icon": "quick-look.png"
     },
     {
       "name": "change-dates",
       "title": "Change File Dates",
       "description": "Set the created or modified date of the selection, with Undo",
       "mode": "view",
-      "subtitle": "File Kit"
+      "subtitle": "File Kit",
+      "icon": "change-dates.png"
     }
   ],
   "preferences": [

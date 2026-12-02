@@ -20,8 +20,8 @@ This roadmap is the product-level source of truth. Each release also gets its ow
 | v1.5.0  | Smart File Organization  | Completed |
 | v1.6.0  | Developer Toolkit        | Completed |
 | v1.7.0  | Advanced Automation      | Completed |
-| v1.8.0  | Native macOS Integration | Next      |
-| v1.9.0  | Product Maturity         | Planned   |
+| v1.8.0  | Native macOS Integration | Completed |
+| v1.9.0  | Product Maturity         | Next      |
 | v2.0.0  | FileKit Next Generation  | Planned   |
 
 ### Delivered ahead of schedule

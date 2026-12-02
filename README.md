@@ -67,6 +67,18 @@ Folder commands work on the selected folder, or the front Finder window's folder
 | Project Inspector      | Languages, lines of code, dependencies, `.env` inspection and project snapshots.                        |
 | Checksum Manifest      | Create or verify `SHA256SUMS`.                                                                          |
 
+### macOS
+
+| Command              | What it does                                                                     |
+| -------------------- | -------------------------------------------------------------------------------- |
+| Manage Tags          | Add, remove and find Finder tags; Undo restores the previous tags.               |
+| Search Files         | Spotlight search: `tag:Red kind:pdf ext:key in:~/Documents days:7 contents:yes`. |
+| Finder Windows       | Switch, close, or move and copy the selection into any open Finder window.       |
+| Go to Folder         | Point Finder at a favorite, suggested, recent or typed folder.                   |
+| Drives               | Mounted drives with free space; open, analyze or eject.                          |
+| Quick Look Selection | Preview the selection.                                                           |
+| Change File Dates    | Set created and modified dates, with Undo.                                       |
+
 ### Manage
 
 | Command                     | What it does                                                                     |

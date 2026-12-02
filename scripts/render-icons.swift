@@ -580,6 +580,43 @@ let icons: [(String, Accent, Draw)] = [
       stroke(line([(240, y + 2), (360, y + 2)]), P.withAlphaComponent(0.55), 20)
     }
   }),
+  // Native macOS (v1.8)
+  ("manage-tags", .orange, {
+    let tag = rounded([(120, 196), (196, 120), (392, 120), (392, 392), (196, 392), (120, 316)], 30)
+    shape(tag)
+    fill(circle(190, 256, 28), P)
+  }),
+  ("search-files", .blue, {
+    shape(circle(226, 226, 112))
+    stroke(line([(310, 310), (396, 396)]), P, 40)
+  }),
+  ("finder-windows", .blue, {
+    shape(rect(176, 104, 232, 180, 30))
+    fill(rect(104, 196, 232, 196, 30), T)
+    window(104, 196, 232, 196)
+  }),
+  ("go-to-folder", .blue, { folder(110, 120); badge(.arrowUpRight) }),
+  ("drives", .graphite, {
+    shape(rect(96, 168, 320, 176, 40))
+    stroke(line([(140, 292), (300, 292)]), P.withAlphaComponent(0.55), 18)
+    fill(circle(364, 292, 18), P)
+  }),
+  ("quick-look", .graphite, {
+    let eye = NSBezierPath()
+    eye.move(to: NSPoint(x: 96, y: 256))
+    eye.curve(to: NSPoint(x: 416, y: 256), controlPoint1: NSPoint(x: 176, y: 136), controlPoint2: NSPoint(x: 336, y: 136))
+    eye.curve(to: NSPoint(x: 96, y: 256), controlPoint1: NSPoint(x: 336, y: 376), controlPoint2: NSPoint(x: 176, y: 376))
+    shape(eye)
+    fill(circle(256, 256, 56), P)
+    fill(circle(276, 236, 16), T)
+  }),
+  ("change-dates", .pink, {
+    shape(rect(108, 132, 296, 264, 40))
+    fill(rect(108, 132, 296, 72, 40), P)
+    fill(rect(108, 180, 296, 24, 0), P)
+    for x in [180.0, 332.0] { stroke(line([(CGFloat(x), 104), (CGFloat(x), 152)]), P, 24) }
+    text("31", 256, 300, 110, .heavy)
+  }),
 ]
 
 // MARK: Rendering
