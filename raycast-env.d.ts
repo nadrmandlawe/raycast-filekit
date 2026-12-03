@@ -47,7 +47,19 @@ type ExtensionPreferences = {
   /** Extract Size Limit (GB) - Archives that would expand beyond this are refused */
   "maxExtractGB": string,
   /** Image Quality - 1–100, used for JPEG, HEIC, AVIF, WebP and Optimize */
-  "imageQuality": string
+  "imageQuality": string,
+  /** Intelligence - What powers Ask FileKit, Smart Rename, Suggest Folders and Summarize. Built-in rules work offline and need nothing else. */
+  "aiProvider": "rules" | "raycast" | "ollama" | "openai",
+  /**  - Off: online providers (Raycast AI, OpenAI-compatible services) only see file names and basic details. Ollama on this Mac may always read contents. */
+  "aiSendContents": boolean,
+  /** Ollama Model - For example llama3.2 or qwen2.5. Ollama must be running on this Mac. */
+  "ollamaModel": string,
+  /** OpenAI-Compatible URL - Base URL of an OpenAI-compatible API, such as https://api.openai.com/v1 or a local server. */
+  "aiBaseUrl": string,
+  /** OpenAI-Compatible Model - Model name for that service. */
+  "aiModel": string,
+  /** OpenAI-Compatible API Key - Raycast keeps it in your Keychain. Leave it empty for local servers that need no key. */
+  "aiApiKey"?: string
 }
 
 /** Preferences accessible in all the extension's commands */
@@ -124,6 +136,8 @@ declare namespace Preferences {
   export type MediaToolkit = ExtensionPreferences & {}
   /** Preferences accessible in the `security-privacy` command */
   export type SecurityPrivacy = ExtensionPreferences & {}
+  /** Preferences accessible in the `ask-filekit` command */
+  export type AskFilekit = ExtensionPreferences & {}
   /** Preferences accessible in the `manage-templates` command */
   export type ManageTemplates = ExtensionPreferences & {}
   /** Preferences accessible in the `create-project` command */
@@ -260,6 +274,8 @@ declare namespace Arguments {
   export type MediaToolkit = {}
   /** Arguments passed to the `security-privacy` command */
   export type SecurityPrivacy = {}
+  /** Arguments passed to the `ask-filekit` command */
+  export type AskFilekit = {}
   /** Arguments passed to the `manage-templates` command */
   export type ManageTemplates = {}
   /** Arguments passed to the `create-project` command */

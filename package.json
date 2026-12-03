@@ -388,6 +388,21 @@
       ]
     },
     {
+      "name": "ask-filekit",
+      "title": "Ask FileKit",
+      "subtitle": "FileKit",
+      "description": "Describe what to do with your files in plain words and get a plan made of FileKit's own safe steps to preview, run or save as a workflow. Works offline with built-in rules, or with Raycast AI, Ollama or an OpenAI-compatible service.",
+      "mode": "view",
+      "disabledByDefault": true,
+      "icon": "ask-filekit.png",
+      "keywords": [
+        "ai",
+        "natural language",
+        "plan",
+        "assistant"
+      ]
+    },
+    {
       "name": "manage-templates",
       "title": "Manage File Templates",
       "description": "Create your own file types and starter content for New File",
@@ -868,6 +883,72 @@
       "type": "textfield",
       "required": false,
       "default": "80"
+    },
+    {
+      "name": "aiProvider",
+      "type": "dropdown",
+      "required": false,
+      "title": "Intelligence",
+      "description": "What powers Ask FileKit, Smart Rename, Suggest Folders and Summarize. Built-in rules work offline and need nothing else.",
+      "default": "rules",
+      "data": [
+        {
+          "title": "Built-in rules (offline, no AI)",
+          "value": "rules"
+        },
+        {
+          "title": "Raycast AI",
+          "value": "raycast"
+        },
+        {
+          "title": "Ollama (runs on this Mac)",
+          "value": "ollama"
+        },
+        {
+          "title": "OpenAI-compatible service",
+          "value": "openai"
+        }
+      ]
+    },
+    {
+      "name": "aiSendContents",
+      "type": "checkbox",
+      "required": false,
+      "title": "",
+      "label": "Allow sending file contents to online AI",
+      "description": "Off: online providers (Raycast AI, OpenAI-compatible services) only see file names and basic details. Ollama on this Mac may always read contents.",
+      "default": false
+    },
+    {
+      "name": "ollamaModel",
+      "type": "textfield",
+      "required": false,
+      "title": "Ollama Model",
+      "description": "For example llama3.2 or qwen2.5. Ollama must be running on this Mac.",
+      "default": "llama3.2"
+    },
+    {
+      "name": "aiBaseUrl",
+      "type": "textfield",
+      "required": false,
+      "title": "OpenAI-Compatible URL",
+      "description": "Base URL of an OpenAI-compatible API, such as https://api.openai.com/v1 or a local server.",
+      "default": "https://api.openai.com/v1"
+    },
+    {
+      "name": "aiModel",
+      "type": "textfield",
+      "required": false,
+      "title": "OpenAI-Compatible Model",
+      "description": "Model name for that service.",
+      "default": "gpt-4o-mini"
+    },
+    {
+      "name": "aiApiKey",
+      "type": "password",
+      "required": false,
+      "title": "OpenAI-Compatible API Key",
+      "description": "Raycast keeps it in your Keychain. Leave it empty for local servers that need no key."
     }
   ],
   "dependencies": {

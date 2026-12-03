@@ -16,7 +16,7 @@ To keep Raycast's search tidy, only the main commands are on at first: FileKit (
 
 ### Turn on more commands
 
-Any of the 62 commands can have its own entry in root search and its own hotkey: open Raycast Settings → Extensions → FileKit and tick the commands you want. [docs/commands.md](docs/commands.md) lists them all.
+Any of the 63 commands can have its own entry in root search and its own hotkey: open Raycast Settings → Extensions → FileKit and tick the commands you want. [docs/commands.md](docs/commands.md) lists them all.
 
 ## Commands
 
@@ -85,6 +85,23 @@ Batch Rename and workflow renames can use the file's own metadata: `{taken}` (da
 - Nothing is overwritten or deleted: replaced and removed items move into `.FileKit Versions` inside that folder, and Undo reverses a whole sync. Copies keep their dates, so running a sync again after an interruption only does what's left.
 - Ignore patterns work like `.gitignore`. Exclude single items, or compare two text files side by side, from the preview.
 - Save **profiles** for backups and run them again, **Verify by Contents**, or **Restore from Destination**. External drives and servers work once they're connected; dates are compared with a 2-second tolerance so FAT and SMB volumes don't show false changes.
+
+### Intelligence (optional AI)
+
+**Ask FileKit** turns a request like "move PDFs older than 30 days to Archive, optimize images larger than 5 MB and show me duplicates" into a plan made of FileKit's own steps: move, copy, convert, rename, zip, Review folder, checksums. You see the plan, can preview every change (dry run), run it, undo it, or save it as a workflow. A plan can never delete files or run commands, and it only works inside your home folder and connected drives.
+
+File Actions adds **Smart Rename** (names from titles, headings, dates and text in images), **Suggest Folders** (sort files into Finance, Travel, Screenshots and so on, undoable) and **Summarize** (key points, dates and amounts).
+
+Choose what powers them under **Intelligence** in FileKit's preferences:
+
+| Option                         | Where it runs                        | What it sees                               |
+| ------------------------------ | ------------------------------------ | ------------------------------------------ |
+| Built-in rules (default)       | On your Mac, offline                 | Everything stays local                     |
+| Ollama                         | On your Mac                          | File names and contents, locally           |
+| Raycast AI (needs Raycast Pro) | Online                               | File names only, unless you allow contents |
+| OpenAI-compatible service      | Online, or local for a localhost URL | File names only, unless you allow contents |
+
+The first time anything would leave your Mac, FileKit says exactly what will be sent and asks.
 
 ### Security and privacy
 

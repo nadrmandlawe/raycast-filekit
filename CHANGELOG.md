@@ -1,5 +1,18 @@
 # FileKit Changelog
 
+## [v2.6.0] - {PR_MERGE_DATE}
+
+### Added
+
+- **Ask FileKit**: describe what to do in plain words and get a plan built from FileKit's own steps (move, copy, convert, rename, zip, Review folder, checksums, plus Find Duplicates and Analyze Folder). Preview every change, run it, undo it, or save it as a workflow
+- **Smart Rename**, **Suggest Folders** and **Summarize** in File Actions
+- **Intelligence** preference: built-in rules (default, offline), Ollama on this Mac, Raycast AI, or any OpenAI-compatible service
+
+### Safety and privacy
+
+- AI only proposes. Every plan is validated: unknown steps, deleting, commands and folders outside your home and connected drives are refused, and nothing runs before you confirm
+- Online providers see file names only unless you allow file contents in preferences, and FileKit asks before the first request leaves your Mac
+
 ## [v2.5.0] - {PR_MERGE_DATE}
 
 ### Added

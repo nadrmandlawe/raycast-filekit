@@ -376,6 +376,25 @@ let icons: [(String, Accent, Draw)] = [
   ("optimize-images", .pink, { frame(104, 112); badge(.bolt) }),
   ("media-toolkit", .pink, { frame(104, 112); badge(.play) }),
 
+  // Intelligence
+  ("ask-filekit", .purple, {
+    // speech bubble with a sparkle
+    let b = rounded([(104, 120), (408, 120), (408, 338), (236, 338), (160, 400), (172, 338), (104, 338)], 40)
+    shape(b)
+    func star(_ cx: CGFloat, _ cy: CGFloat, _ r: CGFloat) {
+      let s = NSBezierPath()
+      s.move(to: NSPoint(x: cx, y: cy - r))
+      s.curve(to: NSPoint(x: cx + r, y: cy), controlPoint1: NSPoint(x: cx + r * 0.15, y: cy - r * 0.15), controlPoint2: NSPoint(x: cx + r * 0.15, y: cy - r * 0.15))
+      s.curve(to: NSPoint(x: cx, y: cy + r), controlPoint1: NSPoint(x: cx + r * 0.15, y: cy + r * 0.15), controlPoint2: NSPoint(x: cx + r * 0.15, y: cy + r * 0.15))
+      s.curve(to: NSPoint(x: cx - r, y: cy), controlPoint1: NSPoint(x: cx - r * 0.15, y: cy + r * 0.15), controlPoint2: NSPoint(x: cx - r * 0.15, y: cy + r * 0.15))
+      s.curve(to: NSPoint(x: cx, y: cy - r), controlPoint1: NSPoint(x: cx - r * 0.15, y: cy - r * 0.15), controlPoint2: NSPoint(x: cx - r * 0.15, y: cy - r * 0.15))
+      s.close()
+      fill(s, P)
+    }
+    star(232, 228, 66)
+    star(318, 186, 32)
+  }),
+
   // Sync
   ("compare-sync", .teal, {
     folder(84, 176, 152, 128)
