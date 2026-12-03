@@ -104,14 +104,19 @@ async function applyImport(text: string, requested: ImportMode): Promise<boolean
 function ImportForm() {
   const { pop } = useNavigation();
   async function submit(values: { file: string[]; mode: ImportMode }) {
-    const path = values.file[0];
-    if (!path) return;
-    try {
-      if ((await stat(path)).size > BUNDLE_LIMIT_BYTES) throw new Error("The file is larger than 10 MB");
-      if (await applyImport(await readFile(path, "utf8"), values.mode)) pop();
-    } catch (error) {
-      await showFailure(error, "Couldn't import");
+    if (values.file.length === 0) return;
+    let imported = 0;
+    for (const path of values.file) {
+      try {
+        if ((await stat(path)).size > BUNDLE_LIMIT_BYTES) throw new Error("The file is larger than 10 MB");
+        // Several files (shared collections) always merge, so later files can't wipe earlier ones.
+        if (await applyImport(await readFile(path, "utf8"), values.file.length > 1 ? "merge" : values.mode))
+          imported += 1;
+      } catch (error) {
+        await showFailure(error, `Couldn't import ${path.split("/").pop()}`);
+      }
     }
+    if (imported > 0) pop();
   }
   return (
     <Form
@@ -122,12 +127,12 @@ function ImportForm() {
         </ActionPanel>
       }
     >
-      <Form.FilePicker id="file" title="File" allowMultipleSelection={false} canChooseDirectories={false} />
+      <Form.FilePicker id="file" title="Files" allowMultipleSelection canChooseDirectories={false} />
       <Form.Dropdown id="mode" title="Mode" defaultValue="merge">
         <Form.Dropdown.Item value="merge" title="Merge with my settings" />
-        <Form.Dropdown.Item value="replace" title="Replace my settings" />
+        <Form.Dropdown.Item value="replace" title="Replace my settings (one file only)" />
       </Form.Dropdown>
-      <Form.Description text="Shared workflows and templates always merge. Raycast preferences (folders, apps, conflict policy) aren't part of these files; set them in Raycast Settings → Extensions → FileKit." />
+      <Form.Description text="Pick one or more files: settings, a backup, or shared workflows and templates. Several files always merge. Raycast preferences (folders, apps, conflict policy) aren't part of these files; set them in Raycast Settings → Extensions → FileKit." />
     </Form>
   );
 }

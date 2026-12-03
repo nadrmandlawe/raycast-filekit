@@ -1,5 +1,23 @@
 # FileKit Changelog
 
+## [v2.7.0] - {PR_MERGE_DATE}
+
+### Added
+
+- **Automations**: run a workflow on new files in a folder, or on a schedule. A background command checks every 10 minutes (polling, not a live watcher), waits for downloads to finish, refuses Trash steps unless approved, and records every run in Workflow History with Roll Back
+- **Raycast AI tools**: inspect a folder, search files, compare folders, preview organizing and batch renames (read-only), list and check workflows, and run a workflow after you confirm
+- **Deep links with inputs and files**: Run Workflow accepts input values and file paths from links, Quicklinks and Shortcuts; Copy Deeplink with Inputs
+- **Export as Script**: a .command file that runs a workflow on the files you pass it
+- Workflow reports as JSON; importing several shared files at once
+
+### Fixed
+
+- Plans saved from Ask FileKit were dropped when workflows were reloaded
+
+### Notes
+
+- An MCP server for coding agents is designed (docs/mcp.md) but planned for FileKit 3.0
+
 ## [v2.6.0] - {PR_MERGE_DATE}
 
 ### Added

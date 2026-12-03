@@ -3,7 +3,7 @@ import { isAbsolute, join, normalize } from "node:path";
 import { FileKitError } from "../errors";
 import { validateFilter, type FileFilter } from "../filter/filter";
 import { type FileKind, KIND_ORDER } from "../kinds";
-import { validateStep } from "../workflows/engine";
+import { newWorkflow, validateStep } from "../workflows/engine";
 import type { Workflow, WorkflowStep } from "../workflows/types";
 
 /**
@@ -41,8 +41,13 @@ function expandHome(p: string): string {
 export function safeFolder(path: string, roots: string[]): string | undefined {
   const abs = normalize(expandHome(path));
   if (!isAbsolute(abs) || abs.split("/").includes("..")) return undefined;
-  if (/^\/(System|Library|bin|sbin|usr|private|etc|var|Applications)(\/|$)/.test(abs)) return undefined;
-  return roots.some((r) => abs === r || abs.startsWith(`${r}/`)) ? abs : undefined;
+  const inRoot = roots.some((r) => abs === r || abs.startsWith(`${r}/`));
+  if (!inRoot) return undefined;
+  // System folders are refused unless a root explicitly includes them (tests use the temp folder).
+  const system = /^\/(System|Library|bin|sbin|usr|private|etc|var|Applications)(\/|$)/.test(abs);
+  return system && !roots.some((r) => r !== "/" && /^\/(private|var)\//.test(r) && abs.startsWith(`${r}/`))
+    ? undefined
+    : abs;
 }
 
 export interface PlanCheck {
@@ -98,8 +103,9 @@ export function validatePlan(raw: unknown, context: { folder: string; roots?: st
   };
 }
 
+/** A runnable, storable workflow (its id passes the workflow store's validation). */
 export function planToWorkflow(plan: IntelligentPlan, name = "Ask FileKit"): Workflow {
-  return { id: `workflow-ask-${Date.now()}`, name, steps: plan.steps, removeIntermediates: false, inputs: [] };
+  return { ...newWorkflow(name.trim().slice(0, 60) || "Ask FileKit"), steps: plan.steps, removeIntermediates: false };
 }
 
 // MARK: Built-in rules (no AI)

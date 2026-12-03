@@ -26,6 +26,7 @@ import { SelectionGate } from "./SelectionGate";
 import { WorkflowEditor } from "./WorkflowEditor";
 import { RunHistoryView } from "./workflows/RunHistoryView";
 import { RunWorkflowView } from "./workflows/RunWorkflowView";
+import { AutomationForm, exportScript, linkWithInputs } from "./workflows/AutomationForm";
 
 function deeplink(w: Workflow): string {
   return createDeeplink({ command: "run-workflow", context: { workflowId: w.id } });
@@ -196,6 +197,16 @@ export function WorkflowList({ prefs, paths, manage }: { prefs: Preferences; pat
                   shortcut={{ modifiers: ["cmd", "shift"], key: "j" }}
                 />
                 <Action title="Export to Downloads" icon={Icon.Upload} onAction={() => exportToFile(w)} />
+                {w.inputs.length > 0 && (
+                  <Action.CopyToClipboard title="Copy Deeplink with Inputs" content={linkWithInputs(w)} />
+                )}
+                <Action title="Export as Script" icon={Icon.Terminal} onAction={() => exportScript(w, prefs)} />
+                <Action.Push
+                  title="Automate…"
+                  icon={Icon.Clock}
+                  shortcut={{ modifiers: ["cmd", "shift"], key: "t" }}
+                  target={<AutomationForm workflow={w} />}
+                />
               </ActionPanel.Section>
               <ActionPanel.Section>
                 {global}

@@ -439,6 +439,15 @@
       "icon": "run-workflow.png"
     },
     {
+      "name": "run-automations",
+      "title": "Run FileKit Automations",
+      "subtitle": "FileKit",
+      "description": "Runs workflows you set to run on a schedule or on new files in a folder. Raycast runs it every 10 minutes in the background; keep it enabled for automations to work.",
+      "mode": "no-view",
+      "interval": "10m",
+      "icon": "run-workflow.png"
+    },
+    {
       "name": "import-export-settings",
       "title": "Import & Export Settings",
       "description": "Back up or move your templates, workflows and favorite folders",
@@ -986,5 +995,45 @@
     "typecheck:tests": "tsc --noEmit -p tsconfig.test.json",
     "test:coverage": "vitest run --coverage",
     "measure:startup": "node scripts/measure-startup.cjs"
+  },
+  "tools": [
+    {
+      "name": "inspect-directory",
+      "title": "Inspect Directory",
+      "description": "Size, file counts, kinds of files, biggest items and oldest files in a folder. Read-only."
+    },
+    {
+      "name": "search-files",
+      "title": "Search Files",
+      "description": "Find files in a folder by name, extension, kind, size, age and contents. Read-only."
+    },
+    {
+      "name": "compare-directories",
+      "title": "Compare Directories",
+      "description": "Compare two folders, such as a project and its backup: identical, new, changed and missing files. Read-only."
+    },
+    {
+      "name": "preview-organization",
+      "title": "Preview Organization",
+      "description": "Show where each file in a folder would go if organized by type, month, extension and similar rules. Read-only."
+    },
+    {
+      "name": "preview-batch-rename",
+      "title": "Preview Batch Rename",
+      "description": "Show the new names a batch rename would give files in a folder (find and replace, templates with dates, counters, photo and music details, case). Read-only."
+    },
+    {
+      "name": "validate-workflow",
+      "title": "List and Check Workflows",
+      "description": "List the user's FileKit workflows with their steps and check them for problems. Read-only."
+    },
+    {
+      "name": "run-workflow",
+      "title": "Run Workflow",
+      "description": "Run one of the user's FileKit workflows on the files in a folder, after the user confirms. Changes are undoable; workflows that use the Trash are refused."
+    }
+  ],
+  "ai": {
+    "instructions": "FileKit works on the user's files. Prefer the read-only tools to look before suggesting changes. Never claim files were changed unless run-workflow returned a result. Paths may use ~ for the home folder. For changes FileKit's commands do best (organizing, renaming, syncing, PDFs), suggest the matching FileKit command after showing a preview."
   }
 }

@@ -47,6 +47,7 @@ export const COMMAND_CATEGORY: Record<string, HomeCategory> = {
   "security-privacy": "Manage",
   "compare-sync": "Organize",
   "ask-filekit": "Automate",
+  "run-automations": "Automate",
   "compress-files": "Convert",
   "extract-archive": "Convert",
   "smart-organize": "Organize",

@@ -1,6 +1,6 @@
 # Commands
 
-FileKit has 63 commands. Every one can get its own hotkey or alias in Raycast Settings → Extensions → FileKit, and any you don't use can be disabled there.
+FileKit has 64 commands. Every one can get its own hotkey or alias in Raycast Settings → Extensions → FileKit, and any you don't use can be disabled there.
 
 | Command                     | Type    | What it does                                                                                                                                                                                                                             |
 | --------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -44,6 +44,7 @@ FileKit has 63 commands. Every one can get its own hotkey or alias in Raycast Se
 | Create Project              | Window  | Start a new project folder from a built-in or saved project template                                                                                                                                                                     |
 | Manage Workflows            | Window  | Build reusable chains of steps such as resize, rename, zip and move                                                                                                                                                                      |
 | Run Workflow                | Window  | Run a saved workflow on the selected Finder items                                                                                                                                                                                        |
+| Run FileKit Automations     | Instant | Runs workflows you set to run on a schedule or on new files in a folder. Raycast runs it every 10 minutes in the background; keep it enabled for automations to work.                                                                    |
 | Import & Export Settings    | Window  | Back up or move your templates, workflows and favorite folders                                                                                                                                                                           |
 | Open in Git Client          | Instant | Open the git project of the selection in Tower, Fork, GitHub Desktop or your chosen client                                                                                                                                               |
 | Smart Organize              | Window  | Preview and sort a folder by type, date or your own rules, with Undo                                                                                                                                                                     |

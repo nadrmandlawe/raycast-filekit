@@ -37,6 +37,11 @@ export function RunHistoryView({ prefs, workflowId }: { prefs: Preferences; work
                 target={<RunResultView run={r} outputs={[]} prefs={prefs} />}
               />
               <Action.CopyToClipboard title="Copy Report" content={runReport(r)} />
+              <Action.CopyToClipboard
+                title="Copy Report as JSON"
+                content={JSON.stringify(r, null, 2)}
+                shortcut={{ modifiers: ["cmd", "shift"], key: "j" }}
+              />
             </ActionPanel>
           }
         />

@@ -24,19 +24,23 @@ export async function executeWorkflow(
   workflow: Workflow,
   inputs: Record<string, string>,
   prefs: Preferences,
+  /** Background runs: no toast, and name clashes always keep both (nobody can be asked). */
+  options: { quiet?: boolean; trigger?: string } = {},
 ): Promise<{ result: WorkflowResult; run: WorkflowRun }> {
   const controller = new AbortController();
-  const toast = await showToast({
-    style: Toast.Style.Animated,
-    title: `${workflow.name}…`,
-    primaryAction: { title: "Cancel", onAction: () => controller.abort() },
-  });
+  const toast = options.quiet
+    ? undefined
+    : await showToast({
+        style: Toast.Style.Animated,
+        title: `${workflow.name}…`,
+        primaryAction: { title: "Cancel", onAction: () => controller.abort() },
+      });
   const journal = journalFor(prefs);
   const operationIds: string[] = [];
   const startedAt = Date.now();
   const result = await runWorkflow(paths, workflow, {
     caps: await capabilities(prefs),
-    handlers: conflictHandlers(prefs),
+    handlers: options.quiet ? { ...conflictHandlers(prefs), policy: "keep-both" } : conflictHandlers(prefs),
     quality: prefs.quality,
     signal: controller.signal,
     rules: await allRules(),
@@ -46,7 +50,7 @@ export async function executeWorkflow(
     copyText: (t) => Clipboard.copy(t),
     inputs,
     onStep: (i, step) => {
-      toast.message = `Step ${i + 1} of ${workflow.steps.length}: ${describeStep(step)}`;
+      if (toast) toast.message = `Step ${i + 1} of ${workflow.steps.length}: ${describeStep(step)}`;
     },
     onRecords: async (records: StepRecord[]) => {
       for (const r of records) {
@@ -60,7 +64,7 @@ export async function executeWorkflow(
       }
     },
   });
-  await toast.hide();
+  await toast?.hide();
   const run: WorkflowRun = {
     id: newRunId(),
     workflowId: workflow.id,
@@ -72,7 +76,7 @@ export async function executeWorkflow(
     outputCount: result.paths.length,
     steps: result.logs,
     operationIds,
-    notes: result.notes.slice(0, 50),
+    notes: [...(options.trigger ? [options.trigger] : []), ...result.notes].slice(0, 50),
   };
   await createRunStore(raycastStorage).update((runs) => [run, ...runs].slice(0, 50));
   return { result, run };

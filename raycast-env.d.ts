@@ -146,6 +146,8 @@ declare namespace Preferences {
   export type ManageWorkflows = ExtensionPreferences & {}
   /** Preferences accessible in the `run-workflow` command */
   export type RunWorkflow = ExtensionPreferences & {}
+  /** Preferences accessible in the `run-automations` command */
+  export type RunAutomations = ExtensionPreferences & {}
   /** Preferences accessible in the `import-export-settings` command */
   export type ImportExportSettings = ExtensionPreferences & {}
   /** Preferences accessible in the `open-in-git-client` command */
@@ -284,6 +286,8 @@ declare namespace Arguments {
   export type ManageWorkflows = {}
   /** Arguments passed to the `run-workflow` command */
   export type RunWorkflow = {}
+  /** Arguments passed to the `run-automations` command */
+  export type RunAutomations = {}
   /** Arguments passed to the `import-export-settings` command */
   export type ImportExportSettings = {}
   /** Arguments passed to the `open-in-git-client` command */

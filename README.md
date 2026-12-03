@@ -16,7 +16,7 @@ To keep Raycast's search tidy, only the main commands are on at first: FileKit (
 
 ### Turn on more commands
 
-Any of the 63 commands can have its own entry in root search and its own hotkey: open Raycast Settings → Extensions → FileKit and tick the commands you want. [docs/commands.md](docs/commands.md) lists them all.
+Any of the 64 commands can have its own entry in root search and its own hotkey: open Raycast Settings → Extensions → FileKit and tick the commands you want. [docs/commands.md](docs/commands.md) lists them all.
 
 ## Commands
 
@@ -85,6 +85,14 @@ Batch Rename and workflow renames can use the file's own metadata: `{taken}` (da
 - Nothing is overwritten or deleted: replaced and removed items move into `.FileKit Versions` inside that folder, and Undo reverses a whole sync. Copies keep their dates, so running a sync again after an interruption only does what's left.
 - Ignore patterns work like `.gitignore`. Exclude single items, or compare two text files side by side, from the preview.
 - Save **profiles** for backups and run them again, **Verify by Contents**, or **Restore from Destination**. External drives and servers work once they're connected; dates are compared with a 2-second tolerance so FAT and SMB volumes don't show false changes.
+
+### Automation and integrations
+
+- **Automate a workflow** (Manage Workflows → Automate…): run it on new files in a folder, or on a schedule. Raycast runs **Run FileKit Automations** in the background every 10 minutes, so new files are handled within about 10 minutes. This is polling, not a live folder watcher. Files still downloading wait for the next check, workflows with a Trash step only run automatically if you approve that, and every run is in Workflow History with Roll Back.
+- **Deep links and Quicklinks** can carry input values and files: `context={"workflowId": "…", "inputs": {…}, "paths": ["/…"]}`. **Copy Deeplink with Inputs** builds one for you; use it in Shortcuts with "Open URLs".
+- **Export as Script** saves a `.command` file that runs the workflow on the files you pass it, or on the Finder selection. Double-click it, or call it from Terminal, cron, Hazel or Shortcuts' "Run Shell Script".
+- **Raycast AI**: ask "@filekit what's taking space in Downloads?" or "@filekit which PDFs here are older than a year?". FileKit's tools inspect, search, compare and preview without changing anything; running a saved workflow always asks first.
+- **Reports**: Workflow History copies a run as Markdown or JSON. Import & Export takes several shared files at once.
 
 ### Intelligence (optional AI)
 

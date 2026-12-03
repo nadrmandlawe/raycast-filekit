@@ -35,6 +35,8 @@ describe("FileKit Home", () => {
       "operation-history",
       "convert-files",
       "pdf-toolkit",
+      // Background command; it has to be enabled for automations to run.
+      "run-automations",
       "smart-organize",
       "compare-sync",
       "search-files",

@@ -19,13 +19,18 @@ export function RunWorkflowView({
   paths,
   workflow,
   prefs,
+  initialInputs,
 }: {
   paths: string[];
   workflow: Workflow;
   prefs: Preferences;
+  /** From a deep link: skips the inputs form. */
+  initialInputs?: Record<string, string>;
 }) {
   const { push } = useNavigation();
-  const [inputs, setInputs] = useState<Record<string, string> | undefined>(workflow.inputs.length ? undefined : {});
+  const [inputs, setInputs] = useState<Record<string, string> | undefined>(
+    initialInputs ?? (workflow.inputs.length ? undefined : {}),
+  );
   const issues = usePromise(async () => checkWorkflow(workflow, await allRules()), [], { onError: () => undefined });
   const [running, setRunning] = useState(false);
 

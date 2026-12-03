@@ -113,10 +113,7 @@ function PlanView({ request, folder, prefs }: { request: string; folder: string;
   const files = data?.files ?? [];
   const save = async () => {
     if (!workflow) return;
-    await createWorkflowStore(raycastStorage).update((list) => [
-      ...list,
-      { ...workflow, id: `workflow-${Date.now()}` },
-    ]);
+    await createWorkflowStore(raycastStorage).update((list) => [...list, workflow]);
     await showToast({ style: Toast.Style.Success, title: "Saved as a workflow", message: "Find it in Run Workflow" });
   };
   const runActions = workflow ? (

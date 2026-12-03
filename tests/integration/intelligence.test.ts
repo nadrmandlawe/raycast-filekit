@@ -30,6 +30,7 @@ import {
   summarize,
   titleFromText,
 } from "../../src/lib/intelligence/smart";
+import { validateWorkflow } from "../../src/lib/workflows/engine";
 import { tempDir } from "../helpers";
 
 const HOME = homedir();
@@ -155,7 +156,10 @@ describe("plan validation", () => {
     expect(safeFolder("/Volumes/Backup/x", [HOME, "/Volumes"])).toBe("/Volumes/Backup/x");
     expect(safeFolder("~/../../etc", [HOME])).toBeUndefined();
     expect(validatePlan({ steps: [] }, { folder }).plan).toBeUndefined();
-    expect(planToWorkflow(planFromRules("zip pdfs", { folder }), "Zip").steps).toHaveLength(1);
+    const wf = planToWorkflow(planFromRules("zip pdfs", { folder }), "Zip");
+    expect(wf.steps).toHaveLength(1);
+    // Saved plans must survive the workflow store's validation.
+    expect(validateWorkflow(wf)).toEqual(wf);
     expect(PLAN_SYSTEM).toContain('"review"');
     expect(planPrompt("x", { folder, sample: ["a.pdf"] })).toContain("a.pdf");
   });
