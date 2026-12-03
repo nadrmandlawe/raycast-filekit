@@ -45,3 +45,6 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Startup time (every command loads in ≤ 300 ms)
+        run: npm run measure:startup

@@ -8,22 +8,22 @@ This roadmap is the product-level source of truth. Each release also gets its ow
 
 ## Status
 
-| Version | Release                  | Status                               |
-| ------- | ------------------------ | ------------------------------------ |
-| v1.0.0  | File Creation            | Completed                            |
-| v1.1.0  | File Actions             | Completed                            |
-| v1.2.0  | Advanced File Management | Completed                            |
-| v1.3.0  | File Conversion          | Completed                            |
-| v1.4.0  | Power User Toolkit       | Completed                            |
-| v1.4.1  | Fixes and default apps   | Completed                            |
-| v1.4.2  | FileKit name and icons   | Completed                            |
-| v1.5.0  | Smart File Organization  | Completed                            |
-| v1.6.0  | Developer Toolkit        | Completed                            |
-| v1.7.0  | Advanced Automation      | Completed                            |
-| v1.8.0  | Native macOS Integration | Completed                            |
-| v1.9.0  | Product Maturity         | Completed                            |
-| v2.0.0  | FileKit Next Generation  | Completed                            |
-| v2.0.1  | Visible commands         | Completed (store submission pending) |
+| Version | Release                  | Status    |
+| ------- | ------------------------ | --------- |
+| v1.0.0  | File Creation            | Completed |
+| v1.1.0  | File Actions             | Completed |
+| v1.2.0  | Advanced File Management | Completed |
+| v1.3.0  | File Conversion          | Completed |
+| v1.4.0  | Power User Toolkit       | Completed |
+| v1.4.1  | Fixes and default apps   | Completed |
+| v1.4.2  | FileKit name and icons   | Completed |
+| v1.5.0  | Smart File Organization  | Completed |
+| v1.6.0  | Developer Toolkit        | Completed |
+| v1.7.0  | Advanced Automation      | Completed |
+| v1.8.0  | Native macOS Integration | Completed |
+| v1.9.0  | Product Maturity         | Completed |
+| v2.0.0  | FileKit Next Generation  | Completed |
+| v2.0.1  | Visible commands         | Completed |
 
 ### Delivered ahead of schedule
 
@@ -162,7 +162,7 @@ Focus: capabilities Finder doesn't offer, local-first, modular, and no paid serv
 | v2.6.0  | Intelligent File Management            | High     | Completed |
 | v2.7.0  | Automation & External Integrations     | Medium   | Completed |
 | v2.8.0  | Advanced Developer Toolkit             | Medium   | Completed |
-| v2.9.0  | Performance & Platform Maturity        | Critical | Planned   |
+| v2.9.0  | Performance & Platform Maturity        | Critical | Completed |
 
 - **v2.1.0:** merge, split, extract, delete, reorder and rotate pages; compress; images ↔ PDF; extract text; OCR of images and scanned PDFs; searchable PDFs; passwords; watermark, page numbers, metadata. Built on PDFKit and Vision, with optional Ghostscript.
 - **v2.2.0:** image crop, rotate, borders, thumbnails, contact sheets, palettes, EXIF and GPS; video trim, compress, frames, audio extraction and codec info; audio trim, split and metadata; presets, size estimates and batch queues; rename by photo date, size, camera and music tags. Optional ffmpeg, ExifTool and ImageMagick.
@@ -173,6 +173,19 @@ Focus: capabilities Finder doesn't offer, local-first, modular, and no paid serv
 - **v2.7.0:** parameterized deep links, execution reports, Raycast AI tools, Shortcuts interoperability, scheduled and folder-watching workflows (polling on Raycast's interval, not a live watcher).
 - **v2.8.0:** project context export for AI tools, project-wide search and replace, structure and configuration comparison, infrastructure file inspection, log analysis, GitHub links.
 - **v2.9.0:** startup ≤ 300 ms, core coverage ≥ 95%, 100K-file stress tests, randomized safety tests, one operation queue, storage recovery, translation groundwork.
+
+### Deferred from 2.x
+
+Everything in the 2.x table shipped. These planned pieces were left for later, on purpose:
+
+- **v2.3:** a private search index. Spotlight already indexes most folders, and FileKit scans the rest on demand.
+- **v2.4:** Secure Share as a workflow preset. Workflows have no encrypt or sanitize step yet; Secure Share is its own guided view.
+- **v2.5:** snapshot manifests. Checksum Manifest and Verify by Contents cover it.
+- **v2.6:** AI-ranked suggestions in Home. Home's suggestions stay rule-based.
+- **v2.7:** the MCP server, designed in `docs/mcp.md`, needs the 3.0 core split.
+- **v2.9:** one shared progress queue for every long task. PDF, media, security and encryption tasks share one; workflows and sync keep their own, since they record runs differently. Translations: the string table exists, English only.
+
+**Raycast Store:** v2.0.1 and later are ready to submit; submission waits for a manual Raycast test pass and your go-ahead.
 
 ## FileKit 3.x — Ecosystem (future)
 

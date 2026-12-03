@@ -9,7 +9,11 @@ export default defineConfig({
   },
   test: {
     include: ["tests/**/*.test.ts"],
+    // The 100,000-file test runs on its own: npm run stress.
+    exclude: ["tests/stress/**", "node_modules/**"],
     environment: "node",
+    // So @raycast/utils (usePromise) also gets the mocked @raycast/api in render tests.
+    server: { deps: { inline: ["@raycast/utils"] } },
     coverage: {
       provider: "v8",
       // The filesystem and operation engines carry FileKit's safety guarantees; keep them well tested.
@@ -17,7 +21,7 @@ export default defineConfig({
         "src/lib/{filesystem,operations,rename,archive,organize,scan,workflows,pdf,native,media,search,security,sync,intelligence}/**",
       ],
       reporter: ["text-summary"],
-      thresholds: { lines: 90, functions: 85 },
+      thresholds: { lines: 95, functions: 89 },
     },
   },
 });

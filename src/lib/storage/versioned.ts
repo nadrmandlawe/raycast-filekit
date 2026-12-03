@@ -39,31 +39,46 @@ export function hasDangerousKey(value: unknown, depth = 0): boolean {
   );
 }
 
-export function decodeDocument<T>(raw: unknown, spec: VersionedSpec<T>): T {
+/** Why stored data couldn't be used, or undefined when it was fine (or simply absent). */
+export type DamageReason = "unreadable" | "unsafe" | "newer-version" | "not-migratable" | "invalid";
+
+export function inspectDocument<T>(raw: unknown, spec: VersionedSpec<T>): { value: T; damage?: DamageReason } {
+  const fail = (damage: DamageReason) => ({ value: spec.fallback(), damage });
   if (typeof raw !== "string") {
-    return spec.fallback();
+    return { value: spec.fallback() };
   }
   let parsed: unknown;
   try {
     parsed = JSON.parse(raw);
   } catch {
-    return spec.fallback();
+    return fail("unreadable");
   }
-  if (!isRecord(parsed) || hasDangerousKey(parsed) || typeof parsed.version !== "number") {
-    return spec.fallback();
-  }
+  if (!isRecord(parsed) || typeof parsed.version !== "number") return fail("unreadable");
+  if (hasDangerousKey(parsed)) return fail("unsafe");
   let data: unknown = parsed.data;
-  if (parsed.version > spec.version) {
-    return spec.fallback();
-  }
+  if (parsed.version > spec.version) return fail("newer-version");
   if (parsed.version < spec.version) {
     data = spec.migrate?.(parsed.version, data);
-    if (data === undefined) {
-      return spec.fallback();
-    }
+    if (data === undefined) return fail("not-migratable");
   }
-  return spec.validate(data) ?? spec.fallback();
+  const value = spec.validate(data);
+  return value === undefined ? fail("invalid") : { value };
 }
+
+export function decodeDocument<T>(raw: unknown, spec: VersionedSpec<T>): T {
+  return inspectDocument(raw, spec).value;
+}
+
+type DamageHandler = (key: string, reason: DamageReason) => void;
+let damageHandler: DamageHandler | undefined;
+
+/** Called once per damaged document, after its original text was set aside. The Raycast side shows a toast. */
+export function onDamagedData(handler: DamageHandler | undefined) {
+  damageHandler = handler;
+}
+
+/** Where the original text of a document that couldn't be read is kept. */
+export const damagedKey = (key: string) => `${key}.damaged`;
 
 export function encodeDocument<T>(value: T, spec: VersionedSpec<T>): string {
   return JSON.stringify({ version: spec.version, data: value });
@@ -77,7 +92,22 @@ export function createVersionedStore<T>(storage: KeyValueStore, spec: VersionedS
     return run;
   };
 
-  const readNow = async () => decodeDocument(await storage.getItem(spec.key), spec);
+  /**
+   * Reads the document. If it exists but can't be used (corrupt, from a newer FileKit, or no longer
+   * valid), its original text is copied to "<key>.damaged" before anything can overwrite it.
+   */
+  const readNow = async () => {
+    const raw = await storage.getItem(spec.key);
+    const { value, damage } = inspectDocument(raw, spec);
+    if (damage && typeof raw === "string") {
+      const kept = await storage.getItem(damagedKey(spec.key));
+      if (kept !== raw) {
+        await storage.setItem(damagedKey(spec.key), raw);
+        damageHandler?.(spec.key, damage);
+      }
+    }
+    return value;
+  };
 
   return {
     read: () => serial(readNow),

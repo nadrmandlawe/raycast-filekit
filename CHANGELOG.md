@@ -1,5 +1,21 @@
 # FileKit Changelog
 
+## [v2.9.0] - {PR_MERGE_DATE}
+
+### Improved
+
+- **Damaged data is recovered**: if stored settings, history or presets can't be read (damaged, saved by a newer FileKit, or no longer valid), FileKit starts that part fresh, keeps the original aside and says so, instead of quietly overwriting it
+- **Find Duplicates** is faster on folders with many small files: they're hashed once instead of twice
+- Shared messages come from one string table, ready for translation (English only for now)
+
+### Quality
+
+- Every command opens: a test renders each command's first screen and loads every background command and AI tool
+- Randomized tests check that renames never collide, moves never lose a file, and mirror syncs keep every replaced file
+- Core coverage raised to 95% of lines and enforced in CI, now across the PDF, media, search, security, sync and intelligence engines
+- Startup is measured per command in fresh processes and enforced in CI: the slowest command loads in about 33 ms (target 300 ms)
+- A 100,000-file stress test (`npm run stress`) for scanning, analysis, search, comparison and duplicates
+
 ## [v2.8.0] - {PR_MERGE_DATE}
 
 ### Added

@@ -1,3 +1,5 @@
+import { t } from "./i18n/strings";
+
 export type ErrorCode =
   | "invalid-name"
   | "finder-permission-denied"
@@ -50,14 +52,10 @@ export function toWriteError(error: unknown, dir: string): unknown {
     case "EACCES":
     case "EPERM":
     case "EROFS":
-      return new FileKitError(
-        "folder-read-only",
-        `Can't write to ${dir}`,
-        "Pick another folder or check its permissions.",
-      );
+      return new FileKitError("folder-read-only", t("error.readOnly", { dir }), t("error.readOnly.hint"));
     case "ENOENT":
     case "ENOTDIR":
-      return new FileKitError("folder-missing", `${dir} no longer exists`);
+      return new FileKitError("folder-missing", t("error.missing", { dir }));
     default:
       return error;
   }
@@ -68,7 +66,7 @@ export function describeError(error: unknown): { title: string; message?: string
     return { title: error.message, message: error.hint };
   }
   if (error instanceof Error) {
-    return { title: "Something went wrong", message: error.message };
+    return { title: t("error.generic"), message: error.message };
   }
-  return { title: "Something went wrong", message: String(error) };
+  return { title: t("error.generic"), message: String(error) };
 }

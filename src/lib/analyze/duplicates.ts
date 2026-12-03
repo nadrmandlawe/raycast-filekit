@@ -73,7 +73,9 @@ export async function findDuplicates(
 
   const sameSize = [...groupBy(files, (f) => String(f.size)).values()].filter((g) => g.length > 1).flat();
   options.onPhase?.("comparing", 0, sameSize.length);
-  const partial = await mapLimit(sameSize, 4, (f) => partialHash(f.path, f.size).catch(() => ""), options.signal);
+  // Small reads are cheap to overlap; 8 at a time keeps the disk busy without flooding it.
+  const partial = await mapLimit(sameSize, 8, (f) => partialHash(f.path, f.size).catch(() => ""), options.signal);
+  const partialByPath = new Map(sameSize.map((f, i) => [f.path, partial[i]]));
   const candidates = [
     ...groupBy(
       sameSize.map((f, i) => ({ f, k: partial[i] })),
@@ -90,8 +92,11 @@ export async function findDuplicates(
     candidates,
     4,
     async (f) => {
-      // Small files were read completely by the partial hash; larger ones need the full pass.
-      const digest = await hashFile(f.path, "sha256", options.signal).catch(() => "");
+      // Files up to EDGE bytes were hashed completely by the partial pass; only larger ones need a full read.
+      const digest =
+        f.size <= EDGE
+          ? `small:${partialByPath.get(f.path) ?? ""}`
+          : await hashFile(f.path, "sha256", options.signal).catch(() => "");
       hashed += 1;
       options.onPhase?.("hashing", hashed, candidates.length);
       return digest;
