@@ -178,6 +178,8 @@ declare namespace Preferences {
   export type TransformText = ExtensionPreferences & {}
   /** Preferences accessible in the `project-inspector` command */
   export type ProjectInspector = ExtensionPreferences & {}
+  /** Preferences accessible in the `export-project-context` command */
+  export type ExportProjectContext = ExtensionPreferences & {}
   /** Preferences accessible in the `checksum-manifest` command */
   export type ChecksumManifest = ExtensionPreferences & {}
   /** Preferences accessible in the `manage-tags` command */
@@ -318,6 +320,8 @@ declare namespace Arguments {
   export type TransformText = {}
   /** Arguments passed to the `project-inspector` command */
   export type ProjectInspector = {}
+  /** Arguments passed to the `export-project-context` command */
+  export type ExportProjectContext = {}
   /** Arguments passed to the `checksum-manifest` command */
   export type ChecksumManifest = {}
   /** Arguments passed to the `manage-tags` command */

@@ -16,7 +16,7 @@ To keep Raycast's search tidy, only the main commands are on at first: FileKit (
 
 ### Turn on more commands
 
-Any of the 64 commands can have its own entry in root search and its own hotkey: open Raycast Settings → Extensions → FileKit and tick the commands you want. [docs/commands.md](docs/commands.md) lists them all.
+Any of the 65 commands can have its own entry in root search and its own hotkey: open Raycast Settings → Extensions → FileKit and tick the commands you want. [docs/commands.md](docs/commands.md) lists them all.
 
 ## Commands
 
@@ -85,6 +85,14 @@ Batch Rename and workflow renames can use the file's own metadata: `{taken}` (da
 - Nothing is overwritten or deleted: replaced and removed items move into `.FileKit Versions` inside that folder, and Undo reverses a whole sync. Copies keep their dates, so running a sync again after an interruption only does what's left.
 - Ignore patterns work like `.gitignore`. Exclude single items, or compare two text files side by side, from the preview.
 - Save **profiles** for backups and run them again, **Verify by Contents**, or **Restore from Destination**. External drives and servers work once they're connected; dates are compared with a 2-second tolerance so FAT and SMB volumes don't show false changes.
+
+### Developer projects
+
+- **Export Project Context**: one Markdown, text, XML or JSON file with a project's source for Claude, ChatGPT, Cursor and other AI tools, with a file tree and a token estimate. It follows `.gitignore`, and leaves out dependencies, build output, lockfiles, binaries, `.env` and any file that looks like it holds a secret. The secret check is a safety net, not a guarantee.
+- **Replace in Files**: find and replace (plain or pattern, with `$1` groups) across a project, with a preview per file. Originals are backed up and Undo restores them.
+- **Project Insights**: code, comment and blank lines per language, the largest files, a health checklist (README, license, .gitignore, lockfile, tests, CI, `.env` not committed), git branch and changes, and a Mermaid diagram of the structure.
+- **Copy Git Link** and **Copy Git Permalink** for GitHub, GitLab and Bitbucket; **Open Repository in Browser**.
+- **Compare .env Files** (keys only; values are never shown), **Compare Configurations** (structural JSON and YAML differences), **Inspect Infrastructure File** (Dockerfile, Compose, Kubernetes, Terraform), and **Analyze Log** (levels, a timeline by hour, the most frequent messages, JSON lines to CSV).
 
 ### Automation and integrations
 

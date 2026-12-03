@@ -589,6 +589,22 @@
       "icon": "project-inspector.png"
     },
     {
+      "name": "export-project-context",
+      "title": "Export Project Context",
+      "subtitle": "FileKit",
+      "description": "Collect a project's source into one Markdown, text, XML or JSON file for an AI assistant, following .gitignore and leaving out dependencies, build output, binaries and anything that looks like a secret, with a token estimate.",
+      "mode": "view",
+      "disabledByDefault": true,
+      "icon": "export-project-context.png",
+      "keywords": [
+        "ai",
+        "llm",
+        "claude",
+        "prompt",
+        "codebase"
+      ]
+    },
+    {
       "name": "checksum-manifest",
       "title": "Checksum Manifest",
       "description": "Create or verify a SHA256SUMS file",

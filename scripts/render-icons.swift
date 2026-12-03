@@ -376,6 +376,13 @@ let icons: [(String, Accent, Draw)] = [
   ("optimize-images", .pink, { frame(104, 112); badge(.bolt) }),
   ("media-toolkit", .pink, { frame(104, 112); badge(.play) }),
 
+  // Developer
+  ("export-project-context", .indigo, {
+    doc(110, 104, 200, 260, lines: false)
+    text("{ }", 210, 226, 84, .bold, mono: true)
+    badge(.arrowUpRight)
+  }),
+
   // Intelligence
   ("ask-filekit", .purple, {
     // speech bubble with a sparkle

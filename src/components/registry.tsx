@@ -13,6 +13,7 @@ import { searchFileActions } from "./search/search-actions";
 import { securityFileActions } from "./security/security-actions";
 import { syncFileActions } from "./sync/sync-actions";
 import { intelligenceFileActions } from "./intelligence/intelligence-actions";
+import { advancedDevActions } from "./dev/advanced-actions";
 import type { FileAction, SelectionInfo } from "./file-action-types";
 import {
   copyContents,
@@ -232,6 +233,9 @@ export const ASSET_ICON: Record<string, string> = {
   "smart-rename": "ask-filekit.png",
   "suggest-folders": "ask-filekit.png",
   summarize: "ask-filekit.png",
+  "export-context": "export-project-context.png",
+  "replace-in-files": "transform-text.png",
+  "project-insights": "project-inspector.png",
 };
 
 /** A source of actions. Providers are how new groups of actions plug in without touching the views. */
@@ -249,6 +253,7 @@ export const ACTION_PROVIDERS: ActionProvider[] = [
   { id: "security", actions: securityFileActions },
   { id: "sync", actions: syncFileActions },
   { id: "intelligence", actions: intelligenceFileActions },
+  { id: "developer", actions: advancedDevActions },
 ];
 
 export function allFileActions(): FileAction[] {

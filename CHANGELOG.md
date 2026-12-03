@@ -1,5 +1,19 @@
 # FileKit Changelog
 
+## [v2.8.0] - {PR_MERGE_DATE}
+
+### Added
+
+- **Export Project Context** for AI assistants: Markdown, text, XML or JSON, a file tree and a token estimate; follows .gitignore and leaves out secrets, dependencies, build output, lockfiles and binaries
+- **Replace in Files** across a project with a per-file preview, backups and Undo
+- **Project Insights**: code statistics with comments and blank lines, the largest files, a health checklist, git branch and changes, and a Mermaid structure diagram
+- **Copy Git Link**, **Copy Git Permalink** and **Open Repository in Browser** (GitHub, GitLab, Bitbucket)
+- **Compare .env Files** (values never shown), **Compare Configurations** (JSON and YAML drift), **Inspect Infrastructure File** (Dockerfile, Compose, Kubernetes, Terraform) and **Analyze Log** (levels, timeline, frequent messages, JSON lines to CSV)
+
+### Notes
+
+- Folder structure comparison is Compare Folders (v2.5); duplicate code files are found by Find Duplicates
+
 ## [v2.7.0] - {PR_MERGE_DATE}
 
 ### Added

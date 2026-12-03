@@ -1,6 +1,6 @@
 # Commands
 
-FileKit has 64 commands. Every one can get its own hotkey or alias in Raycast Settings → Extensions → FileKit, and any you don't use can be disabled there.
+FileKit has 65 commands. Every one can get its own hotkey or alias in Raycast Settings → Extensions → FileKit, and any you don't use can be disabled there.
 
 | Command                     | Type    | What it does                                                                                                                                                                                                                             |
 | --------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -60,6 +60,7 @@ FileKit has 64 commands. Every one can get its own hotkey or alias in Raycast Se
 | Search in Files             | Window  | Find text or a pattern in the selected files or folder and open it in your editor                                                                                                                                                        |
 | Transform Text Files        | Window  | Line endings, BOM, trailing spaces, UTF-8, Base64, counts, split and merge                                                                                                                                                               |
 | Project Inspector           | Window  | Languages, lines of code and dependencies of a project, plus snapshots                                                                                                                                                                   |
+| Export Project Context      | Window  | Collect a project's source into one Markdown, text, XML or JSON file for an AI assistant, following .gitignore and leaving out dependencies, build output, binaries and anything that looks like a secret, with a token estimate.        |
 | Checksum Manifest           | Window  | Create or verify a SHA256SUMS file                                                                                                                                                                                                       |
 | Manage Tags                 | Window  | Add, remove and find Finder tags on the selection, with Undo                                                                                                                                                                             |
 | Search Files                | Window  | Spotlight search by name, tag, kind, extension, folder or date (argument: name or tag:Red)                                                                                                                                               |

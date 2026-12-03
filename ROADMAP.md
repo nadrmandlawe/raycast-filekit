@@ -161,7 +161,7 @@ Focus: capabilities Finder doesn't offer, local-first, modular, and no paid serv
 | v2.5.0  | Directory Comparison & Synchronization | High     | Completed |
 | v2.6.0  | Intelligent File Management            | High     | Completed |
 | v2.7.0  | Automation & External Integrations     | Medium   | Completed |
-| v2.8.0  | Advanced Developer Toolkit             | Medium   | Planned   |
+| v2.8.0  | Advanced Developer Toolkit             | Medium   | Completed |
 | v2.9.0  | Performance & Platform Maturity        | Critical | Planned   |
 
 - **v2.1.0:** merge, split, extract, delete, reorder and rotate pages; compress; images ↔ PDF; extract text; OCR of images and scanned PDFs; searchable PDFs; passwords; watermark, page numbers, metadata. Built on PDFKit and Vision, with optional Ghostscript.
