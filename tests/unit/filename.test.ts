@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { sanitizeForFileName, validateFileName } from "../../src/lib/validation/filename";
-import { candidateName, extensionOf, splitName } from "../../src/lib/filesystem/names";
+import { sanitizeForFileName, validateFileName } from "../../extension/src/lib/validation/filename";
+import { candidateName, extensionOf, splitName } from "../../extension/src/lib/filesystem/names";
 
 describe("validateFileName", () => {
   it.each(["", "   ", ".", "..", "a/b", "a:b", "a\0b", "tab\there", "x".repeat(256)])("rejects %j", (name) => {

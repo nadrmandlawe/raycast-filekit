@@ -10,9 +10,9 @@ import {
   parseRatio,
   parseTime,
   splitRanges,
-} from "../../src/lib/media/math";
-import { exifDate, tokensFromImage, tokensFromMedia } from "../../src/lib/media/rename-metadata";
-import { DEFAULT_RULES, planRenames, usesMetadata } from "../../src/lib/rename/plan";
+} from "../../extension/src/lib/media/math";
+import { exifDate, tokensFromImage, tokensFromMedia } from "../../extension/src/lib/media/rename-metadata";
+import { DEFAULT_RULES, planRenames, usesMetadata } from "../../extension/src/lib/rename/plan";
 
 describe("media math", () => {
   it("parses and formats times", () => {

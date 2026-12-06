@@ -4,7 +4,7 @@ import {
   createVersionedStore,
   decodeDocument,
   type VersionedSpec,
-} from "../../src/lib/storage/versioned";
+} from "../../extension/src/lib/storage/versioned";
 
 interface Doc {
   count: number;
@@ -45,7 +45,7 @@ describe("versioned storage", () => {
 describe("damaged data", () => {
   it("keeps the original text aside, reports once, and starts fresh", async () => {
     const { createMemoryStore, createVersionedStore, damagedKey, onDamagedData } =
-      await import("../../src/lib/storage/versioned");
+      await import("../../extension/src/lib/storage/versioned");
     const spec = {
       key: "things",
       version: 2,

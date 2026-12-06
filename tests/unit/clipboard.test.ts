@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { detectClipboard, suggestBaseName, timestampName, weblocContent } from "../../src/lib/clipboard/detect";
+import {
+  detectClipboard,
+  suggestBaseName,
+  timestampName,
+  weblocContent,
+} from "../../extension/src/lib/clipboard/detect";
 
 describe("detectClipboard", () => {
   it.each([

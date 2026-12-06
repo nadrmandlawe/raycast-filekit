@@ -1,11 +1,11 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import pkg from "../../package.json";
-import { TOOLKITS } from "../../src/components/hub/toolkits";
-import { MEDIA_TOOL_ICONS, PDF_TOOL_ICONS, SECURITY_TOOL_ICONS } from "../../src/components/tool-icons";
+import pkg from "../../extension/package.json";
+import { TOOLKITS } from "../../extension/src/components/hub/toolkits";
+import { MEDIA_TOOL_ICONS, PDF_TOOL_ICONS, SECURITY_TOOL_ICONS } from "../../extension/src/components/tool-icons";
 
-const ASSETS = join(__dirname, "..", "..", "assets");
+const ASSETS = join(__dirname, "..", "..", "extension", "assets");
 
 /** Commands that are a toolkit themselves, or work in the background. */
 const STANDALONE = new Set([

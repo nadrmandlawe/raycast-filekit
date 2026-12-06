@@ -1,17 +1,17 @@
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
-import { sortTargets } from "../../src/components/intelligence/AskViews";
-import { probeCapabilities } from "../../src/lib/convert/capabilities";
-import type { Capabilities } from "../../src/lib/convert/types";
-import { compareFingerprint, fingerprint } from "../../src/lib/filesystem/stat";
-import { createJournal } from "../../src/lib/operations/journal";
-import { undoOperation } from "../../src/lib/operations/undo";
-import { PRESET_RULES } from "../../src/lib/organize/rules";
-import { createMemoryStore, decodeDocument } from "../../src/lib/storage/versioned";
-import { executeSync } from "../../src/lib/sync/execute";
-import { seenAfterRun } from "../../src/lib/workflows/automation";
-import { newWorkflow, runWorkflow, type StepRecord } from "../../src/lib/workflows/engine";
+import { sortTargets } from "../../extension/src/components/intelligence/AskViews";
+import { probeCapabilities } from "../../extension/src/lib/convert/capabilities";
+import type { Capabilities } from "../../extension/src/lib/convert/types";
+import { compareFingerprint, fingerprint } from "../../extension/src/lib/filesystem/stat";
+import { createJournal } from "../../extension/src/lib/operations/journal";
+import { undoOperation } from "../../extension/src/lib/operations/undo";
+import { PRESET_RULES } from "../../extension/src/lib/organize/rules";
+import { createMemoryStore, decodeDocument } from "../../extension/src/lib/storage/versioned";
+import { executeSync } from "../../extension/src/lib/sync/execute";
+import { seenAfterRun } from "../../extension/src/lib/workflows/automation";
+import { newWorkflow, runWorkflow, type StepRecord } from "../../extension/src/lib/workflows/engine";
 import { fakeTrash, handlers, tempDir } from "../helpers";
 
 let caps: Capabilities;

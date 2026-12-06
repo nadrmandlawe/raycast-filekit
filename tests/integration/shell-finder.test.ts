@@ -1,9 +1,14 @@
 import { chmod, mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { defaultFolderFromPref, describeTarget, expandHome, resolveTargetFolder } from "../../src/lib/finder/context";
-import { runFile } from "../../src/lib/shell/run";
-import { parseExtraPaths, which } from "../../src/lib/shell/which";
+import {
+  defaultFolderFromPref,
+  describeTarget,
+  expandHome,
+  resolveTargetFolder,
+} from "../../extension/src/lib/finder/context";
+import { runFile } from "../../extension/src/lib/shell/run";
+import { parseExtraPaths, which } from "../../extension/src/lib/shell/which";
 import { tempDir } from "../helpers";
 
 describe("which", () => {

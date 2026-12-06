@@ -1,8 +1,8 @@
 import { mkdir, symlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { compareChecksum, extractChecksum, hashAll } from "../../src/lib/checksum";
-import { folderStats, permissionString } from "../../src/lib/file-info";
+import { compareChecksum, extractChecksum, hashAll } from "../../extension/src/lib/checksum";
+import { folderStats, permissionString } from "../../extension/src/lib/file-info";
 import { tempDir } from "../helpers";
 
 describe("checksums", () => {

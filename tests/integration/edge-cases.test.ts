@@ -1,14 +1,14 @@
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { suggestNames } from "../../src/lib/intelligence/smart";
-import { runJxa } from "../../src/lib/native/jxa";
-import { pdfToImages } from "../../src/lib/pdf/kit";
-import { MAKE_TEST_PDF } from "../../src/lib/pdf/scripts";
-import { scanPaths } from "../../src/lib/security/secrets";
-import { VERSIONS_DIR } from "../../src/lib/sync/compare";
-import { executeSync } from "../../src/lib/sync/execute";
-import type { SyncAction } from "../../src/lib/sync/plan";
+import { suggestNames } from "../../extension/src/lib/intelligence/smart";
+import { runJxa } from "../../extension/src/lib/native/jxa";
+import { pdfToImages } from "../../extension/src/lib/pdf/kit";
+import { MAKE_TEST_PDF } from "../../extension/src/lib/pdf/scripts";
+import { scanPaths } from "../../extension/src/lib/security/secrets";
+import { VERSIONS_DIR } from "../../extension/src/lib/sync/compare";
+import { executeSync } from "../../extension/src/lib/sync/execute";
+import type { SyncAction } from "../../extension/src/lib/sync/plan";
 import { handlers, tempDir } from "../helpers";
 
 const action = (kind: SyncAction["kind"], rel: string, extra: Partial<SyncAction> = {}): SyncAction => ({
@@ -107,8 +107,8 @@ describe("privacy report details", () => {
   it("finds Office authors, download sources and tags", { timeout: 60_000 }, async () => {
     const { execFile } = await import("node:child_process");
     const { promisify } = await import("node:util");
-    const { inspectPrivacy, officeProperties } = await import("../../src/lib/security/inspect");
-    const { writeTags } = await import("../../src/lib/macos/tags");
+    const { inspectPrivacy, officeProperties } = await import("../../extension/src/lib/security/inspect");
+    const { writeTags } = await import("../../extension/src/lib/macos/tags");
     const run = promisify(execFile);
     const dir = await tempDir();
     const parts = join(dir, "parts");
@@ -149,11 +149,11 @@ describe("privacy report details", () => {
 
 describe("stored profiles and rules reject bad data", () => {
   it("validates every field and round-trips through the stores", async () => {
-    const { createMemoryStore } = await import("../../src/lib/storage/versioned");
+    const { createMemoryStore } = await import("../../extension/src/lib/storage/versioned");
     const { createProfileStore, createStateStore, newProfile, validateProfiles } =
-      await import("../../src/lib/sync/profiles");
+      await import("../../extension/src/lib/sync/profiles");
     const { createLastRuleStore, createRuleStore, newRuleId, validateRule } =
-      await import("../../src/lib/organize/rules");
+      await import("../../extension/src/lib/organize/rules");
     const p = newProfile({
       name: "Backup",
       source: "/a",
@@ -195,7 +195,7 @@ describe("stored profiles and rules reject bad data", () => {
 describe("plain-language plans: more phrasings", () => {
   it("understands extensions, small files, recent files, copies and known folders", async () => {
     const { homedir } = await import("node:os");
-    const { planFromRules, safeFolder, validatePlan } = await import("../../src/lib/intelligence/plan");
+    const { planFromRules, safeFolder, validatePlan } = await import("../../extension/src/lib/intelligence/plan");
     const folder = join(homedir(), "Work");
     expect(planFromRules("copy .csv files to the desktop folder", { folder }).steps[0]).toMatchObject({
       type: "copy",
@@ -220,8 +220,8 @@ describe("plain-language plans: more phrasings", () => {
 
 describe("sanitizing protected PDFs", () => {
   it("copies them unchanged and says their details were kept", { timeout: 60_000 }, async () => {
-    const { protectPdf } = await import("../../src/lib/pdf/kit");
-    const { sanitizeFile } = await import("../../src/lib/security/sanitize");
+    const { protectPdf } = await import("../../extension/src/lib/pdf/kit");
+    const { sanitizeFile } = await import("../../extension/src/lib/security/sanitize");
     const dir = await tempDir();
     const pdf = join(dir, "s.pdf");
     await runJxa(MAKE_TEST_PDF, { output: pdf, pages: 1, text: "" });

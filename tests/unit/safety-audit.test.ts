@@ -39,7 +39,7 @@ function files(dir: string): string[] {
   );
 }
 
-const root = join(__dirname, "../..");
+const root = join(__dirname, "../../extension");
 const sources = files(join(root, "src")).map((f) => ({ file: relative(root, f), text: readFileSync(f, "utf8") }));
 
 describe("safety audit", () => {

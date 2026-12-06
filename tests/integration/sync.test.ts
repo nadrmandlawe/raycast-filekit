@@ -1,13 +1,13 @@
 import { mkdir, readdir, readFile, rm, stat, utimes, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { createJournal } from "../../src/lib/operations/journal";
-import { undoOperation } from "../../src/lib/operations/undo";
-import { createMemoryStore, decodeDocument } from "../../src/lib/storage/versioned";
-import { compareFolders, countStatuses, listTree, VERSIONS_DIR } from "../../src/lib/sync/compare";
-import { executeSync } from "../../src/lib/sync/execute";
-import { planOneWay, planTwoWay, stateFrom, summarizeActions } from "../../src/lib/sync/plan";
-import { newProfile, stateSpec, syncProfilesSpec, validateProfiles } from "../../src/lib/sync/profiles";
+import { createJournal } from "../../extension/src/lib/operations/journal";
+import { undoOperation } from "../../extension/src/lib/operations/undo";
+import { createMemoryStore, decodeDocument } from "../../extension/src/lib/storage/versioned";
+import { compareFolders, countStatuses, listTree, VERSIONS_DIR } from "../../extension/src/lib/sync/compare";
+import { executeSync } from "../../extension/src/lib/sync/execute";
+import { planOneWay, planTwoWay, stateFrom, summarizeActions } from "../../extension/src/lib/sync/plan";
+import { newProfile, stateSpec, syncProfilesSpec, validateProfiles } from "../../extension/src/lib/sync/profiles";
 import { fakeTrash, handlers, tempDir } from "../helpers";
 
 const T0 = new Date("2024-01-01T10:00:00Z");

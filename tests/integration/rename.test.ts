@@ -1,9 +1,9 @@
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { fingerprint } from "../../src/lib/filesystem/stat";
-import { createJournal } from "../../src/lib/operations/journal";
-import { undoOperation } from "../../src/lib/operations/undo";
+import { fingerprint } from "../../extension/src/lib/filesystem/stat";
+import { createJournal } from "../../extension/src/lib/operations/journal";
+import { undoOperation } from "../../extension/src/lib/operations/undo";
 import {
   applyCase,
   DEFAULT_RULES,
@@ -11,9 +11,9 @@ import {
   type RenameItem,
   type RenameRules,
   summarizePlan,
-} from "../../src/lib/rename/plan";
-import { relocateAll } from "../../src/lib/rename/relocate";
-import { createMemoryStore } from "../../src/lib/storage/versioned";
+} from "../../extension/src/lib/rename/plan";
+import { relocateAll } from "../../extension/src/lib/rename/relocate";
+import { createMemoryStore } from "../../extension/src/lib/storage/versioned";
 import { fakeTrash, tempDir } from "../helpers";
 
 const files = (dir: string, names: string[]): RenameItem[] =>

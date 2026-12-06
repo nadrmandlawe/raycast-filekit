@@ -1,11 +1,11 @@
 import { lstat, mkdir, readdir, readFile, symlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { compressItems, extractArchive, listArchive } from "../../src/lib/archive/archive";
-import { checkEntries, formatBytes, isUnsafePath } from "../../src/lib/archive/entries";
-import { archiveKind, parseTarListing } from "../../src/lib/archive/tar";
-import { listZip } from "../../src/lib/archive/zip";
-import { runFile } from "../../src/lib/shell/run";
+import { compressItems, extractArchive, listArchive } from "../../extension/src/lib/archive/archive";
+import { checkEntries, formatBytes, isUnsafePath } from "../../extension/src/lib/archive/entries";
+import { archiveKind, parseTarListing } from "../../extension/src/lib/archive/tar";
+import { listZip } from "../../extension/src/lib/archive/zip";
+import { runFile } from "../../extension/src/lib/shell/run";
 import { handlers, tempDir } from "../helpers";
 import { writeZip } from "../zip-builder";
 

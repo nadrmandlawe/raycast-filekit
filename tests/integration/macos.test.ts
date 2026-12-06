@@ -1,15 +1,15 @@
 import { readlink, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { fingerprint } from "../../src/lib/filesystem/stat";
-import { listXattrs, makeSymlink, permissionDetails, setDates } from "../../src/lib/macos/metadata";
-import { buildSpotlightQuery, parseSearch } from "../../src/lib/macos/spotlight";
-import { applyTagChange, readTags, writeTags } from "../../src/lib/macos/tags";
-import { listVolumes } from "../../src/lib/macos/volumes";
-import { createJournal } from "../../src/lib/operations/journal";
-import { undoOperation } from "../../src/lib/operations/undo";
-import { createMemoryStore, decodeDocument } from "../../src/lib/storage/versioned";
-import { journalSpec } from "../../src/lib/operations/journal";
+import { fingerprint } from "../../extension/src/lib/filesystem/stat";
+import { listXattrs, makeSymlink, permissionDetails, setDates } from "../../extension/src/lib/macos/metadata";
+import { buildSpotlightQuery, parseSearch } from "../../extension/src/lib/macos/spotlight";
+import { applyTagChange, readTags, writeTags } from "../../extension/src/lib/macos/tags";
+import { listVolumes } from "../../extension/src/lib/macos/volumes";
+import { createJournal } from "../../extension/src/lib/operations/journal";
+import { undoOperation } from "../../extension/src/lib/operations/undo";
+import { createMemoryStore, decodeDocument } from "../../extension/src/lib/storage/versioned";
+import { journalSpec } from "../../extension/src/lib/operations/journal";
 import { fakeTrash, handlers, tempDir } from "../helpers";
 
 describe("Finder tags", () => {

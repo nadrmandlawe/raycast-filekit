@@ -1,8 +1,8 @@
 import { lstat, mkdir, readdir, readFile, readlink, symlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildCut, cutSpec, pasteCut } from "../../src/lib/actions/cut";
-import { fingerprint } from "../../src/lib/filesystem/stat";
+import { buildCut, cutSpec, pasteCut } from "../../extension/src/lib/actions/cut";
+import { fingerprint } from "../../extension/src/lib/filesystem/stat";
 import {
   copyInto,
   duplicate,
@@ -13,10 +13,10 @@ import {
   renameNoReplace,
   renameSafely,
   type TransferDeps,
-} from "../../src/lib/filesystem/transfer";
-import { createJournal } from "../../src/lib/operations/journal";
-import { undoOperation } from "../../src/lib/operations/undo";
-import { createMemoryStore, decodeDocument } from "../../src/lib/storage/versioned";
+} from "../../extension/src/lib/filesystem/transfer";
+import { createJournal } from "../../extension/src/lib/operations/journal";
+import { undoOperation } from "../../extension/src/lib/operations/undo";
+import { createMemoryStore, decodeDocument } from "../../extension/src/lib/storage/versioned";
 import { fakeTrash, handlers, tempDir } from "../helpers";
 
 /** Simulates a move across volumes: rename always fails with EXDEV. */
@@ -252,7 +252,7 @@ describe("undo for move, rename and copy", () => {
 
 describe("tool output through temp files", () => {
   it("publishes a tool's file under a free name and cleans up when the tool fails", async () => {
-    const { produceViaTemp, produceManyViaTemp } = await import("../../src/lib/filesystem/transfer");
+    const { produceViaTemp, produceManyViaTemp } = await import("../../extension/src/lib/filesystem/transfer");
     const dir = await tempDir();
     await writeFile(join(dir, "out.txt"), "keep");
     const { handlers: h } = handlers();
@@ -299,7 +299,7 @@ describe("tool output through temp files", () => {
   });
 
   it("swaps in a tool's new version with a backup, or leaves the original alone", async () => {
-    const { replaceWithOutput } = await import("../../src/lib/dev/replace");
+    const { replaceWithOutput } = await import("../../extension/src/lib/dev/replace");
     const dir = await tempDir();
     const file = join(dir, "doc.pdf");
     await writeFile(file, "v1");

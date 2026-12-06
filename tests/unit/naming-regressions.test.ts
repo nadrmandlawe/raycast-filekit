@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { suggestBaseName, detectClipboard } from "../../src/lib/clipboard/detect";
-import { withExtension } from "../../src/lib/clipboard/save";
-import { hasRealExtension } from "../../src/lib/filesystem/names";
-import { planQuickFile } from "../../src/lib/templates/quick";
-import { allTemplates, findTemplate } from "../../src/lib/templates/registry";
-import { browsePath, isPathQuery, spotlightFolderQuery } from "../../src/lib/folders";
-import { pickInstalled, terminalOpenArgs, KNOWN_TERMINALS, TERMINAL_APP } from "../../src/lib/apps/catalog";
+import { suggestBaseName, detectClipboard } from "../../extension/src/lib/clipboard/detect";
+import { withExtension } from "../../extension/src/lib/clipboard/save";
+import { hasRealExtension } from "../../extension/src/lib/filesystem/names";
+import { planQuickFile } from "../../extension/src/lib/templates/quick";
+import { allTemplates, findTemplate } from "../../extension/src/lib/templates/registry";
+import { browsePath, isPathQuery, spotlightFolderQuery } from "../../extension/src/lib/folders";
+import { pickInstalled, terminalOpenArgs, KNOWN_TERMINALS, TERMINAL_APP } from "../../extension/src/lib/apps/catalog";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { tempDir } from "../helpers";

@@ -1,8 +1,8 @@
 import { writeFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { which } from "../../src/lib/shell/which";
-import { runJxa } from "../../src/lib/native/jxa";
+import { which } from "../../extension/src/lib/shell/which";
+import { runJxa } from "../../extension/src/lib/native/jxa";
 import {
   addBorder,
   audioBitrate,
@@ -27,8 +27,8 @@ import {
   waveform,
   mergeMedia,
   codecName,
-} from "../../src/lib/media/kit";
-import { MAKE_TEST_VIDEO, MUX_TEST } from "../../src/lib/media/scripts";
+} from "../../extension/src/lib/media/kit";
+import { MAKE_TEST_VIDEO, MUX_TEST } from "../../extension/src/lib/media/scripts";
 import { handlers, tempDir } from "../helpers";
 
 const ctx = () => ({ handlers: handlers().handlers });
@@ -233,8 +233,8 @@ describe("video and audio", () => {
 describe("media presets", () => {
   it("run the saved operation on matching files and survive a backup", async () => {
     const { runMediaOp, appliesTo, describePreset, newPreset, validatePresets } =
-      await import("../../src/lib/media/presets");
-    const { parseBundle, serializeBundle } = await import("../../src/lib/settings/bundle");
+      await import("../../extension/src/lib/media/presets");
+    const { parseBundle, serializeBundle } = await import("../../extension/src/lib/settings/bundle");
     const dir = await tempDir();
     const img = await makeImage(join(dir, "pic.png"));
     const preset = newPreset("Square", "image-ratio", { rw: 1, rh: 1 });

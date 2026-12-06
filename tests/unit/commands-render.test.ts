@@ -4,7 +4,7 @@ import { createElement, type FunctionComponent } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-const pkg = JSON.parse(readFileSync(join(__dirname, "../../package.json"), "utf8")) as {
+const pkg = JSON.parse(readFileSync(join(__dirname, "../../extension/package.json"), "utf8")) as {
   commands: { name: string; mode: string }[];
   tools?: { name: string }[];
 };
@@ -15,7 +15,9 @@ const pkg = JSON.parse(readFileSync(join(__dirname, "../../package.json"), "utf8
  */
 describe("every command opens", () => {
   it.each(pkg.commands.map((c) => [c.name, c.mode]))("%s (%s)", async (name, mode) => {
-    const mod = (await import(`../../src/${name}.tsx`).catch(() => import(`../../src/${name}.ts`))) as {
+    const mod = (await import(`../../extension/src/${name}.tsx`).catch(
+      () => import(`../../extension/src/${name}.ts`),
+    )) as {
       default: unknown;
     };
     expect(typeof mod.default).toBe("function");
@@ -27,7 +29,7 @@ describe("every command opens", () => {
   });
 
   it.each((pkg.tools ?? []).map((t) => [t.name]))("AI tool %s loads", async (name) => {
-    const mod = (await import(`../../src/tools/${name}.ts`)) as { default: unknown };
+    const mod = (await import(`../../extension/src/tools/${name}.ts`)) as { default: unknown };
     expect(typeof mod.default).toBe("function");
   });
 });

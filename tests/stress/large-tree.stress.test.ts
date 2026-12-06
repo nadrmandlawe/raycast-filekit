@@ -2,11 +2,11 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { analyzeFolder } from "../../src/lib/analyze/folder";
-import { findDuplicates } from "../../src/lib/analyze/duplicates";
-import { runAdvancedSearch } from "../../src/lib/search/query";
-import { scanAll } from "../../src/lib/scan/walk";
-import { compareFolders } from "../../src/lib/sync/compare";
+import { analyzeFolder } from "../../extension/src/lib/analyze/folder";
+import { findDuplicates } from "../../extension/src/lib/analyze/duplicates";
+import { runAdvancedSearch } from "../../extension/src/lib/search/query";
+import { scanAll } from "../../extension/src/lib/scan/walk";
+import { compareFolders } from "../../extension/src/lib/sync/compare";
 
 /**
  * 100,000 files in 2,000 folders. Run with `npm run stress` (not part of the normal test run).

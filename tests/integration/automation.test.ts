@@ -1,27 +1,27 @@
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
-import { probeCapabilities } from "../../src/lib/convert/capabilities";
-import type { Capabilities } from "../../src/lib/convert/types";
-import { createJournal } from "../../src/lib/operations/journal";
-import { undoOperation } from "../../src/lib/operations/undo";
-import { PRESET_RULES } from "../../src/lib/organize/rules";
-import { DEFAULT_RULES } from "../../src/lib/rename/plan";
-import { createMemoryStore, decodeDocument } from "../../src/lib/storage/versioned";
-import { checkWorkflow } from "../../src/lib/workflows/check";
-import { dryRunWorkflow } from "../../src/lib/workflows/dryrun";
+import { probeCapabilities } from "../../extension/src/lib/convert/capabilities";
+import type { Capabilities } from "../../extension/src/lib/convert/types";
+import { createJournal } from "../../extension/src/lib/operations/journal";
+import { undoOperation } from "../../extension/src/lib/operations/undo";
+import { PRESET_RULES } from "../../extension/src/lib/organize/rules";
+import { DEFAULT_RULES } from "../../extension/src/lib/rename/plan";
+import { createMemoryStore, decodeDocument } from "../../extension/src/lib/storage/versioned";
+import { checkWorkflow } from "../../extension/src/lib/workflows/check";
+import { dryRunWorkflow } from "../../extension/src/lib/workflows/dryrun";
 import {
   newWorkflow,
   runWorkflow,
   type StepRecord,
   validateWorkflow,
   workflowsSpec,
-} from "../../src/lib/workflows/engine";
-import { runReport } from "../../src/lib/workflows/history";
-import { exportWorkflow, importWorkflow } from "../../src/lib/workflows/io";
-import { workflowPresets } from "../../src/lib/workflows/presets";
-import type { Workflow, WorkflowStep } from "../../src/lib/workflows/types";
-import { expandVariables } from "../../src/lib/workflows/variables";
+} from "../../extension/src/lib/workflows/engine";
+import { runReport } from "../../extension/src/lib/workflows/history";
+import { exportWorkflow, importWorkflow } from "../../extension/src/lib/workflows/io";
+import { workflowPresets } from "../../extension/src/lib/workflows/presets";
+import type { Workflow, WorkflowStep } from "../../extension/src/lib/workflows/types";
+import { expandVariables } from "../../extension/src/lib/workflows/variables";
 import { fakeTrash, handlers, tempDir } from "../helpers";
 
 let caps: Capabilities;
@@ -274,7 +274,7 @@ describe("dry run, checks, presets and sharing", () => {
 
 describe("background runner check", () => {
   it("knows whether Raycast has run automations recently", async () => {
-    const { backgroundRunsActive, noteBackgroundRun } = await import("../../src/lib/workflows/automation");
+    const { backgroundRunsActive, noteBackgroundRun } = await import("../../extension/src/lib/workflows/automation");
     const storage = createMemoryStore();
     const now = 1_700_000_000_000;
     expect(await backgroundRunsActive(storage, now)).toBe(false);

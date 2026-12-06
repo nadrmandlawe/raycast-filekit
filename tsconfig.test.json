@@ -1,6 +1,6 @@
 {
-  "extends": "./tsconfig.json",
-  "include": ["src/**/*", "tests/**/*", "raycast-env.d.ts", "vitest.config.mts"],
+  "extends": "./extension/tsconfig.json",
+  "include": ["extension/src/**/*", "extension/raycast-env.d.ts", "tests/**/*", "vitest.config.mts"],
   "compilerOptions": {
     "module": "esnext",
     "moduleResolution": "bundler",

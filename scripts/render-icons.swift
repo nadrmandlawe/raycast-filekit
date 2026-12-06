@@ -1,6 +1,6 @@
 // Renders every FileKit icon in light and dark variants.
 //
-//   swift scripts/render-icons.swift assets            # writes assets/<name>.png and <name>@dark.png
+//   swift scripts/render-icons.swift extension/assets  # writes assets/<name>.png and <name>@dark.png
 //   swift scripts/render-icons.swift /tmp/out sheet    # also writes a contact sheet
 //
 // Style: a flat tile (graphite in dark mode, white in light mode) with a two-tone glyph in the
@@ -1099,7 +1099,7 @@ func save(_ rep: NSBitmapImageRep, _ path: String) {
   try! rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: path))
 }
 
-let out = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "assets"
+let out = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "extension/assets"
 let wantSheet = CommandLine.arguments.count > 2 && CommandLine.arguments[2] == "sheet"
 try? FileManager.default.createDirectory(atPath: out, withIntermediateDirectories: true)
 

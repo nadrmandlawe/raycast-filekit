@@ -1,12 +1,12 @@
 import { mkdir, readdir, utimes, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { createFile, createFolder } from "../../src/lib/filesystem/create";
-import { fingerprint } from "../../src/lib/filesystem/stat";
-import { createJournal } from "../../src/lib/operations/journal";
-import type { OperationType } from "../../src/lib/operations/types";
-import { undoOperation } from "../../src/lib/operations/undo";
-import { createMemoryStore } from "../../src/lib/storage/versioned";
+import { createFile, createFolder } from "../../extension/src/lib/filesystem/create";
+import { fingerprint } from "../../extension/src/lib/filesystem/stat";
+import { createJournal } from "../../extension/src/lib/operations/journal";
+import type { OperationType } from "../../extension/src/lib/operations/types";
+import { undoOperation } from "../../extension/src/lib/operations/undo";
+import { createMemoryStore } from "../../extension/src/lib/storage/versioned";
 import { fakeTrash, handlers, tempDir } from "../helpers";
 
 async function recordCreate(path: string, type: OperationType) {

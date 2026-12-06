@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { planQuickFile } from "../../src/lib/templates/quick";
+import { planQuickFile } from "../../extension/src/lib/templates/quick";
 import {
   allTemplates,
   BUILT_IN_TEMPLATES,
@@ -7,12 +7,12 @@ import {
   defaultNameFor,
   findTemplate,
   matchTemplateForName,
-} from "../../src/lib/templates/registry";
-import { renderTemplate } from "../../src/lib/templates/render";
-import { pushRecent, toggleFavorite, typeUsageSpec } from "../../src/lib/templates/usage";
-import { decodeDocument } from "../../src/lib/storage/versioned";
-import { validateFileName } from "../../src/lib/validation/filename";
-import type { FileTemplate } from "../../src/lib/templates/types";
+} from "../../extension/src/lib/templates/registry";
+import { renderTemplate } from "../../extension/src/lib/templates/render";
+import { pushRecent, toggleFavorite, typeUsageSpec } from "../../extension/src/lib/templates/usage";
+import { decodeDocument } from "../../extension/src/lib/storage/versioned";
+import { validateFileName } from "../../extension/src/lib/validation/filename";
+import type { FileTemplate } from "../../extension/src/lib/templates/types";
 
 const templates = allTemplates();
 const get = (id: string) => findTemplate(templates, id) as FileTemplate;

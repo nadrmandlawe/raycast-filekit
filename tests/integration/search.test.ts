@@ -3,8 +3,8 @@ import { mkdir, readFile, symlink, utimes, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import { describe, expect, it } from "vitest";
-import { findBrokenLinks, findIdenticalFolders } from "../../src/lib/analyze/cleanup";
-import { runJxa } from "../../src/lib/native/jxa";
+import { findBrokenLinks, findIdenticalFolders } from "../../extension/src/lib/analyze/cleanup";
+import { runJxa } from "../../extension/src/lib/native/jxa";
 import {
   type AdvancedQuery,
   describeQuery,
@@ -14,8 +14,8 @@ import {
   toSpotlightQuery,
   validateAdvancedQuery,
   validateQuery,
-} from "../../src/lib/search/query";
-import { newSavedSearch, savedSearchesSpec, validateSavedSearches } from "../../src/lib/search/saved";
+} from "../../extension/src/lib/search/query";
+import { newSavedSearch, savedSearchesSpec, validateSavedSearches } from "../../extension/src/lib/search/saved";
 import {
   editDistance,
   hamming,
@@ -24,9 +24,9 @@ import {
   similarImageGroups,
   similarNameGroups,
   similarity,
-} from "../../src/lib/search/similar";
-import { decodeDocument } from "../../src/lib/storage/versioned";
-import { compressItems } from "../../src/lib/archive/archive";
+} from "../../extension/src/lib/search/similar";
+import { decodeDocument } from "../../extension/src/lib/storage/versioned";
+import { compressItems } from "../../extension/src/lib/archive/archive";
 import { handlers, tempDir } from "../helpers";
 
 const run = promisify(execFile);

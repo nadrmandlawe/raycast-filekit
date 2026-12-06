@@ -4,12 +4,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createFile } from "../../src/lib/filesystem/create";
-import { nameKey } from "../../src/lib/filesystem/names";
-import { renameSafely } from "../../src/lib/filesystem/transfer";
-import { planIntoFolder } from "../../src/lib/organize/execute";
-import { DEFAULT_RULES, planRenames } from "../../src/lib/rename/plan";
-import { relocateAll } from "../../src/lib/rename/relocate";
+import { createFile } from "../../extension/src/lib/filesystem/create";
+import { nameKey } from "../../extension/src/lib/filesystem/names";
+import { renameSafely } from "../../extension/src/lib/filesystem/transfer";
+import { planIntoFolder } from "../../extension/src/lib/organize/execute";
+import { DEFAULT_RULES, planRenames } from "../../extension/src/lib/rename/plan";
+import { relocateAll } from "../../extension/src/lib/rename/relocate";
 import { handlers, tempDir } from "../helpers";
 
 const run = promisify(execFile);

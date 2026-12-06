@@ -3,8 +3,15 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import { describe, expect, it } from "vitest";
-import { buildProjectContext, estimateTokens } from "../../src/lib/dev/context";
-import { fileLink, gitStatus, mermaidStructure, projectHealth, remoteToWeb, repoInfo } from "../../src/lib/dev/git";
+import { buildProjectContext, estimateTokens } from "../../extension/src/lib/dev/context";
+import {
+  fileLink,
+  gitStatus,
+  mermaidStructure,
+  projectHealth,
+  remoteToWeb,
+  repoInfo,
+} from "../../extension/src/lib/dev/git";
 import {
   analyzeLog,
   codeStats,
@@ -17,8 +24,8 @@ import {
   planProjectReplace,
   replaceInText,
   structuralDiff,
-} from "../../src/lib/dev/projectdev";
-import { buildMatcher } from "../../src/lib/dev/search";
+} from "../../extension/src/lib/dev/projectdev";
+import { buildMatcher } from "../../extension/src/lib/dev/search";
 import { realpath } from "node:fs/promises";
 import { tempDir } from "../helpers";
 

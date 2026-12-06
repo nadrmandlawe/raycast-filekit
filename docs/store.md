@@ -7,9 +7,9 @@
 - [ ] Optional: `npm run stress` (100,000 files)
 - [ ] Manual pass in Raycast with `npm run dev` (see the checklist in each CHANGELOG release)
 - [ ] `CHANGELOG.md` top entry uses `{PR_MERGE_DATE}`
-- [ ] Screenshots in `metadata/` (below)
+- [ ] Screenshots in `extension/metadata/` (below)
 - [ ] `author` in `package.json` is your Raycast username
-- [ ] `npm run publish` (opens a pull request against raycast/extensions)
+- [ ] `npm run publish` (runs in `extension/` and opens or updates the pull request against raycast/extensions)
 
 ## Screenshots (metadata/)
 

@@ -1,19 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { cutSpec } from "../../src/lib/actions/cut";
-import { recentTagsSpec } from "../../src/lib/macos/tags";
-import { destinationsSpec } from "../../src/lib/destinations";
-import { journalSpec } from "../../src/lib/operations/journal";
-import { lastRuleSpec, rulesSpec } from "../../src/lib/organize/rules";
-import { userScaffoldsSpec } from "../../src/lib/scaffold/engine";
-import { decodeDocument, type VersionedSpec } from "../../src/lib/storage/versioned";
-import { userTemplatesSpec } from "../../src/lib/templates/custom";
-import { typeUsageSpec } from "../../src/lib/templates/usage";
-import { runsSpec } from "../../src/lib/workflows/history";
-import { workflowsSpec } from "../../src/lib/workflows/engine";
-import { homeSpec } from "../../src/lib/home/state";
-import { mediaPresetsSpec } from "../../src/lib/media/presets";
-import { savedSearchesSpec } from "../../src/lib/search/saved";
-import { syncProfilesSpec } from "../../src/lib/sync/profiles";
+import { cutSpec } from "../../extension/src/lib/actions/cut";
+import { recentTagsSpec } from "../../extension/src/lib/macos/tags";
+import { destinationsSpec } from "../../extension/src/lib/destinations";
+import { journalSpec } from "../../extension/src/lib/operations/journal";
+import { lastRuleSpec, rulesSpec } from "../../extension/src/lib/organize/rules";
+import { userScaffoldsSpec } from "../../extension/src/lib/scaffold/engine";
+import { decodeDocument, type VersionedSpec } from "../../extension/src/lib/storage/versioned";
+import { userTemplatesSpec } from "../../extension/src/lib/templates/custom";
+import { typeUsageSpec } from "../../extension/src/lib/templates/usage";
+import { runsSpec } from "../../extension/src/lib/workflows/history";
+import { workflowsSpec } from "../../extension/src/lib/workflows/engine";
+import { homeSpec } from "../../extension/src/lib/home/state";
+import { mediaPresetsSpec } from "../../extension/src/lib/media/presets";
+import { savedSearchesSpec } from "../../extension/src/lib/search/saved";
+import { syncProfilesSpec } from "../../extension/src/lib/sync/profiles";
 
 /** Every stored document, as each released version wrote it. Loading must never throw or lose valid data. */
 const FIXTURES: [string, VersionedSpec<unknown>, string, (v: unknown) => void][] = [

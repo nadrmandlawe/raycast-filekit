@@ -1,28 +1,28 @@
 import { lstat, mkdir, readdir, readFile, readlink, symlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { listZip } from "../../src/lib/archive/zip";
-import { probeCapabilities } from "../../src/lib/convert/capabilities";
-import { copyIntoExclusive, createFile, createFolder } from "../../src/lib/filesystem/create";
+import { listZip } from "../../extension/src/lib/archive/zip";
+import { probeCapabilities } from "../../extension/src/lib/convert/capabilities";
+import { copyIntoExclusive, createFile, createFolder } from "../../extension/src/lib/filesystem/create";
 import {
   assertNotIntoItself,
   copyInto,
   publishTemp,
   renameNoReplace,
   type TransferDeps,
-} from "../../src/lib/filesystem/transfer";
-import { PRESET_RULES } from "../../src/lib/organize/rules";
-import { DEFAULT_RULES } from "../../src/lib/rename/plan";
-import { relocateAll } from "../../src/lib/rename/relocate";
-import { runFile } from "../../src/lib/shell/run";
-import { decodeDocument } from "../../src/lib/storage/versioned";
-import { checkWorkflow } from "../../src/lib/workflows/check";
-import { dryRunWorkflow } from "../../src/lib/workflows/dryrun";
-import { newWorkflow } from "../../src/lib/workflows/engine";
-import { runsSpec } from "../../src/lib/workflows/history";
-import { exampleWorkflows } from "../../src/lib/workflows/presets";
-import { isDestructive, isRelocatingStep, type WorkflowStep } from "../../src/lib/workflows/types";
-import { defaultInputValues, referencedInputs } from "../../src/lib/workflows/variables";
+} from "../../extension/src/lib/filesystem/transfer";
+import { PRESET_RULES } from "../../extension/src/lib/organize/rules";
+import { DEFAULT_RULES } from "../../extension/src/lib/rename/plan";
+import { relocateAll } from "../../extension/src/lib/rename/relocate";
+import { runFile } from "../../extension/src/lib/shell/run";
+import { decodeDocument } from "../../extension/src/lib/storage/versioned";
+import { checkWorkflow } from "../../extension/src/lib/workflows/check";
+import { dryRunWorkflow } from "../../extension/src/lib/workflows/dryrun";
+import { newWorkflow } from "../../extension/src/lib/workflows/engine";
+import { runsSpec } from "../../extension/src/lib/workflows/history";
+import { exampleWorkflows } from "../../extension/src/lib/workflows/presets";
+import { isDestructive, isRelocatingStep, type WorkflowStep } from "../../extension/src/lib/workflows/types";
+import { defaultInputValues, referencedInputs } from "../../extension/src/lib/workflows/variables";
 import { handlers, tempDir } from "../helpers";
 
 const exdev: TransferDeps = {

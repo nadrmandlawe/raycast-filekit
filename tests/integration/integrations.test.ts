@@ -3,8 +3,8 @@ import { chmod, mkdir, readFile, utimes, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import { describe, expect, it } from "vitest";
-import { raycastStorage } from "../../src/lib/storage/kv";
-import { decodeDocument } from "../../src/lib/storage/versioned";
+import { raycastStorage } from "../../extension/src/lib/storage/kv";
+import { decodeDocument } from "../../extension/src/lib/storage/versioned";
 import {
   automationsSpec,
   blockedReason,
@@ -12,16 +12,16 @@ import {
   isDue,
   newFiles,
   snapshotFolder,
-} from "../../src/lib/workflows/automation";
-import { createWorkflowStore, newWorkflow } from "../../src/lib/workflows/engine";
-import { linkWithContext, parseLaunchContext, workflowScript } from "../../src/lib/workflows/links";
-import compareDirectories from "../../src/tools/compare-directories";
-import inspectDirectory from "../../src/tools/inspect-directory";
-import previewBatchRename from "../../src/tools/preview-batch-rename";
-import previewOrganization from "../../src/tools/preview-organization";
-import runWorkflowTool, { confirmation } from "../../src/tools/run-workflow";
-import searchFiles from "../../src/tools/search-files";
-import validateWorkflow from "../../src/tools/validate-workflow";
+} from "../../extension/src/lib/workflows/automation";
+import { createWorkflowStore, newWorkflow } from "../../extension/src/lib/workflows/engine";
+import { linkWithContext, parseLaunchContext, workflowScript } from "../../extension/src/lib/workflows/links";
+import compareDirectories from "../../extension/src/tools/compare-directories";
+import inspectDirectory from "../../extension/src/tools/inspect-directory";
+import previewBatchRename from "../../extension/src/tools/preview-batch-rename";
+import previewOrganization from "../../extension/src/tools/preview-organization";
+import runWorkflowTool, { confirmation } from "../../extension/src/tools/run-workflow";
+import searchFiles from "../../extension/src/tools/search-files";
+import validateWorkflow from "../../extension/src/tools/validate-workflow";
 import { tempDir } from "../helpers";
 
 const run = promisify(execFile);

@@ -1,14 +1,19 @@
 import { readdir, readFile, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
-import { parseSipsFormats, probeCapabilities } from "../../src/lib/convert/capabilities";
-import { delimitedToJson, jsonToDelimited, jsonToYaml, yamlToJson } from "../../src/lib/convert/data";
-import { htmlToMarkdown, markdownToHtmlDocument } from "../../src/lib/convert/document";
-import { imagePropertyKeys } from "../../src/lib/convert/image";
-import { progressFromLine } from "../../src/lib/convert/media";
-import { commonConversions, conversionsFor, convertFile, outputNameFor } from "../../src/lib/convert/registry";
-import type { Capabilities } from "../../src/lib/convert/types";
-import { runFile } from "../../src/lib/shell/run";
+import { parseSipsFormats, probeCapabilities } from "../../extension/src/lib/convert/capabilities";
+import { delimitedToJson, jsonToDelimited, jsonToYaml, yamlToJson } from "../../extension/src/lib/convert/data";
+import { htmlToMarkdown, markdownToHtmlDocument } from "../../extension/src/lib/convert/document";
+import { imagePropertyKeys } from "../../extension/src/lib/convert/image";
+import { progressFromLine } from "../../extension/src/lib/convert/media";
+import {
+  commonConversions,
+  conversionsFor,
+  convertFile,
+  outputNameFor,
+} from "../../extension/src/lib/convert/registry";
+import type { Capabilities } from "../../extension/src/lib/convert/types";
+import { runFile } from "../../extension/src/lib/shell/run";
 import { handlers, tempDir } from "../helpers";
 
 let caps: Capabilities;

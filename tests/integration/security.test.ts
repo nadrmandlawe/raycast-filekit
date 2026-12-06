@@ -3,21 +3,27 @@ import { chmod, mkdir, readdir, readFile, stat, writeFile } from "node:fs/promis
 import { join } from "node:path";
 import { promisify } from "node:util";
 import { describe, expect, it } from "vitest";
-import { fingerprint } from "../../src/lib/filesystem/stat";
-import { imageMetadata } from "../../src/lib/media/kit";
-import { setMode } from "../../src/lib/macos/metadata";
-import { runJxa } from "../../src/lib/native/jxa";
-import { createJournal } from "../../src/lib/operations/journal";
-import { undoOperation } from "../../src/lib/operations/undo";
-import { pdfInfo, pdfText, redactPdf, setPdfMetadata } from "../../src/lib/pdf/kit";
-import { MAKE_TEST_PDF } from "../../src/lib/pdf/scripts";
-import { inspectPrivacy } from "../../src/lib/security/inspect";
-import { applyPreset, describeMode, modeString, octal, planPermissions } from "../../src/lib/security/permissions";
-import { sanitizeInto } from "../../src/lib/security/sanitize";
-import { entropy, luhn, mask, redactText, scanPaths, scanText } from "../../src/lib/security/secrets";
-import { inspectSignature } from "../../src/lib/security/signature";
-import { createEncryptedImage, isEncryptedImage, openEncryptedImage } from "../../src/lib/security/vault";
-import { createMemoryStore } from "../../src/lib/storage/versioned";
+import { fingerprint } from "../../extension/src/lib/filesystem/stat";
+import { imageMetadata } from "../../extension/src/lib/media/kit";
+import { setMode } from "../../extension/src/lib/macos/metadata";
+import { runJxa } from "../../extension/src/lib/native/jxa";
+import { createJournal } from "../../extension/src/lib/operations/journal";
+import { undoOperation } from "../../extension/src/lib/operations/undo";
+import { pdfInfo, pdfText, redactPdf, setPdfMetadata } from "../../extension/src/lib/pdf/kit";
+import { MAKE_TEST_PDF } from "../../extension/src/lib/pdf/scripts";
+import { inspectPrivacy } from "../../extension/src/lib/security/inspect";
+import {
+  applyPreset,
+  describeMode,
+  modeString,
+  octal,
+  planPermissions,
+} from "../../extension/src/lib/security/permissions";
+import { sanitizeInto } from "../../extension/src/lib/security/sanitize";
+import { entropy, luhn, mask, redactText, scanPaths, scanText } from "../../extension/src/lib/security/secrets";
+import { inspectSignature } from "../../extension/src/lib/security/signature";
+import { createEncryptedImage, isEncryptedImage, openEncryptedImage } from "../../extension/src/lib/security/vault";
+import { createMemoryStore } from "../../extension/src/lib/storage/versioned";
 import { fakeTrash, handlers, tempDir } from "../helpers";
 
 const run = promisify(execFile);

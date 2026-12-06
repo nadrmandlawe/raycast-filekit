@@ -1,14 +1,14 @@
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { diffLines, splitLines, unifiedDiff } from "../../src/lib/dev/diff";
-import { envExample, parseEnv, redact } from "../../src/lib/dev/env";
-import { IgnoreMatcher } from "../../src/lib/dev/ignore";
-import { inspectProject, readDependencies } from "../../src/lib/dev/inspect";
-import { detectFromBytes, detectFileType } from "../../src/lib/dev/magic";
-import { buildManifest, parseManifest, verifyManifest } from "../../src/lib/dev/manifest";
-import { pruneBackups, replaceContents } from "../../src/lib/dev/replace";
-import { buildMatcher, searchFiles } from "../../src/lib/dev/search";
+import { diffLines, splitLines, unifiedDiff } from "../../extension/src/lib/dev/diff";
+import { envExample, parseEnv, redact } from "../../extension/src/lib/dev/env";
+import { IgnoreMatcher } from "../../extension/src/lib/dev/ignore";
+import { inspectProject, readDependencies } from "../../extension/src/lib/dev/inspect";
+import { detectFromBytes, detectFileType } from "../../extension/src/lib/dev/magic";
+import { buildManifest, parseManifest, verifyManifest } from "../../extension/src/lib/dev/manifest";
+import { pruneBackups, replaceContents } from "../../extension/src/lib/dev/replace";
+import { buildMatcher, searchFiles } from "../../extension/src/lib/dev/search";
 import {
   formatJson,
   formatXml,
@@ -18,7 +18,7 @@ import {
   validateJson,
   validateXml,
   validateYaml,
-} from "../../src/lib/dev/structured";
+} from "../../extension/src/lib/dev/structured";
 import {
   base64Decode,
   base64Encode,
@@ -27,12 +27,12 @@ import {
   splitByLines,
   textStats,
   transformText,
-} from "../../src/lib/dev/text";
-import { directoryTree } from "../../src/lib/dev/tree";
-import { fingerprint } from "../../src/lib/filesystem/stat";
-import { createJournal } from "../../src/lib/operations/journal";
-import { undoOperation } from "../../src/lib/operations/undo";
-import { createMemoryStore } from "../../src/lib/storage/versioned";
+} from "../../extension/src/lib/dev/text";
+import { directoryTree } from "../../extension/src/lib/dev/tree";
+import { fingerprint } from "../../extension/src/lib/filesystem/stat";
+import { createJournal } from "../../extension/src/lib/operations/journal";
+import { undoOperation } from "../../extension/src/lib/operations/undo";
+import { createMemoryStore } from "../../extension/src/lib/storage/versioned";
 import { fakeTrash, tempDir } from "../helpers";
 
 describe("structured data", () => {

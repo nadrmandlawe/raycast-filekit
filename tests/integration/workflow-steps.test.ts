@@ -1,13 +1,13 @@
 import { mkdir, readdir, readFile, utimes, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
-import { probeCapabilities } from "../../src/lib/convert/capabilities";
-import type { Capabilities } from "../../src/lib/convert/types";
-import { PRESET_RULES } from "../../src/lib/organize/rules";
-import { DEFAULT_RULES } from "../../src/lib/rename/plan";
-import { describeQuery, runAdvancedSearch, toSpotlightQuery } from "../../src/lib/search/query";
-import { describeStep, newWorkflow, runWorkflow } from "../../src/lib/workflows/engine";
-import type { Workflow, WorkflowStep } from "../../src/lib/workflows/types";
+import { probeCapabilities } from "../../extension/src/lib/convert/capabilities";
+import type { Capabilities } from "../../extension/src/lib/convert/types";
+import { PRESET_RULES } from "../../extension/src/lib/organize/rules";
+import { DEFAULT_RULES } from "../../extension/src/lib/rename/plan";
+import { describeQuery, runAdvancedSearch, toSpotlightQuery } from "../../extension/src/lib/search/query";
+import { describeStep, newWorkflow, runWorkflow } from "../../extension/src/lib/workflows/engine";
+import type { Workflow, WorkflowStep } from "../../extension/src/lib/workflows/types";
 import { handlers, tempDir } from "../helpers";
 
 let caps: Capabilities;
@@ -156,8 +156,8 @@ describe("advanced search details", () => {
 
 describe("selected folders in workflows", () => {
   it("use the files inside a folder when a filter step leaves the folder out, in runs and dry runs", async () => {
-    const { dryRunWorkflow } = await import("../../src/lib/workflows/dryrun");
-    const { skippedNote } = await import("../../src/lib/workflows/engine");
+    const { dryRunWorkflow } = await import("../../extension/src/lib/workflows/dryrun");
+    const { skippedNote } = await import("../../extension/src/lib/workflows/engine");
     const dir = await tempDir();
     const photos = join(dir, "Photos");
     await mkdir(join(photos, "nested"), { recursive: true });
@@ -195,7 +195,7 @@ describe("selected folders in workflows", () => {
   });
 
   it("explain skipped files in dry runs", async () => {
-    const { dryRunWorkflow } = await import("../../src/lib/workflows/dryrun");
+    const { dryRunWorkflow } = await import("../../extension/src/lib/workflows/dryrun");
     const dir = await tempDir();
     await writeFile(join(dir, "a.png"), "x");
     const dry = await dryRunWorkflow([join(dir, "a.png")], wf([{ type: "convert", conversionId: "image:optimize" }]), {

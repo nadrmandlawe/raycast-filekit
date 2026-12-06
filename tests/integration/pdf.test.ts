@@ -1,8 +1,8 @@
 import { readdir, readFile, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { FileKitError } from "../../src/lib/errors";
-import { jxaError, runJxa } from "../../src/lib/native/jxa";
+import { FileKitError } from "../../extension/src/lib/errors";
+import { jxaError, runJxa } from "../../extension/src/lib/native/jxa";
 import {
   compressPdf,
   deletePages,
@@ -23,8 +23,8 @@ import {
   splitPdf,
   stampPdf,
   unlockPdf,
-} from "../../src/lib/pdf/kit";
-import { MAKE_TEST_PDF } from "../../src/lib/pdf/scripts";
+} from "../../extension/src/lib/pdf/kit";
+import { MAKE_TEST_PDF } from "../../extension/src/lib/pdf/scripts";
 import { handlers, tempDir } from "../helpers";
 
 async function makePdf(dir: string, name: string, pages: number, text = ""): Promise<string> {

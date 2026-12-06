@@ -1,7 +1,7 @@
 import { chmod, mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { copyIntoExclusive, createFile, createFolder } from "../../src/lib/filesystem/create";
+import { copyIntoExclusive, createFile, createFolder } from "../../extension/src/lib/filesystem/create";
 import { handlers, tempDir } from "../helpers";
 
 describe("createFile", () => {

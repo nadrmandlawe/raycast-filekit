@@ -2,7 +2,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach } from "vitest";
-import type { ConflictHandlers } from "../src/lib/filesystem/create";
+import type { ConflictHandlers } from "../extension/src/lib/filesystem/create";
 
 const dirs: string[] = [];
 

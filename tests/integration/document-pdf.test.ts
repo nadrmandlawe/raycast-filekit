@@ -1,19 +1,19 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
-import { probeCapabilities } from "../../src/lib/convert/capabilities";
+import { probeCapabilities } from "../../extension/src/lib/convert/capabilities";
 import {
   DOCUMENT_TYPES,
   documentPdfConverter,
   DOCUMENT_TO_PDF_IN,
   offlineHtml,
-} from "../../src/lib/convert/pdf-document";
-import { conversionsFor, convertFile } from "../../src/lib/convert/registry";
-import type { Capabilities } from "../../src/lib/convert/types";
-import { pdfInfo, pdfText } from "../../src/lib/pdf/kit";
-import { runFile } from "../../src/lib/shell/run";
-import { searchPaths } from "../../src/lib/shell/which";
-import { WORKFLOW_CONVERSIONS } from "../../src/lib/workflows/catalog";
+} from "../../extension/src/lib/convert/pdf-document";
+import { conversionsFor, convertFile } from "../../extension/src/lib/convert/registry";
+import type { Capabilities } from "../../extension/src/lib/convert/types";
+import { pdfInfo, pdfText } from "../../extension/src/lib/pdf/kit";
+import { runFile } from "../../extension/src/lib/shell/run";
+import { searchPaths } from "../../extension/src/lib/shell/which";
+import { WORKFLOW_CONVERSIONS } from "../../extension/src/lib/workflows/catalog";
 import { handlers, tempDir } from "../helpers";
 
 let caps: Capabilities;

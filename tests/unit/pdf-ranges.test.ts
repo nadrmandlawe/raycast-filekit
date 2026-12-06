@@ -8,7 +8,7 @@ import {
   splitByRanges,
   splitEvery,
   uniqueSorted,
-} from "../../src/lib/pdf/ranges";
+} from "../../extension/src/lib/pdf/ranges";
 
 describe("page lists", () => {
   it("parses numbers, ranges, open ranges and words", () => {

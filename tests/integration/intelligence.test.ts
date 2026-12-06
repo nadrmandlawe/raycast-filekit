@@ -2,9 +2,9 @@ import { writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { runJxa } from "../../src/lib/native/jxa";
-import { setPdfMetadata } from "../../src/lib/pdf/kit";
-import { MAKE_TEST_PDF } from "../../src/lib/pdf/scripts";
+import { runJxa } from "../../extension/src/lib/native/jxa";
+import { setPdfMetadata } from "../../extension/src/lib/pdf/kit";
+import { MAKE_TEST_PDF } from "../../extension/src/lib/pdf/scripts";
 import {
   planFromRules,
   planPrompt,
@@ -12,14 +12,14 @@ import {
   PLAN_SYSTEM,
   safeFolder,
   validatePlan,
-} from "../../src/lib/intelligence/plan";
+} from "../../extension/src/lib/intelligence/plan";
 import {
   type AiSettings,
   type Completer,
   completerFor,
   extractJson,
   isLocalUrl,
-} from "../../src/lib/intelligence/providers";
+} from "../../extension/src/lib/intelligence/providers";
 import {
   classifyByRules,
   cleanTitle,
@@ -29,8 +29,8 @@ import {
   suggestNames,
   summarize,
   titleFromText,
-} from "../../src/lib/intelligence/smart";
-import { validateWorkflow } from "../../src/lib/workflows/engine";
+} from "../../extension/src/lib/intelligence/smart";
+import { validateWorkflow } from "../../extension/src/lib/workflows/engine";
 import { tempDir } from "../helpers";
 
 const HOME = homedir();

@@ -1,22 +1,22 @@
 import { mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
-import { probeCapabilities } from "../../src/lib/convert/capabilities";
-import type { Capabilities } from "../../src/lib/convert/types";
-import { BUILT_IN_SCAFFOLDS } from "../../src/lib/scaffold/builtin";
+import { probeCapabilities } from "../../extension/src/lib/convert/capabilities";
+import type { Capabilities } from "../../extension/src/lib/convert/types";
+import { BUILT_IN_SCAFFOLDS } from "../../extension/src/lib/scaffold/builtin";
 import {
   captureFolder,
   createProject,
   safeRelativePath,
   scaffoldVariables,
   validateScaffold,
-} from "../../src/lib/scaffold/engine";
-import { bundleSummary, combine, parseBundle, serializeBundle } from "../../src/lib/settings/bundle";
-import { which } from "../../src/lib/shell/which";
-import { newTemplateId, upsertTemplate, validateTemplate } from "../../src/lib/templates/custom";
-import { allTemplates, matchTemplateForName } from "../../src/lib/templates/registry";
-import { DEFAULT_RULES } from "../../src/lib/rename/plan";
-import { describeStep, newWorkflow, runWorkflow, validateWorkflow } from "../../src/lib/workflows/engine";
+} from "../../extension/src/lib/scaffold/engine";
+import { bundleSummary, combine, parseBundle, serializeBundle } from "../../extension/src/lib/settings/bundle";
+import { which } from "../../extension/src/lib/shell/which";
+import { newTemplateId, upsertTemplate, validateTemplate } from "../../extension/src/lib/templates/custom";
+import { allTemplates, matchTemplateForName } from "../../extension/src/lib/templates/registry";
+import { DEFAULT_RULES } from "../../extension/src/lib/rename/plan";
+import { describeStep, newWorkflow, runWorkflow, validateWorkflow } from "../../extension/src/lib/workflows/engine";
 import { handlers, tempDir } from "../helpers";
 
 let caps: Capabilities;
@@ -34,7 +34,7 @@ function run(argv) {
   $.CGImageDestinationFinalize(dest);
   return "ok";
 }`;
-  const { runFile } = await import("../../src/lib/shell/run");
+  const { runFile } = await import("../../extension/src/lib/shell/run");
   await runFile("/usr/bin/osascript", ["-l", "JavaScript", "-e", script, path, String(size)]);
 }
 
@@ -251,7 +251,7 @@ describe("settings import and export", () => {
 describe("project template text format", () => {
   it("parses files, executables, folders and escaped markers", async () => {
     const { parseScaffoldText, formatScaffoldText, SCAFFOLD_TEXT_EXAMPLE } =
-      await import("../../src/lib/scaffold/text");
+      await import("../../extension/src/lib/scaffold/text");
     const parsed = parseScaffoldText(SCAFFOLD_TEXT_EXAMPLE);
     expect(parsed.files.map((f) => f.path)).toEqual(["README.md", "src/main.ts", "scripts/setup.sh"]);
     expect(parsed.files[2].executable).toBe(true);
@@ -267,7 +267,7 @@ describe("project template text format", () => {
 
 describe("backups and shared collections", () => {
   it("round-trips extras and history, and marks collections", async () => {
-    const { collectionParts } = await import("../../src/lib/settings/bundle");
+    const { collectionParts } = await import("../../extension/src/lib/settings/bundle");
     const wfl = { ...newWorkflow("Share me"), steps: [{ type: "compress" as const }] };
     const base = {
       templates: [],

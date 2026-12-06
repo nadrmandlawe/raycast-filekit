@@ -1,13 +1,13 @@
 import { readdir, readFile, stat, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
-import { probeCapabilities } from "../../src/lib/convert/capabilities";
-import { conversionsFor, convertFile } from "../../src/lib/convert/registry";
-import type { Capabilities } from "../../src/lib/convert/types";
-import { fingerprint } from "../../src/lib/filesystem/stat";
-import { createJournal } from "../../src/lib/operations/journal";
-import { undoOperation } from "../../src/lib/operations/undo";
-import { createMemoryStore } from "../../src/lib/storage/versioned";
+import { probeCapabilities } from "../../extension/src/lib/convert/capabilities";
+import { conversionsFor, convertFile } from "../../extension/src/lib/convert/registry";
+import type { Capabilities } from "../../extension/src/lib/convert/types";
+import { fingerprint } from "../../extension/src/lib/filesystem/stat";
+import { createJournal } from "../../extension/src/lib/operations/journal";
+import { undoOperation } from "../../extension/src/lib/operations/undo";
+import { createMemoryStore } from "../../extension/src/lib/storage/versioned";
 import {
   changeFrameRate,
   editAudioTags,
@@ -17,9 +17,9 @@ import {
   normalizeAudio,
   probeStreams,
   waveform,
-} from "../../src/lib/media/kit";
-import { runFile } from "../../src/lib/shell/run";
-import { searchPaths, which } from "../../src/lib/shell/which";
+} from "../../extension/src/lib/media/kit";
+import { runFile } from "../../extension/src/lib/shell/run";
+import { searchPaths, which } from "../../extension/src/lib/shell/which";
 import { fakeTrash, handlers, tempDir } from "../helpers";
 
 /**

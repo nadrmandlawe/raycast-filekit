@@ -31,7 +31,7 @@ export const environment = {
   ownerOrAuthorName: "test",
   commandName: "test",
   // createDeeplink reads ../package.json from here.
-  assetsPath: new URL("../../assets", import.meta.url).pathname,
+  assetsPath: new URL("../../extension/assets", import.meta.url).pathname,
   raycastVersion: "1.0.0",
   isDevelopment: true,
   appearance: "dark",

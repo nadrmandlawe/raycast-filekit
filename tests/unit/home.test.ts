@@ -1,12 +1,12 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { COMMAND_CATEGORY } from "../../src/lib/home/catalog";
-import { homeSpec, pushRecentItem, togglePinned } from "../../src/lib/home/state";
-import { folderKind, suggestActions } from "../../src/lib/home/suggest";
-import { decodeDocument } from "../../src/lib/storage/versioned";
+import { COMMAND_CATEGORY } from "../../extension/src/lib/home/catalog";
+import { homeSpec, pushRecentItem, togglePinned } from "../../extension/src/lib/home/state";
+import { folderKind, suggestActions } from "../../extension/src/lib/home/suggest";
+import { decodeDocument } from "../../extension/src/lib/storage/versioned";
 
-const pkg = JSON.parse(readFileSync(join(__dirname, "../../package.json"), "utf8")) as {
+const pkg = JSON.parse(readFileSync(join(__dirname, "../../extension/package.json"), "utf8")) as {
   commands: { name: string; disabledByDefault?: boolean }[];
 };
 

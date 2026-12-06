@@ -8,16 +8,16 @@ import {
   readTextContents,
   relativeBaseLabel,
   shellQuote,
-} from "../../src/lib/actions/paths";
+} from "../../extension/src/lib/actions/paths";
 import {
   addFavorite,
   destinationsSpec,
   moveFavorite,
   pushRecentDestination,
   removeFavorite,
-} from "../../src/lib/destinations";
-import { parsePathList } from "../../src/lib/finder/selection-parse";
-import { decodeDocument } from "../../src/lib/storage/versioned";
+} from "../../extension/src/lib/destinations";
+import { parsePathList } from "../../extension/src/lib/finder/selection-parse";
+import { decodeDocument } from "../../extension/src/lib/storage/versioned";
 import { tempDir } from "../helpers";
 
 describe("formatPaths", () => {

@@ -2,12 +2,12 @@ import fc from "fast-check";
 import { mkdir, readdir, readFile, rm, utimes, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { nameKey } from "../../src/lib/filesystem/names";
-import { DEFAULT_RULES, planRenames, type RenameRules } from "../../src/lib/rename/plan";
-import { relocateAll } from "../../src/lib/rename/relocate";
-import { compareFolders, VERSIONS_DIR } from "../../src/lib/sync/compare";
-import { executeSync } from "../../src/lib/sync/execute";
-import { planOneWay } from "../../src/lib/sync/plan";
+import { nameKey } from "../../extension/src/lib/filesystem/names";
+import { DEFAULT_RULES, planRenames, type RenameRules } from "../../extension/src/lib/rename/plan";
+import { relocateAll } from "../../extension/src/lib/rename/relocate";
+import { compareFolders, VERSIONS_DIR } from "../../extension/src/lib/sync/compare";
+import { executeSync } from "../../extension/src/lib/sync/execute";
+import { planOneWay } from "../../extension/src/lib/sync/plan";
 import { handlers, tempDir } from "../helpers";
 
 /**
