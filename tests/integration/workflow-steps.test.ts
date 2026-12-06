@@ -153,3 +153,57 @@ describe("advanced search details", () => {
     );
   });
 });
+
+describe("selected folders in workflows", () => {
+  it("use the files inside a folder when a filter step leaves the folder out, in runs and dry runs", async () => {
+    const { dryRunWorkflow } = await import("../../src/lib/workflows/dryrun");
+    const { skippedNote } = await import("../../src/lib/workflows/engine");
+    const dir = await tempDir();
+    const photos = join(dir, "Photos");
+    await mkdir(join(photos, "nested"), { recursive: true });
+    for (const n of ["b.png", "a.png", "notes.txt", ".hidden.png"]) await writeFile(join(photos, n), "x");
+    await writeFile(join(photos, "nested", "deep.png"), "x");
+    const steps: WorkflowStep[] = [{ type: "filter", filter: { kinds: ["Images"] } }];
+    const run = await runWorkflow([photos], wf(steps), {
+      caps,
+      handlers: handlers().handlers,
+      quality: 80,
+      rules: PRESET_RULES,
+    });
+    expect(run.paths).toEqual([join(photos, "a.png"), join(photos, "b.png")]);
+    expect(run.logs[0].notes).toEqual(["2 files from Photos", "1 left out"]);
+    const dry = await dryRunWorkflow([photos], wf(steps), { caps, rules: PRESET_RULES, inputs: {}, reviewDir: dir });
+    expect(dry[0].outputs).toEqual([join(photos, "a.png"), join(photos, "b.png")]);
+    expect(dry[0].notes).toEqual(["2 files from Photos"]);
+    // A folder that does match the filter is kept as it is.
+    const folders = await runWorkflow([photos], wf([{ type: "filter", filter: { includeFolders: true } }]), {
+      caps,
+      handlers: handlers().handlers,
+      quality: 80,
+      rules: PRESET_RULES,
+    });
+    expect(folders.paths).toEqual([photos]);
+    expect(
+      skippedNote(
+        new Map([
+          ["png", 2],
+          ["", 1],
+          ["gif", 1],
+        ]),
+      ),
+    ).toBe("4 skipped: this step doesn't take PNG, extensionless or GIF files");
+  });
+
+  it("explain skipped files in dry runs", async () => {
+    const { dryRunWorkflow } = await import("../../src/lib/workflows/dryrun");
+    const dir = await tempDir();
+    await writeFile(join(dir, "a.png"), "x");
+    const dry = await dryRunWorkflow([join(dir, "a.png")], wf([{ type: "convert", conversionId: "image:optimize" }]), {
+      caps,
+      rules: PRESET_RULES,
+      inputs: {},
+      reviewDir: dir,
+    });
+    expect(dry[0].notes).toEqual(["1 skipped: this step doesn't take PNG files"]);
+  });
+});

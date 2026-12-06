@@ -177,7 +177,7 @@ describe("workflows", () => {
       handlers: handlers().handlers,
       quality: 80,
     });
-    expect(result.notes[0]).toMatch(/2 files skipped/);
+    expect(result.notes[0]).toMatch(/2 skipped: this step doesn't take TXT files/);
     expect(result.paths).toEqual([join(dir, "out/Archive.zip")]);
     expect((await readdir(dir)).sort()).toEqual(["2026-a.txt", "2026-b.txt", "out"]);
     expect(result.records.map((r) => r.type)).toEqual(["rename", "compress", "move"]);

@@ -5,6 +5,7 @@ import type { Capabilities } from "../convert/types";
 import { dataFormatOf } from "../dev/structured";
 import { candidateName, extensionOf } from "../filesystem/names";
 import { compileFilter } from "../filter/filter";
+import { filesInside, skippedNote } from "./engine";
 import { expandHome } from "../finder/context";
 import { renderDestination } from "../organize/plan";
 import type { OrganizeRule } from "../organize/types";
@@ -68,7 +69,23 @@ export async function dryRunWorkflow(
     switch (step.type) {
       case "filter": {
         const m = compileFilter(step.filter);
-        out = items.filter((i) => m({ name: name(i), isDir: i.isDir, size: i.size, mtimeMs: i.mtimeMs }));
+        const fits = (i: VItem) => m({ name: name(i), isDir: i.isDir, size: i.size, mtimeMs: i.mtimeMs });
+        out = [];
+        for (const i of items) {
+          if (fits(i)) out.push(i);
+          else if (i.isDir) {
+            // Same as running it: a selected folder stands for the files in it.
+            const inside = await Promise.all(
+              (await filesInside(i.path)).map(async (p) => {
+                const s = await lstat(p);
+                return { path: p, isDir: false, size: s.size, mtimeMs: s.mtimeMs, birthtimeMs: s.birthtimeMs };
+              }),
+            );
+            const found = inside.filter(fits);
+            out.push(...found);
+            notes.push(`${found.length} ${found.length === 1 ? "file" : "files"} from ${name(i)}`);
+          }
+        }
         pass = [];
         break;
       }
@@ -84,8 +101,16 @@ export async function dryRunWorkflow(
             ),
           };
         });
-        if (out.every((o, k) => o.path === targets[k].path) && targets.length)
-          notes.push("No file here can be converted that way");
+        {
+          const skipped = new Map<string, number>();
+          for (const [k, o] of out.entries()) {
+            if (o.path === targets[k].path) {
+              const ext = extensionOf(name(o));
+              skipped.set(ext, (skipped.get(ext) ?? 0) + 1);
+            }
+          }
+          if (skipped.size) notes.push(skippedNote(skipped));
+        }
         break;
       case "rename": {
         const listing = new Map<string, string[]>();

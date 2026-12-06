@@ -154,7 +154,7 @@ describe("workflow helpers", () => {
     expect(r[0].outputs.map((p) => p.slice(dir.length + 1))).toEqual(["out/a 2.json", "out/proj"]);
     expect(r[5].outputs[0]).toMatch(/Code\/a 2\.json$/);
     expect(r[6].notes).toEqual(["The rule no longer exists"]);
-    expect(r[7].notes).toEqual(["No file here can be converted that way"]);
+    expect(r[7].notes).toEqual(["2 skipped: this step doesn't take JSON or extensionless files"]);
     expect(r[9].outputs[0]).toMatch(/pkg\.zip$/);
     expect(r[10].outputs[0]).toBe(join(dir, "Review/pkg.zip"));
     expect(await readdir(join(dir, "out"))).toEqual(["a.json"]);

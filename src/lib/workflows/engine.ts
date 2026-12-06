@@ -125,6 +125,23 @@ export interface WorkflowResult {
   failedStep?: number;
 }
 
+/** The visible files directly inside a folder (not in its subfolders), sorted by name. */
+export async function filesInside(dir: string): Promise<string[]> {
+  const entries = await readdir(dir, { withFileTypes: true }).catch(() => []);
+  return entries
+    .filter((e) => e.isFile() && !e.name.startsWith("."))
+    .map((e) => `${dir}/${e.name}`)
+    .sort((a, b) => a.localeCompare(b));
+}
+
+/** "8 skipped: this step doesn't take PNG files". */
+export function skippedNote(byExtension: Map<string, number>): string {
+  const total = [...byExtension.values()].reduce((a, b) => a + b, 0);
+  const kinds = [...byExtension.keys()].map((e) => (e ? e.toUpperCase() : "extensionless"));
+  const list = kinds.length > 1 ? `${kinds.slice(0, -1).join(", ")} or ${kinds.at(-1)}` : kinds[0];
+  return `${total} skipped: this step doesn't take ${list} files`;
+}
+
 async function entryOf(
   path: string,
 ): Promise<
@@ -218,18 +235,34 @@ async function execStep(
     case "filter": {
       const match = compileFilter(step.filter);
       const entries = await Promise.all(items.map(entryOf));
-      const kept = items.filter((_, i) => match(entries[i]));
-      if (kept.length < items.length) notes.push(`${items.length - kept.length} left out`);
+      const kept: string[] = [];
+      let left = 0;
+      for (const [i, item] of items.entries()) {
+        if (match(entries[i])) {
+          kept.push(item);
+        } else if (entries[i].isDir) {
+          // A selected folder stands for the files in it, so "Photos" works like selecting the photos.
+          const inside = await filesInside(item);
+          const found = (await Promise.all(inside.map(entryOf))).filter(match).map((e) => e.path);
+          kept.push(...found);
+          notes.push(`${found.length} ${found.length === 1 ? "file" : "files"} from ${basename(item)}`);
+          left += inside.length - found.length;
+        } else {
+          left += 1;
+        }
+      }
+      if (left) notes.push(`${left} left out`);
       return { outputs: kept, records: [], notes };
     }
     case "convert": {
       const items2: OperationItem[] = [];
       const made: string[] = [];
       const consumed: string[] = [];
-      let unsupported = 0;
+      const unsupported = new Map<string, number>();
       const run = async (path: string) => {
-        if (!conversionsFor(extensionOf(basename(path)), ctx.caps).has(step.conversionId)) {
-          unsupported += 1;
+        const ext = extensionOf(basename(path));
+        if (!conversionsFor(ext, ctx.caps).has(step.conversionId)) {
+          unsupported.set(ext, (unsupported.get(ext) ?? 0) + 1);
           return path;
         }
         const result = await convertFile(
@@ -253,7 +286,7 @@ async function execStep(
             for (const t of targets) out.push(await run(t));
             return out;
           })();
-      if (unsupported) notes.push(`${unsupported} file${unsupported === 1 ? "" : "s"} skipped (not convertible)`);
+      if (unsupported.size) notes.push(skippedNote(unsupported));
       return {
         outputs: [...outputs, ...passThrough],
         records: items2.length ? [{ type: "convert", label, items: items2 }] : [],

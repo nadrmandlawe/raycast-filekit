@@ -1,3 +1,4 @@
+import { tildePath } from "../../lib/actions/paths";
 import {
   Action,
   ActionPanel,
@@ -60,7 +61,7 @@ export function RunResultView({
     outputs.length
       ? `## Results\n\n${outputs
           .slice(0, 50)
-          .map((p) => `- \`${p}\``)
+          .map((p) => `- \`${tildePath(p)}\``)
           .join("\n")}${outputs.length > 50 ? `\n- …and ${outputs.length - 50} more` : ""}`
       : ""
   }`;
