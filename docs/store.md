@@ -15,13 +15,58 @@
 
 Raycast wants 2000 × 1250 PNGs taken with Raycast's own Window Capture (⌘⇧⌥M in the Raycast window), at most 6. Suggested shots, in dark appearance:
 
-1. **FileKit Home** with suggestions for a selected folder, pins and recent activity
-2. **PDF Toolkit** for three selected PDFs (Page Operations and Processing sections)
-3. **Compare & Sync** comparison counters for a project and its backup
+Lead with what no other extension does (previewed, chained, undoable file work), then the toolkits:
+
+1. **Workflow run preview**: "Prepare Images for Web" showing each step before it runs
+2. **FileKit Home**: suggestions for the selection, and Recent Activity with Undo on each item
+3. **Ask FileKit** plan for "move PDFs older than 30 days to Archive, optimize images larger than 5 MB"
 4. **Smart Organize** preview of a messy Downloads folder grouped by destination
-5. **Ask FileKit** plan for "move PDFs older than 30 days to Archive, optimize images larger than 5 MB"
-6. **Security & Privacy** privacy report for a photo with location and camera details
+5. **Compare & Sync** counters for a project and its backup (replaced files kept aside)
+6. **PDF Toolkit** for three selected PDFs, with its tool icons
 
 ## Which commands to keep visible
 
 18 commands are on by default (`disabledByDefault` in package.json): FileKit (Home), New File, Quick New File, New Folder, Undo Last FileKit Operation, File Actions, Organize Toolkit, Finder Toolkit, Developer Toolkit, Workflows & Automation, Copy Path, Batch Rename, Convert Files, PDF Toolkit, Media Toolkit, Security & Privacy, Search Files, and Run FileKit Automations (a background command that must stay enabled for automations). The other 51 are off by default and grouped into toolkits (Organize, Finder, Developer, Workflows & Automation, plus the PDF, Media and Security toolkits), which open them in place, so they work without being turned on. People can still turn any of them on in Raycast Settings → Extensions → FileKit to give it a hotkey. Tests in `tests/unit/home.test.ts` and `tests/unit/toolkits.test.ts` pin this list and check every hidden command belongs somewhere.
+
+## Overlap with Store extensions (read before submitting)
+
+Raycast rejects a new extension when "there is an extension on our Store providing very similar value" and asks authors to contribute to it instead ([guidelines](https://manual.raycast.com/extensions-guidelines)). FileKit touches many areas that single-purpose extensions already cover, so a reviewer will very likely ask about this. Checked against the Store on 2026-12-06:
+
+| FileKit area                   | Similar Store extensions                                       |
+| ------------------------------ | -------------------------------------------------------------- |
+| New File, templates            | Easy New File, Finder Utilities, Finder File Actions           |
+| Copy Path                      | Copy Path                                                      |
+| Copy to / Move to              | Finder File Actions, Folder Search, Files Shelf                |
+| Batch Rename                   | Regex Batch Renamer, Slugify File / Folder Names, Files Shelf  |
+| Organize, duplicates, cleanup  | File Tidy, Folder Organizer, File Organizer, Downloads Manager |
+| Compress / Extract             | Archiver                                                       |
+| Images                         | Image Modification, ImageOptim, Zipic, Compresto               |
+| Video and audio                | Media Converter, Video Converter, FFmpeg                       |
+| PDF                            | PDF Tools, iLovePDF, Compress PDF                              |
+| Text recognition               | ScreenOCR, Easy OCR                                            |
+| Compare & Sync                 | Sync Folders                                                   |
+| File Info, metadata, checksums | File Info, Exif Viewer, Checksum                               |
+| Export Project Context         | Project Code to Text                                           |
+| File browsing, Quick Look      | File Manager                                                   |
+
+What none of them has, and what can't be added to any one of them, is the shared engine: one undo history across every operation, workflows whose steps come from every area (and run on a schedule, a watched folder, a deeplink or from Raycast AI), and plans shown before anything changes. The individual tools are the building blocks of those workflows, which is why they live in one extension. The case only holds if the submission leads with it, so:
+
+- The Store description, README and first screenshots lead with workflows, previews and undo, not with the list of tools.
+- Overlapping single-purpose commands are off by default and grouped into toolkits, so FileKit doesn't crowd root search with near-copies of other extensions' commands.
+- Answer the overlap question up front in the pull request (draft below) instead of waiting for the review comment.
+
+Expect the reviewer may still ask for some parts to go elsewhere. The parts that most resemble one existing extension, and could be dropped from the first submission without hurting the workflow story, are Copy Path (Copy Path), Export Project Context (Project Code to Text) and the PDF page operations (PDF Tools). Decide before submitting whether you'd accept that.
+
+### Pull request description (draft)
+
+> **FileKit: file work you can preview, chain and undo**
+>
+> FileKit runs file operations on the Finder selection and chains them into workflows: for example resize → remove location → zip → move, or "organize PDFs older than 30 days into Archive". Every operation shows a preview first, never overwrites, and goes into one history, so anything FileKit did can be undone, whichever tool did it.
+>
+> **Overlap with existing extensions.** Some building blocks overlap with single-purpose extensions (for example Easy New File, Regex Batch Renamer, File Tidy, Archiver, Image Modification, PDF Tools, Sync Folders). FileKit's value is the engine they share, which can't be contributed to any one of them:
+>
+> - one undo history across creating, renaming, moving, converting, organizing, syncing and editing, which checks files are unchanged before restoring;
+> - workflows whose steps come from all of these areas, run on the selection, a schedule, a watched folder, a deeplink or Raycast AI (`@filekit`), and can be rolled back as a whole;
+> - a plan for every bulk change (organize, rename, sync, AI requests) before anything moves.
+>
+> To avoid crowding root search, only 18 commands are on by default; the rest are grouped into toolkits. Everything runs locally; ffmpeg and Ghostscript are optional. Happy to move any part that you feel belongs in an existing extension.

@@ -2,11 +2,19 @@
 
 ![FileKit icon](assets/extension-icon@dark.png)
 
-**Your everyday file operations, one keystroke away.**
+**File work you can preview, chain and undo.**
 
-FileKit is a keyboard-first file toolkit for Raycast. Create files from templates or the clipboard, act on your Finder selection, rename in bulk, zip and extract safely, convert between formats, scaffold projects and chain it all into workflows, without leaving the keyboard.
+FileKit runs file operations on your Finder selection and lets you chain them into workflows: resize → remove location → zip → move, or "organize PDFs older than 30 days into Archive". Every step shows a preview first, nothing is ever overwritten, and one history undoes any of it, whichever tool made the change.
 
-Everything runs on your Mac. Nothing is ever overwritten silently, and core features need no extra installs.
+Everything runs on your Mac. Core features need no extra installs; ffmpeg and Ghostscript add more formats if you have them.
+
+## What makes it different
+
+- **One undo for everything.** Creating, renaming, moving, converting, organizing, syncing and editing all go into the same history. Undo checks the files haven't changed since and refuses rather than lose your work.
+- **Workflows.** Any operation can be a step. Run a workflow on the selection, from a deeplink, on a schedule or when files land in a folder, and roll a whole run back.
+- **Plans before changes.** Smart Organize, Batch Rename, Compare & Sync and Ask FileKit show exactly what will happen, item by item, before anything moves.
+- **Never overwrites.** A name that's taken gets a free one (`notes 2.md`); sync moves replaced files aside instead of deleting them.
+- **AI is optional.** Ask FileKit understands plain requests with built-in rules; Raycast AI, Ollama or an OpenAI-compatible service can help, but only to propose a plan you review. Raycast AI can also use FileKit's tools with `@filekit`.
 
 ## Start here
 
