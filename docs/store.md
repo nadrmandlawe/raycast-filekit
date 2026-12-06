@@ -19,7 +19,7 @@ Lead with what no other extension does (previewed, chained, undoable file work),
 
 1. **Workflow run preview**: Workflows & Automation → Run Workflow → "Prepare Images for Web" on about 8 demo photos, on the screen that shows each step before it runs.
 2. **FileKit Home**: a demo folder selected in Finder, showing "Suggested for …" and "Recent Activity" with a few operations (rename, convert, move) that can each be undone. Do those operations first so the list is filled.
-3. **Ask FileKit**: the plan for "move PDFs older than 30 days to Archive and optimize images larger than 5 MB", with the steps and the file counts.
+3. **FileKit History**: after renaming, converting, moving and zipping a few demo files, the list of operations with Undo on each (needs no Raycast Pro)
 4. **Smart Organize**: the preview of a messy demo "Downloads" folder (PDFs, images, zips, installers, screenshots) grouped by destination.
 5. **Compare & Sync**: a demo project and its backup, with the counters (new, changed, only in backup) and the per-file plan.
 6. **PDF Toolkit**: three demo PDFs selected, showing the documents with page counts and the tool icons.
