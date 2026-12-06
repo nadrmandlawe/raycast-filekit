@@ -13,16 +13,16 @@
 
 ## Screenshots (metadata/)
 
-Raycast wants 2000 × 1250 PNGs taken with Raycast's own Window Capture (⌘⇧⌥M in the Raycast window), at most 6. Suggested shots, in dark appearance:
+Raycast's rules: at most 6, 2000 × 1250 PNG, taken with Raycast's **Capture Window** command (give it a hotkey such as ⌘⇧⌥M, tick **Save to Metadata**) while running `npm run dev`. Use one wallpaper with good contrast for all of them, one theme for all of them, no other apps in the shot, and no personal data (use a demo folder, not your real Downloads or Documents).
 
 Lead with what no other extension does (previewed, chained, undoable file work), then the toolkits:
 
-1. **Workflow run preview**: "Prepare Images for Web" showing each step before it runs
-2. **FileKit Home**: suggestions for the selection, and Recent Activity with Undo on each item
-3. **Ask FileKit** plan for "move PDFs older than 30 days to Archive, optimize images larger than 5 MB"
-4. **Smart Organize** preview of a messy Downloads folder grouped by destination
-5. **Compare & Sync** counters for a project and its backup (replaced files kept aside)
-6. **PDF Toolkit** for three selected PDFs, with its tool icons
+1. **Workflow run preview**: Workflows & Automation → Run Workflow → "Prepare Images for Web" on about 8 demo photos, on the screen that shows each step before it runs.
+2. **FileKit Home**: a demo folder selected in Finder, showing "Suggested for …" and "Recent Activity" with a few operations (rename, convert, move) that can each be undone. Do those operations first so the list is filled.
+3. **Ask FileKit**: the plan for "move PDFs older than 30 days to Archive and optimize images larger than 5 MB", with the steps and the file counts.
+4. **Smart Organize**: the preview of a messy demo "Downloads" folder (PDFs, images, zips, installers, screenshots) grouped by destination.
+5. **Compare & Sync**: a demo project and its backup, with the counters (new, changed, only in backup) and the per-file plan.
+6. **PDF Toolkit**: three demo PDFs selected, showing the documents with page counts and the tool icons.
 
 ## Which commands to keep visible
 
