@@ -476,10 +476,11 @@
       "name": "run-automations",
       "title": "Run FileKit Automations",
       "subtitle": "FileKit",
-      "description": "Runs workflows you set to run on a schedule or on new files in a folder. Raycast runs it every 10 minutes in the background; keep it enabled for automations to work.",
+      "description": "Runs workflows you set to run on a schedule or on new files in a folder. Off until you need it: turn it on after setting up an automation, and Raycast runs it every 10 minutes.",
       "mode": "no-view",
       "interval": "10m",
-      "icon": "run-workflow.png"
+      "icon": "run-workflow.png",
+      "disabledByDefault": true
     },
     {
       "name": "import-export-settings",

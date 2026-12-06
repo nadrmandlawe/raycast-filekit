@@ -41,6 +41,7 @@ import OperationHistory from "../../operation-history";
 import PasteHere from "../../paste-here";
 import ProjectInspector from "../../project-inspector";
 import QuickLook from "../../quick-look";
+import RunAutomations from "../../run-automations";
 import RunWorkflow from "../../run-workflow";
 import SearchInFiles from "../../search-in-files";
 import SelectFiles from "../../select-files";
@@ -173,6 +174,7 @@ export const TOOLKITS: Toolkit[] = [
           view("manage-workflows", ManageWorkflows),
           view("ask-filekit", AskFileKit),
           view("manage-templates", ManageTemplates),
+          run("run-automations", RunAutomations),
         ],
       },
       {

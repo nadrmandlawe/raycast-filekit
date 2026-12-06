@@ -219,6 +219,7 @@ export const ASSET_ICON: Record<string, string> = {
   "pdf-toolkit": "pdf-toolkit.png",
   "merge-pdfs": "pdf-toolkit.png",
   "images-to-pdf": "pdf-toolkit.png",
+  "document-to-pdf": "pdf-toolkit.png",
   "recognize-text": "recognize-text.png",
   "media-toolkit": "media-toolkit.png",
   "media-info": "media-toolkit.png",

@@ -271,3 +271,17 @@ describe("dry run, checks, presets and sharing", () => {
     expect(report).toContain("| ✗ | Compress \\| zip | 2 | 0 | 1.5 s | **boom** |");
   });
 });
+
+describe("background runner check", () => {
+  it("knows whether Raycast has run automations recently", async () => {
+    const { backgroundRunsActive, noteBackgroundRun } = await import("../../src/lib/workflows/automation");
+    const storage = createMemoryStore();
+    const now = 1_700_000_000_000;
+    expect(await backgroundRunsActive(storage, now)).toBe(false);
+    await noteBackgroundRun(storage, now);
+    expect(await backgroundRunsActive(storage, now + 10 * 60_000)).toBe(true);
+    expect(await backgroundRunsActive(storage, now + 30 * 60_000)).toBe(false);
+    await storage.setItem("automations-heartbeat", "junk");
+    expect(await backgroundRunsActive(storage, now)).toBe(false);
+  });
+});

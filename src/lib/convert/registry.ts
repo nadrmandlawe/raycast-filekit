@@ -6,6 +6,7 @@ import { extensionOf, splitName } from "../filesystem/names";
 import { publishTemp, tempPathIn } from "../filesystem/transfer";
 import { dataConverter } from "./data";
 import { markdownConverter, textutilConverter } from "./document";
+import { documentPdfConverter } from "./pdf-document";
 import { imageIOConverter, sipsConverter, webpConverter } from "./image";
 import { afconvertConverter, avconvertConverter, ffmpegConverter } from "./media";
 import { type Capabilities, type Conversion, type ConversionOptions, type Converter, GROUP_ORDER } from "./types";
@@ -17,6 +18,7 @@ export const CONVERTERS: readonly Converter[] = [
   imageIOConverter,
   markdownConverter,
   textutilConverter,
+  documentPdfConverter,
   dataConverter,
   avconvertConverter,
   afconvertConverter,

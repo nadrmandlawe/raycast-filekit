@@ -1,4 +1,15 @@
-import { Action, ActionPanel, Form, Icon, showHUD, showInFinder, showToast, Toast, useNavigation } from "@raycast/api";
+import {
+  Action,
+  ActionPanel,
+  Form,
+  Icon,
+  openExtensionPreferences,
+  showHUD,
+  showInFinder,
+  showToast,
+  Toast,
+  useNavigation,
+} from "@raycast/api";
 import { createDeeplink, usePromise } from "@raycast/utils";
 import { homedir } from "node:os";
 import { join } from "node:path";
@@ -10,6 +21,7 @@ import type { Preferences } from "../../lib/prefs";
 import { raycastStorage } from "../../lib/storage/kv";
 import {
   type Automation,
+  backgroundRunsActive,
   createAutomationStateStore,
   createAutomationStore,
   MIN_EVERY_MINUTES,
@@ -27,6 +39,7 @@ export function AutomationForm({ workflow }: { workflow: Workflow }) {
   const { data, isLoading } = usePromise(async () => ({
     automation: (await store().read()).find((a) => a.workflowId === workflow.id),
     state: (await createAutomationStateStore(raycastStorage).read())[workflow.id],
+    active: await backgroundRunsActive(raycastStorage),
   }));
   const [kind, setKind] = useState<Automation["kind"]>("watch");
   const destructive = workflow.steps.some(isDestructive);
@@ -52,11 +65,21 @@ export function AutomationForm({ workflow }: { workflow: Workflow }) {
       // Start fresh, so only files added from now on are processed.
       await createAutomationStateStore(raycastStorage).update((s) => ({ ...s, [workflow.id]: {} }));
     }
-    await showToast({
-      style: Toast.Style.Success,
-      title: v.enabled ? "Automation on" : "Automation saved (paused)",
-      message: "Runs show up in Workflow History",
-    });
+    if (v.enabled && !data?.active) {
+      // The background runner is off by default, so nothing runs in the background until it's needed.
+      await showToast({
+        style: Toast.Style.Success,
+        title: "Automation saved: one more step",
+        message: "Turn on “Run FileKit Automations” in Raycast Settings so it can run in the background",
+        primaryAction: { title: "Open FileKit Settings", onAction: () => void openExtensionPreferences() },
+      });
+    } else {
+      await showToast({
+        style: Toast.Style.Success,
+        title: v.enabled ? "Automation on" : "Automation saved (paused)",
+        message: "Runs show up in Workflow History",
+      });
+    }
     pop();
   }
   async function remove() {
@@ -72,6 +95,12 @@ export function AutomationForm({ workflow }: { workflow: Workflow }) {
       actions={
         <ActionPanel>
           <Action.SubmitForm title="Save Automation" icon={Icon.Clock} onSubmit={submit} />
+          <Action
+            title="Open FileKit Settings"
+            icon={Icon.Gear}
+            shortcut={{ modifiers: ["cmd", "shift"], key: "," }}
+            onAction={openExtensionPreferences}
+          />
           {a && (
             <Action title="Remove Automation" icon={Icon.Trash} style={Action.Style.Destructive} onAction={remove} />
           )}
@@ -115,8 +144,14 @@ export function AutomationForm({ workflow }: { workflow: Workflow }) {
           text={`Give ${missingInputs.map((i) => i.label).join(", ")} a default value in the workflow, or it can't run on its own.`}
         />
       )}
+      {!data?.active && (
+        <Form.Description
+          title="⚠︎ One More Step"
+          text="Background runs are off. In Raycast Settings → Extensions → FileKit, turn on “Run FileKit Automations” (⌘⇧, opens it). FileKit leaves it off until you set up an automation, so nothing runs in the background before you need it."
+        />
+      )}
       <Form.Description
-        text={`Raycast checks every 10 minutes while it's running, so new files are handled within about 10 minutes; this isn't a live folder watcher. Files still downloading are left for the next check. The “Run FileKit Automations” command must stay enabled.${data?.state?.lastResult ? `\n\nLast result: ${data.state.lastResult}` : ""}`}
+        text={`Raycast checks every 10 minutes while it's running, so new files are handled within about 10 minutes; this isn't a live folder watcher. Files still downloading are left for the next check.${data?.state?.lastResult ? `\n\nLast result: ${data.state.lastResult}` : ""}`}
       />
     </Form>
   );

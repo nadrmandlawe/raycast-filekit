@@ -147,7 +147,9 @@ export async function runImageTool(paths: string[], prefs: Preferences, conversi
       "not-supported",
       conversionId === "image:optimize"
         ? "Select JPEG, HEIC or AVIF images"
-        : "Select JPEG, PNG, HEIC, TIFF or AVIF images",
+        : conversionId === "doc:pdf"
+          ? "Select Word, RTF, HTML, Markdown or text documents"
+          : "Select JPEG, PNG, HEIC, TIFF or AVIF images",
     );
   }
   await convertSelection(paths, conversion, prefs);

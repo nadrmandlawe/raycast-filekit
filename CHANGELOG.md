@@ -1,5 +1,15 @@
 # FileKit Changelog
 
+## [v2.11.0] - {PR_MERGE_DATE}
+
+### Added
+
+- **Document → PDF**: Word, RTF, OpenDocument, Word 97, web archives, HTML, Markdown and plain text become paginated PDFs with selectable text, on your default paper size, using macOS itself. In Convert Files, File Actions (Convert to PDF) and workflow steps. Remote images, scripts and stylesheets are never loaded
+
+### Changed
+
+- **Run FileKit Automations is off by default**, so nothing runs in the background until you need it. Saving an automation tells you to turn it on, with a button to FileKit's settings, and the Automate form shows whether background runs are on
+
 ## [v2.10.0] - {PR_MERGE_DATE}
 
 ### Added

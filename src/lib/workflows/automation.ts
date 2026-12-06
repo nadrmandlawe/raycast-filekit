@@ -139,3 +139,19 @@ export function describeAutomation(a: Automation): string {
     ? `New files in ${a.folder.split("/").pop()}`
     : `Every ${a.everyMinutes >= 60 && a.everyMinutes % 60 === 0 ? `${a.everyMinutes / 60} h` : `${a.everyMinutes} min`} on ${a.folder.split("/").pop()}`;
 }
+
+/** Where the background runner notes when it last ran, so FileKit can tell whether it's turned on. */
+export const HEARTBEAT_KEY = "automations-heartbeat";
+
+/**
+ * Whether Raycast has been running “Run FileKit Automations” in the background recently. Raycast offers
+ * no way to ask if a command is turned on, so the runner leaves a timestamp each time it runs.
+ */
+export async function backgroundRunsActive(storage: KeyValueStore, now = Date.now()): Promise<boolean> {
+  const last = Number(await storage.getItem(HEARTBEAT_KEY));
+  return Number.isFinite(last) && last > 0 && now - last < 25 * 60 * 1000;
+}
+
+export async function noteBackgroundRun(storage: KeyValueStore, now = Date.now()): Promise<void> {
+  await storage.setItem(HEARTBEAT_KEY, String(now));
+}

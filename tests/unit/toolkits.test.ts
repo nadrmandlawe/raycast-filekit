@@ -20,7 +20,6 @@ const STANDALONE = new Set([
   "quick-new-file",
   "new-folder",
   "copy-path",
-  "run-automations",
   "resize-images",
   "optimize-images",
   "remove-image-metadata",

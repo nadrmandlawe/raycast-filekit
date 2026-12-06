@@ -1,11 +1,16 @@
 import { Icon } from "@raycast/api";
+import { runImageTool } from "../../lib/actions/convert-flows";
 import { runProcessTask } from "../../lib/actions/process-flows";
+import { DOCUMENT_TO_PDF_IN } from "../../lib/convert/pdf-document";
+import { extensionOf } from "../../lib/filesystem/names";
 import { mergePdfs } from "../../lib/pdf/kit";
 import type { FileAction, SelectionInfo } from "../file-action-types";
 import { ImagesToPdfForm, RecognizedTextView } from "./PdfForms";
 import { isOcrImage, isPdf, PdfToolkit } from "./PdfToolkit";
 
 const files = (i: SelectionInfo) => i.folders === 0;
+const DOCS = new Set([...DOCUMENT_TO_PDF_IN, "md", "markdown", "mdown", "mkd"]);
+const isDocument = (p: string) => DOCS.has(extensionOf(p.split("/").pop() ?? ""));
 
 /** Document actions for File Actions and Home. */
 export function pdfFileActions(): FileAction[] {
@@ -29,6 +34,15 @@ export function pdfFileActions(): FileAction[] {
       run: async (p, prefs) => {
         await runProcessTask("Merge PDFs", prefs, (ctx) => mergePdfs(p, ctx));
       },
+    },
+    {
+      id: "document-to-pdf",
+      section: "Convert & Compress",
+      title: "Convert to PDF",
+      icon: Icon.Document,
+      keywords: ["pdf", "word", "docx", "rtf", "markdown", "html", "print"],
+      applies: (i) => files(i) && i.paths.every(isDocument),
+      run: (p, prefs) => runImageTool(p, prefs, "doc:pdf"),
     },
     {
       id: "images-to-pdf",

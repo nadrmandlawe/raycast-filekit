@@ -10,6 +10,7 @@ import {
   createAutomationStore,
   isDue,
   newFiles,
+  noteBackgroundRun,
   snapshotFolder,
 } from "./lib/workflows/automation";
 import { createWorkflowStore } from "./lib/workflows/engine";
@@ -21,6 +22,7 @@ import { defaultInputValues } from "./lib/workflows/variables";
  */
 export default async function Command() {
   const prefs = getPrefs();
+  if (environment.launchType === LaunchType.Background) await noteBackgroundRun(raycastStorage);
   const [automations, workflows] = await Promise.all([
     createAutomationStore(raycastStorage).read(),
     createWorkflowStore(raycastStorage).read(),

@@ -9,6 +9,7 @@ export const WORKFLOW_CONVERSIONS: { id: string; label: string }[] = [
   { id: "image:avif", label: "Image → AVIF" },
   { id: "image:webp", label: "Image → WebP (cwebp)" },
   { id: "image:pdf", label: "Image → PDF" },
+  { id: "doc:pdf", label: "Document → PDF" },
   { id: "doc:html", label: "Document → HTML" },
   { id: "doc:md", label: "Document → Markdown" },
   { id: "doc:docx", label: "Document → Word" },

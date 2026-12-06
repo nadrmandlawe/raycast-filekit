@@ -37,8 +37,6 @@ describe("FileKit Home", () => {
       "pdf-toolkit",
       "media-toolkit",
       "security-privacy",
-      // Background command; it has to be enabled for automations to run.
-      "run-automations",
       "search-files",
     ]);
   });

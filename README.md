@@ -104,7 +104,7 @@ Batch Rename and workflow renames can use the file's own metadata: `{taken}` (da
 
 ### Automation and integrations
 
-- **Automate a workflow** (Manage Workflows → Automate…): run it on new files in a folder, or on a schedule. Raycast runs **Run FileKit Automations** in the background every 10 minutes, so new files are handled within about 10 minutes. This is polling, not a live folder watcher. Files still downloading wait for the next check, workflows with a Trash step only run automatically if you approve that, and every run is in Workflow History with Roll Back.
+- **Automate a workflow** (Manage Workflows → Automate…): run it on new files in a folder, or on a schedule. The first time, turn on **Run FileKit Automations** in Raycast Settings → Extensions → FileKit (FileKit tells you when); it stays off until then, so nothing runs in the background before you need it. Raycast then runs it every 10 minutes, so new files are handled within about 10 minutes. This is polling, not a live folder watcher. Files still downloading wait for the next check, workflows with a Trash step only run automatically if you approve that, and every run is in Workflow History with Roll Back.
 - **Deep links and Quicklinks** can carry input values and files: `context={"workflowId": "…", "inputs": {…}, "paths": ["/…"]}`. **Copy Deeplink with Inputs** builds one for you; use it in Shortcuts with "Open URLs".
 - **Export as Script** saves a `.command` file that runs the workflow on the files you pass it, or on the Finder selection. Double-click it, or call it from Terminal, cron, Hazel or Shortcuts' "Run Shell Script".
 - **Raycast AI**: ask "@filekit what's taking space in Downloads?" or "@filekit which PDFs here are older than a year?". FileKit's tools inspect, search, compare and preview without changing anything; running a saved workflow always asks first.
@@ -208,13 +208,13 @@ New files open in the matching app when **After Creating** is set to Open: image
 
 Available conversions are worked out from the tools on your Mac, not a fixed list.
 
-| Kind      | Built in                                                                                 | With optional tools                                  |
-| --------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| Images    | PNG, JPEG, HEIC, AVIF, TIFF, GIF, BMP, PDF (sips); resize; remove metadata; optimize     | WebP (cwebp, dwebp)                                  |
-| Documents | Markdown → HTML, Word, RTF; Word/RTF/ODT/HTML → Markdown; Word ↔ RTF ↔ ODT ↔ HTML ↔ text |                                                      |
-| Data      | JSON ↔ YAML, CSV/TSV ↔ JSON, CSV ↔ TSV                                                   |                                                      |
-| Video     | MP4, HEVC, 1080p, 720p, extract audio (avconvert)                                        | MKV, AVI, WebM input; WebM, GIF, MP3 output (ffmpeg) |
-| Audio     | M4A, WAV, AIFF, FLAC (afconvert)                                                         | MP3, Opus, OGG/WMA input (ffmpeg)                    |
+| Kind      | Built in                                                                                                                                                                                          | With optional tools                                  |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| Images    | PNG, JPEG, HEIC, AVIF, TIFF, GIF, BMP, PDF (sips); resize; remove metadata; optimize                                                                                                              | WebP (cwebp, dwebp)                                  |
+| Documents | Word, RTF, ODT, HTML, Markdown and text → PDF (paginated, selectable text, nothing loaded from the web); Markdown → HTML, Word, RTF; Word/RTF/ODT/HTML → Markdown; Word ↔ RTF ↔ ODT ↔ HTML ↔ text |                                                      |
+| Data      | JSON ↔ YAML, CSV/TSV ↔ JSON, CSV ↔ TSV                                                                                                                                                            |                                                      |
+| Video     | MP4, HEVC, 1080p, 720p, extract audio (avconvert)                                                                                                                                                 | MKV, AVI, WebM input; WebM, GIF, MP3 output (ffmpeg) |
+| Audio     | M4A, WAV, AIFF, FLAC (afconvert)                                                                                                                                                                  | MP3, Opus, OGG/WMA input (ffmpeg)                    |
 
 Install the optional tools with `brew install ffmpeg webp`. FileKit finds Homebrew tools even though Raycast doesn't use your shell's PATH.
 

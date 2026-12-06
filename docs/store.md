@@ -26,7 +26,7 @@ Lead with what no other extension does (previewed, chained, undoable file work),
 
 ## Which commands to keep visible
 
-18 commands are on by default (`disabledByDefault` in package.json): FileKit (Home), New File, Quick New File, New Folder, Undo Last FileKit Operation, File Actions, Organize Toolkit, Finder Toolkit, Developer Toolkit, Workflows & Automation, Copy Path, Batch Rename, Convert Files, PDF Toolkit, Media Toolkit, Security & Privacy, Search Files, and Run FileKit Automations (a background command that must stay enabled for automations). The other 51 are off by default and grouped into toolkits (Organize, Finder, Developer, Workflows & Automation, plus the PDF, Media and Security toolkits), which open them in place, so they work without being turned on. People can still turn any of them on in Raycast Settings → Extensions → FileKit to give it a hotkey. Tests in `tests/unit/home.test.ts` and `tests/unit/toolkits.test.ts` pin this list and check every hidden command belongs somewhere.
+17 commands are on by default (`disabledByDefault` in package.json): FileKit (Home), New File, Quick New File, New Folder, Undo Last FileKit Operation, File Actions, Organize Toolkit, Finder Toolkit, Developer Toolkit, Workflows & Automation, Copy Path, Batch Rename, Convert Files, PDF Toolkit, Media Toolkit, Security & Privacy, and Search Files. The other 52 are off by default and grouped into toolkits (Organize, Finder, Developer, Workflows & Automation, plus the PDF, Media and Security toolkits), which open them in place. Run FileKit Automations, the background runner, is off too: saving the first automation tells people to turn it on, so nothing runs in the background before it is needed, so they work without being turned on. People can still turn any of them on in Raycast Settings → Extensions → FileKit to give it a hotkey. Tests in `tests/unit/home.test.ts` and `tests/unit/toolkits.test.ts` pin this list and check every hidden command belongs somewhere.
 
 ## Overlap with Store extensions (read before submitting)
 
@@ -69,4 +69,4 @@ Expect the reviewer may still ask for some parts to go elsewhere. The parts that
 > - workflows whose steps come from all of these areas, run on the selection, a schedule, a watched folder, a deeplink or Raycast AI (`@filekit`), and can be rolled back as a whole;
 > - a plan for every bulk change (organize, rename, sync, AI requests) before anything moves.
 >
-> To avoid crowding root search, only 18 commands are on by default; the rest are grouped into toolkits. Everything runs locally; ffmpeg and Ghostscript are optional. Happy to move any part that you feel belongs in an existing extension.
+> To avoid crowding root search, only 17 commands are on by default; the rest are grouped into toolkits. Everything runs locally; ffmpeg and Ghostscript are optional. Happy to move any part that you feel belongs in an existing extension.

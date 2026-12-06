@@ -13,6 +13,8 @@ const ALLOWED: Record<string, string> = {
   "src/lib/archive/archive.ts": "temp archives, hidden staging folders, escaping symlinks inside staging",
   "src/lib/convert/data.ts": "writes conversion output to a fresh temp path with wx",
   "src/lib/convert/document.ts": "writes conversion output and a sidecar to fresh temp paths with wx",
+  "src/lib/convert/pdf-document.ts":
+    "writes an offline copy of HTML or Markdown to a fresh temp path with wx, removed afterwards",
   "src/lib/convert/registry.ts": "removes a failed conversion's temp output",
   "src/lib/dev/replace.ts": "temp file with wx, backup moves, pruning old backups",
   "src/lib/dev/snapshot.ts": "writes inside its own new staging folder",

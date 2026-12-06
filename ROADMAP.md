@@ -164,6 +164,7 @@ Focus: capabilities Finder doesn't offer, local-first, modular, and no paid serv
 | v2.8.0  | Advanced Developer Toolkit             | Medium   | Completed |
 | v2.9.0  | Performance & Platform Maturity        | Critical | Completed |
 | v2.10.0 | Toolkits & Focus                       | High     | Completed |
+| v2.11.0 | Document → PDF, quiet background       | Medium   | Completed |
 
 - **v2.1.0:** merge, split, extract, delete, reorder and rotate pages; compress; images ↔ PDF; extract text; OCR of images and scanned PDFs; searchable PDFs; passwords; watermark, page numbers, metadata. Built on PDFKit and Vision, with optional Ghostscript.
 - **v2.2.0:** image crop, rotate, borders, thumbnails, contact sheets, palettes, EXIF and GPS; video trim, compress, frames, audio extraction and codec info; audio trim, split and metadata; presets, size estimates and batch queues; rename by photo date, size, camera and music tags. Optional ffmpeg, ExifTool and ImageMagick.
@@ -175,6 +176,7 @@ Focus: capabilities Finder doesn't offer, local-first, modular, and no paid serv
 - **v2.8.0:** project context export for AI tools, project-wide search and replace, structure and configuration comparison, infrastructure file inspection, log analysis, GitHub links.
 - **v2.9.0:** startup ≤ 300 ms, core coverage ≥ 95%, 100K-file stress tests, randomized safety tests, one operation queue, storage recovery, translation groundwork.
 - **v2.10.0:** commands grouped into Organize, Finder, Developer and Workflows & Automation toolkits (18 commands visible by default), a drawn icon for every toolkit tool, Quick Look inside Raycast, and end-to-end ffmpeg tests with fixes for merging and AIFF tags.
+- **v2.11.0:** documents to PDF with macOS (LibreOffice for exact Office layouts is deferred until people ask), and the background automation runner off until an automation exists.
 
 ### Deferred from 2.x
 
