@@ -65,13 +65,12 @@ describe("sync executor edge cases", () => {
     await writeFile(join(root, "a", "f.txt"), "x");
     const controller = new AbortController();
     controller.abort();
-    await expect(
-      executeSync(
-        [action("copy", "f.txt")],
-        { a: join(root, "a"), b: join(root, "b") },
-        { handlers: handlers().handlers, signal: controller.signal },
-      ),
-    ).rejects.toThrow(/Cancelled/);
+    const r = await executeSync(
+      [action("copy", "f.txt")],
+      { a: join(root, "a"), b: join(root, "b") },
+      { handlers: handlers().handlers, signal: controller.signal },
+    );
+    expect(r).toMatchObject({ cancelled: true, done: 0, items: [] });
   });
 });
 
