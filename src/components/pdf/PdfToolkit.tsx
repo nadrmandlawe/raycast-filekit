@@ -37,6 +37,9 @@ import {
 /** Images Vision and ImageIO can read. */
 export const OCR_IMAGE_EXTENSIONS = new Set([...IMAGE_EXTENSIONS].filter((e) => e !== "svg" && e !== "psd"));
 
+/** "1 page", "12 pages". */
+export const pagesText = (n: number) => `${n} ${n === 1 ? "page" : "pages"}`;
+
 export const isPdf = (p: string) => extensionOf(basename(p)) === "pdf";
 export const isOcrImage = (p: string) => OCR_IMAGE_EXTENSIONS.has(extensionOf(basename(p)));
 
@@ -122,7 +125,7 @@ export function PdfToolkit({ paths, prefs }: { paths: string[]; prefs: Preferenc
     ops.push({
       id: "merge",
       title: "Merge PDFs",
-      subtitle: `${pdfs.length} documents, ${totalPages} pages`,
+      subtitle: `${pdfs.length} documents, ${pagesText(totalPages)}`,
       icon: Icon.Layers,
       section: "Page Operations",
       run: () => runProcessTask("Merge PDFs", prefs, (ctx) => mergePdfs(pdfs, ctx), passwords),
@@ -293,7 +296,7 @@ export function PdfToolkit({ paths, prefs }: { paths: string[]; prefs: Preferenc
 
   const summary =
     pdfs.length > 0
-      ? `${pdfs.length === 1 ? basename(pdfs[0]) : `${pdfs.length} PDFs`}${ready ? ` · ${totalPages} pages` : ""}`
+      ? `${pdfs.length === 1 ? basename(pdfs[0]) : `${pdfs.length} PDFs`}${ready ? ` · ${pagesText(totalPages)}` : ""}`
       : `${images.length} ${images.length === 1 ? "image" : "images"}`;
 
   return (

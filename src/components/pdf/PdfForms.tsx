@@ -203,7 +203,7 @@ export function SplitForm({ paths, info, prefs, passwords }: PdfFormProps) {
   }
   return (
     <Form navigationTitle="Split PDF" actions={<Submit title="Split PDF" onSubmit={submit} />}>
-      <Form.Description title="Document" text={`${name(path)} · ${count} pages`} />
+      <Form.Description title="Document" text={`${name(path)} · ${count} ${count === 1 ? "page" : "pages"}`} />
       <Form.Dropdown id="mode" title="Split" value={mode} onChange={setMode}>
         <Form.Dropdown.Item value="every" title="Every N pages" />
         <Form.Dropdown.Item value="ranges" title="By page ranges" />
