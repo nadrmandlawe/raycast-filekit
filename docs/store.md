@@ -13,7 +13,7 @@
 
 ## Screenshots (metadata/)
 
-Raycast's rules: at most 6, 2000 × 1250 PNG, taken with Raycast's **Capture Window** command (give it a hotkey such as ⌘⇧⌥M, tick **Save to Metadata**) while running `npm run dev`. Use one wallpaper with good contrast for all of them, one theme for all of them, no other apps in the shot, and no personal data (use a demo folder, not your real Downloads or Documents).
+Raycast's rules: at most 6, 2000 × 1250 PNG, taken with Raycast's **Capture Window** command (hotkey ⌃⌥⌘9; tick **Save to Metadata**) while running `npm run dev`. Use one wallpaper with good contrast for all of them, one theme for all of them, no other apps in the shot, and no personal data (use a demo folder, not your real Downloads or Documents).
 
 Lead with what no other extension does (previewed, chained, undoable file work), then the toolkits:
 
