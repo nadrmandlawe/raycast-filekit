@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { COMMAND_CATEGORY } from "../../src/lib/home/catalog";
 import { homeSpec, pushRecentItem, togglePinned } from "../../src/lib/home/state";
-import { suggestActions } from "../../src/lib/home/suggest";
+import { folderKind, suggestActions } from "../../src/lib/home/suggest";
 import { decodeDocument } from "../../src/lib/storage/versioned";
 
 const pkg = JSON.parse(readFileSync(join(__dirname, "../../package.json"), "utf8")) as {
@@ -57,12 +57,34 @@ describe("FileKit Home", () => {
   });
 
   it("suggests actions that fit the selection", () => {
-    expect(suggestActions({ paths: ["/a/proj"], folders: 1 })[0]).toBe("smart-organize");
+    expect(suggestActions({ paths: ["/a/proj"], folders: 1 })[0]).toBe("terminal");
+    expect(suggestActions({ paths: ["/a/proj"], folders: 1, contents: ["package.json", "src"] })).toContain(
+      "project-inspector",
+    );
+    const photos = suggestActions({ paths: ["/a/Photos"], folders: 1, contents: ["a.jpg", "b.heic", "c.png"] });
+    expect(photos[0]).toBe("find-duplicates");
+    expect(photos).not.toContain("project-inspector");
+    expect(photos).not.toContain("terminal");
+    expect(suggestActions({ paths: ["/a/Music"], folders: 1, contents: ["a.mp3", "b.m4a"] })[0]).toBe(
+      "find-duplicates",
+    );
+    expect(suggestActions({ paths: ["/a/Docs"], folders: 1, contents: ["a.pdf", "b.docx", "c.xlsx"] })[0]).toBe(
+      "smart-organize",
+    );
+    expect(
+      suggestActions({ paths: ["/a/Downloads"], folders: 1, contents: ["a.pdf", "b.zip", "c.png", "d.dmg"] }),
+    ).toEqual(["smart-organize", "clean-up", "find-duplicates", "analyze-folder", "search-here", "compress"]);
+    expect(suggestActions({ paths: ["/a/Empty"], folders: 1, contents: [".DS_Store", "sub"] })[0]).toBe(
+      "smart-organize",
+    );
     expect(suggestActions({ paths: ["/a/x.png", "/a/y.jpg"], folders: 0 })[0]).toBe("convert");
     expect(suggestActions({ paths: ["/a/x.zip"], folders: 0 })[0]).toBe("extract");
     expect(suggestActions({ paths: ["/a/a.json"], folders: 0 })[0]).toBe("format-data");
     expect(suggestActions({ paths: ["/a/a.ts", "/a/b.ts"], folders: 0 })[0]).toBe("compare");
     expect(suggestActions({ paths: ["/a/a.ts"], folders: 0 })[0]).toBe("editor");
     expect(suggestActions({ paths: [], folders: 0 })).toEqual([]);
+    expect(folderKind(["App.xcodeproj", "a.png"])).toBe("project");
+    expect(folderKind([".git"])).toBe("project");
+    expect(folderKind(["a.png", "b.png", "c.txt"])).toBe("images");
   });
 });

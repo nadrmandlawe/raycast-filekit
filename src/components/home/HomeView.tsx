@@ -17,6 +17,7 @@ import {
   trash,
 } from "@raycast/api";
 import { createDeeplink, usePromise } from "@raycast/utils";
+import { readdir } from "node:fs/promises";
 import { basename } from "node:path";
 import { type ReactNode, useMemo, useState } from "react";
 import manifest from "../../../package.json";
@@ -28,7 +29,7 @@ import { getSelection } from "../../lib/finder/selection";
 import { queryFrontFinderWindow } from "../../lib/finder/target";
 import { COMMAND_CATEGORY, HOME_CATEGORIES, type HomeCategory } from "../../lib/home/catalog";
 import { createHomeStore, type HomeState, pushRecentItem, togglePinned } from "../../lib/home/state";
-import { suggestActions } from "../../lib/home/suggest";
+import { folderKind, suggestActions } from "../../lib/home/suggest";
 import { undoOperation } from "../../lib/operations/undo";
 import type { FileOperation } from "../../lib/operations/types";
 import type { Preferences } from "../../lib/prefs";
@@ -96,9 +97,15 @@ export async function launchOrExplain(name: string, title: string): Promise<void
   }
 }
 
-async function loadSelection(): Promise<SelectionInfo | undefined> {
+async function loadSelection(): Promise<(SelectionInfo & { contents?: string[] }) | undefined> {
   try {
-    return await inspectSelection(await getSelection());
+    const info = await inspectSelection(await getSelection());
+    if (info.folders === 1 && info.paths.length === 1) {
+      // Look inside the folder (names only, first 500) so suggestions fit what it holds.
+      const contents = (await readdir(info.paths[0]).catch(() => [] as string[])).slice(0, 500);
+      return { ...info, contents };
+    }
+    return info;
   } catch {
     return undefined;
   }
@@ -250,8 +257,23 @@ export function HomeView({ prefs }: { prefs: Preferences }) {
 
   const searching = search.trim().length > 0;
   const resolve = (ids: string[]) => ids.map((id) => items.get(id)).filter((x): x is HomeItem => Boolean(x));
+  // Workflows that start by keeping images fit a folder of photos, and now run on the files inside it.
+  const imageWorkflows =
+    sel && sel.contents && folderKind(sel.contents) === "images"
+      ? (workflows.data ?? [])
+          .filter((w) => {
+            const first = w.steps[0];
+            return first?.type === "filter" && first.filter.kinds?.includes("Images");
+          })
+          .map((w) => `workflow:${w.id}`)
+      : [];
   const suggested = sel
-    ? resolve(suggestActions({ paths: sel.paths, folders: sel.folders }).map((id) => `action:${id}`)).slice(0, 6)
+    ? resolve([
+        ...imageWorkflows.slice(0, 2),
+        ...suggestActions({ paths: sel.paths, folders: sel.folders, contents: sel.contents }).map(
+          (id) => `action:${id}`,
+        ),
+      ]).slice(0, 6)
     : [];
   const selLabel = sel ? (sel.paths.length === 1 ? basename(sel.paths[0]) : `${sel.paths.length} items`) : "";
   const all = [...items.values()];
