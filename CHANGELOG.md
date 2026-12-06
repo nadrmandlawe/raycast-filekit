@@ -1,5 +1,24 @@
 # FileKit Changelog
 
+## [v2.10.0] - {PR_MERGE_DATE}
+
+### Added
+
+- **Toolkits**: related commands are grouped under one name, like PDF Toolkit. **Organize Toolkit**, **Finder Toolkit**, **Developer Toolkit** and **Workflows & Automation** open every tool in place, so Raycast's root search shows only the main commands
+- Media Toolkit and Security & Privacy are on by default; Copy to…, Move to…, Smart Organize, Compare & Sync, FileKit History and New File from Clipboard move into toolkits
+- Media Toolkit gains Resize, Optimize and Remove All Metadata, and with ffmpeg its tools also take MKV, WebM, AVI, OGG, Opus and other formats
+- Every tool in PDF Toolkit, Media Toolkit and Security & Privacy has its own icon in the FileKit style
+
+### Fixed
+
+- **Quick Look** now previews in Raycast's Quick Look panel (PDFs, images, video, documents and folders) instead of starting a separate qlmanage app that often showed nothing for files
+- **Merge Clips** works when clips have different sizes (they're fitted to the first one) or no sound (silence is added)
+- **Edit Tags** keeps artist, album and the rest in AIFF files, not just the title
+
+### Quality
+
+- ffmpeg is tested end to end: every video and audio conversion, ten input containers, progress, cancelling, never overwriting, frame rate, merging, loudness, waveforms, tags and cover art in five formats, and Undo
+
 ## [v2.9.0] - {PR_MERGE_DATE}
 
 ### Improved

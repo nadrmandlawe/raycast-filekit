@@ -31,6 +31,16 @@ export const AUDIO_EXTENSIONS = new Set(["m4a", "mp3", "wav", "aif", "aiff", "ai
 export const EDITABLE_IMAGES = new Set(["png", "jpg", "jpeg", "heic", "heif", "tif", "tiff", "gif", "bmp"]);
 
 export const isVideo = (p: string) => VIDEO_EXTENSIONS.has(extensionOf(basename(p)));
+/** Containers ffmpeg reads (when it's installed), beyond what macOS handles itself. */
+export const FFMPEG_VIDEO_EXTENSIONS = new Set([
+  ...VIDEO_EXTENSIONS,
+  ...["mkv", "avi", "webm", "wmv", "flv", "mpg", "mpeg", "3gp", "ts", "mts", "m2ts"],
+]);
+export const FFMPEG_AUDIO_EXTENSIONS = new Set([...AUDIO_EXTENSIONS, "ogg", "oga", "opus", "wma", "amr"]);
+/** Audio formats whose tags ffmpeg can rewrite without re-encoding. */
+export const TAGGABLE_AUDIO = new Set(["mp3", "m4a", "aac", "flac", "wav", "aiff", "aif"]);
+export const isAnyVideo = (p: string) => FFMPEG_VIDEO_EXTENSIONS.has(extensionOf(basename(p)));
+export const isAnyAudio = (p: string) => FFMPEG_AUDIO_EXTENSIONS.has(extensionOf(basename(p)));
 export const isAudio = (p: string) => AUDIO_EXTENSIONS.has(extensionOf(basename(p)));
 export const isEditableImage = (p: string) => EDITABLE_IMAGES.has(extensionOf(basename(p)));
 
@@ -455,14 +465,71 @@ export async function changeFrameRate(path: string, fps: number, ffmpeg: string 
   );
 }
 
-/** Joins clips or audio files in order, re-encoding so different sources fit together. */
+interface StreamSummary {
+  video?: { width: number; height: number };
+  audio: boolean;
+  duration: number;
+}
+
+/** What a file contains, from ffprobe (installed next to ffmpeg). Unknown details stay undefined. */
+export async function probeStreams(ffmpeg: string, path: string, signal?: AbortSignal): Promise<StreamSummary> {
+  try {
+    const { stdout } = await runFile(
+      join(dirname(ffmpeg), "ffprobe"),
+      ["-v", "error", "-show_streams", "-show_format", "-of", "json", path],
+      { timeoutMs: 30_000, signal },
+    );
+    const data = JSON.parse(stdout) as {
+      streams?: { codec_type?: string; width?: number; height?: number; disposition?: { attached_pic?: number } }[];
+      format?: { duration?: string };
+    };
+    const streams = data.streams ?? [];
+    const v = streams.find((s) => s.codec_type === "video" && !s.disposition?.attached_pic && s.width && s.height);
+    return {
+      video: v ? { width: v.width as number, height: v.height as number } : undefined,
+      audio: streams.some((s) => s.codec_type === "audio"),
+      duration: Number(data.format?.duration) || 0,
+    };
+  } catch {
+    return { video: isAnyVideo(path) ? { width: 0, height: 0 } : undefined, audio: true, duration: 0 };
+  }
+}
+
+/** The concat filter for `inputs`: every clip is fitted to the first one's size, silence fills missing sound. */
+export function mergeFilter(inputs: StreamSummary[], video: boolean): string {
+  const even = (n: number) => Math.max(2, Math.round(n / 2) * 2);
+  const first = inputs.find((i) => i.video && i.video.width > 0)?.video;
+  const w = even(first?.width ?? 1280);
+  const h = even(first?.height ?? 720);
+  const parts: string[] = [];
+  const labels: string[] = [];
+  inputs.forEach((input, i) => {
+    if (video) {
+      parts.push(
+        `[${i}:v:0]scale=${w}:${h}:force_original_aspect_ratio=decrease,pad=${w}:${h}:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p[v${i}]`,
+      );
+    }
+    parts.push(
+      input.audio
+        ? `[${i}:a:0]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[a${i}]`
+        : `anullsrc=r=48000:cl=stereo:d=${Math.max(0.04, input.duration).toFixed(3)},aformat=sample_fmts=fltp[a${i}]`,
+    );
+    labels.push(video ? `[v${i}][a${i}]` : `[a${i}]`);
+  });
+  const out = video ? "[v][a]" : "[a]";
+  return `${parts.join(";")};${labels.join("")}concat=n=${inputs.length}:v=${video ? 1 : 0}:a=1${out}`;
+}
+
+/**
+ * Joins clips or audio files in order, re-encoding so different sources fit together: clips are
+ * scaled and letterboxed to the first clip's size, and clips without sound get silence.
+ */
 export async function mergeMedia(paths: string[], ffmpeg: string | undefined, ctx: MediaContext) {
   const bin = ff(ffmpeg);
   if (paths.length < 2) throw new FileKitError("not-supported", "Select at least two files to merge");
-  const video = paths.every(isVideo);
+  const summaries = await Promise.all(paths.map((p) => probeStreams(bin, p, ctx.signal)));
+  const video = summaries.every((s) => s.video);
   const inputs = paths.flatMap((p) => ["-i", p]);
-  const streams = paths.map((_, i) => (video ? `[${i}:v:0][${i}:a:0]` : `[${i}:a:0]`)).join("");
-  const filter = `${streams}concat=n=${paths.length}:v=${video ? 1 : 0}:a=1${video ? "[v][a]" : "[a]"}`;
   return produceViaTemp(
     dirname(paths[0]),
     mediaName(paths[0], " (merged)", video ? "mp4" : "m4a"),
@@ -472,10 +539,15 @@ export async function mergeMedia(paths: string[], ffmpeg: string | undefined, ct
         [
           ...inputs,
           "-filter_complex",
-          filter,
-          ...(video ? ["-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "20"] : ["-map", "[a]"]),
+          mergeFilter(summaries, video),
+          ...(video
+            ? ["-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p"]
+            : ["-map", "[a]"]),
           "-c:a",
           "aac",
+          "-b:a",
+          "192k",
+          ...(video ? ["-movflags", "+faststart"] : []),
           "-f",
           video ? "mp4" : "ipod",
           temp,
@@ -584,7 +656,9 @@ export async function editAudioTags(
           "-c:a",
           "copy",
           ...meta,
+          // MP3 and AIFF keep artist and album only in an ID3 tag (version 3 reads everywhere).
           ...(format === "mp3" ? ["-id3v2_version", "3"] : []),
+          ...(format === "aiff" ? ["-write_id3v2", "1", "-id3v2_version", "3"] : []),
           "-f",
           format,
           temp,

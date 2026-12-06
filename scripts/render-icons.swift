@@ -185,7 +185,10 @@ func box(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat = 268, _ h: CGFloat = 220) {
 
 // MARK: Badges
 
-enum Badge { case plus, bolt, arrowRight, arrowDown, arrowUp, star, ellipsis, play, sparkle, resize, check, pencil, arrowUpRight }
+enum Badge: Equatable {
+  case plus, bolt, arrowRight, arrowDown, arrowUp, star, ellipsis, play, sparkle, resize, check, pencil, arrowUpRight
+  case minus, lock, unlock, rotate, image, drop, shrink, key, search, label(String)
+}
 
 func badge(_ kind: Badge, _ cx: CGFloat = 364, _ cy: CGFloat = 364, _ r: CGFloat = 78) {
   fill(circle(cx, cy, r + 14), T)  // cut-out ring
@@ -239,7 +242,154 @@ func badge(_ kind: Badge, _ cx: CGFloat = 364, _ cy: CGFloat = 364, _ r: CGFloat
   case .pencil:
     let p = rounded([(cx + 16, cy - 40), (cx + 40, cy - 16), (cx - 14, cy + 38), (cx - 40, cy + 40), (cx - 38, cy + 14)], 5)
     fill(p, g)
+  case .minus:
+    stroke(line([(cx - 32, cy), (cx + 32, cy)]), g, w)
+  case .lock, .unlock:
+    fill(rect(cx - 30, cy - 4, 60, 46, 10), g)
+    let shackle = NSBezierPath()
+    shackle.move(to: NSPoint(x: cx - 18, y: cy - 4))
+    shackle.line(to: NSPoint(x: cx - 18, y: cy - 18))
+    shackle.appendArc(withCenter: NSPoint(x: cx, y: cy - 18), radius: 18, startAngle: 180, endAngle: 0, clockwise: false)
+    if kind == .lock { shackle.line(to: NSPoint(x: cx + 18, y: cy - 4)) }
+    stroke(shackle, g, 12)
+    fill(circle(cx, cy + 16, 6), P)
+  case .rotate:
+    let arc = NSBezierPath()
+    arc.appendArc(withCenter: NSPoint(x: cx, y: cy + 2), radius: 28, startAngle: 230, endAngle: 140, clockwise: false)
+    stroke(arc, g, 16)
+    fill(rounded([(cx - 40, cy - 30), (cx - 4, cy - 40), (cx - 16, cy - 6)], 4), g)
+  case .image:
+    fill(rect(cx - 36, cy - 28, 72, 56, 12), g)
+    fill(polygon([(cx - 26, cy + 18), (cx - 6, cy - 8), (cx + 12, cy + 18)]), P)
+    fill(circle(cx + 16, cy - 10, 7), P)
+  case .drop:
+    let d = NSBezierPath()
+    d.move(to: NSPoint(x: cx, y: cy - 42))
+    d.curve(to: NSPoint(x: cx, y: cy + 38), controlPoint1: NSPoint(x: cx + 52, y: cy + 8), controlPoint2: NSPoint(x: cx + 36, y: cy + 38))
+    d.curve(to: NSPoint(x: cx, y: cy - 42), controlPoint1: NSPoint(x: cx - 36, y: cy + 38), controlPoint2: NSPoint(x: cx - 52, y: cy + 8))
+    fill(d, g)
+  case .shrink:
+    stroke(line([(cx, cy - 40), (cx, cy - 8)]), g, 14)
+    stroke(line([(cx - 16, cy - 24), (cx, cy - 8), (cx + 16, cy - 24)]), g, 14)
+    stroke(line([(cx, cy + 40), (cx, cy + 8)]), g, 14)
+    stroke(line([(cx - 16, cy + 24), (cx, cy + 8), (cx + 16, cy + 24)]), g, 14)
+  case .key:
+    stroke(circle(cx - 14, cy - 12, 16), g, 12)
+    stroke(line([(cx - 2, cy), (cx + 30, cy + 32)]), g, 12)
+    stroke(line([(cx + 16, cy + 18), (cx + 6, cy + 28)]), g, 12)
+  case .search:
+    stroke(circle(cx - 6, cy - 6, 22), g, 12)
+    stroke(line([(cx + 10, cy + 10), (cx + 30, cy + 30)]), g, 14)
+  case .label(let s):
+    text(s, cx, cy, s.count > 1 ? 50 : 70, .heavy, color: g)
   }
+}
+
+// MARK: Toolkit base shapes
+
+/// The File Actions grid: four cells, the top-left one solid for the toolkit's glyph.
+func toolkitGrid() {
+  for (x, y, solid) in [(116.0, 116.0, true), (276.0, 116.0, false), (116.0, 276.0, false), (276.0, 276.0, false)] {
+    let r = rect(CGFloat(x), CGFloat(y), 120, 120, 34)
+    if solid { fill(r, P) } else { shape(r) }
+  }
+}
+
+/// A strip of film: a frame with sprocket holes along the top and bottom.
+func film(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat = 288, _ h: CGFloat = 220) {
+  shape(rect(x, y, w, h, 30))
+  for i in 0..<5 {
+    let hx = x + 30 + CGFloat(i) * (w - 60) / 4 - 12
+    fill(rect(hx, y + 18, 24, 20, 6), P)
+    fill(rect(hx, y + h - 38, 24, 20, 6), P)
+  }
+  fill(rounded([(x + w / 2 - 26, y + h / 2 - 36), (x + w / 2 + 40, y + h / 2), (x + w / 2 - 26, y + h / 2 + 36)], 8), P)
+}
+
+/// A musical note (two joined eighth notes).
+func note(_ x: CGFloat = 0, _ y: CGFloat = 0) {
+  fill(circle(176 + x, 352 + y, 46), P)
+  fill(circle(336 + x, 320 + y, 46), P)
+  stroke(line([(216 + x, 352 + y), (216 + x, 140 + y)]), P, 26)
+  stroke(line([(376 + x, 320 + y), (376 + x, 110 + y)]), P, 26)
+  fill(polygon([(204 + x, 124 + y), (388 + x, 92 + y), (388 + x, 150 + y), (204 + x, 182 + y)]), P)
+}
+
+/// Audio level bars.
+func bars(_ heights: [CGFloat], _ x0: CGFloat = 108, _ step: CGFloat = 50) {
+  for (i, h) in heights.enumerated() {
+    let x = x0 + CGFloat(i) * step
+    stroke(line([(x, 256 - h / 2), (x, 256 + h / 2)]), P, 28)
+  }
+}
+
+/// A timeline: a track with two trim handles.
+func timeline(split: Bool) {
+  if split {
+    shape(rect(92, 196, 148, 120, 26))
+    shape(rect(272, 196, 148, 120, 26))
+  } else {
+    fill(rect(92, 216, 328, 80, 24), F)
+    shape(rect(168, 196, 176, 120, 22))
+    for x in [168.0, 344.0] { stroke(line([(CGFloat(x), 168), (CGFloat(x), 344)]), P, 26) }
+  }
+  stroke(line([(92, 400), (420, 400)]), P.withAlphaComponent(0.55), 18)
+  for x in stride(from: 112.0, through: 400.0, by: 48.0) {
+    stroke(line([(CGFloat(x), 384), (CGFloat(x), 400)]), P.withAlphaComponent(0.55), 10)
+  }
+}
+
+/// Small pages side by side.
+func page(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat, _ label: String? = nil) {
+  let r = rect(x, y, w, h, 22)
+  fill(r, T)
+  shape(r)
+  if let label { text(label, x + w / 2, y + h / 2, 64, .heavy) }
+}
+
+func shield(_ scale: CGFloat = 1) {
+  let p = NSBezierPath()
+  p.move(to: NSPoint(x: 256, y: 96))
+  p.line(to: NSPoint(x: 392, y: 146))
+  p.curve(to: NSPoint(x: 256, y: 420), controlPoint1: NSPoint(x: 392, y: 300), controlPoint2: NSPoint(x: 330, y: 380))
+  p.curve(to: NSPoint(x: 120, y: 146), controlPoint1: NSPoint(x: 182, y: 380), controlPoint2: NSPoint(x: 120, y: 300))
+  p.close()
+  shape(p)
+}
+
+func scanCorners() {
+  for (cx, cy, sx, sy) in [(104.0, 104.0, 1.0, 1.0), (408.0, 104.0, -1.0, 1.0), (104.0, 408.0, 1.0, -1.0), (408.0, 408.0, -1.0, -1.0)] {
+    stroke(line([(cx, cy + 64 * sy), (cx, cy), (cx + 64 * sx, cy)]), P, 24)
+  }
+}
+
+func disk() {
+  shape(rect(96, 160, 300, 196, 40))
+  stroke(line([(136, 300), (260, 300)]), P.withAlphaComponent(0.55), 18)
+  fill(circle(330, 300, 16), P)
+}
+
+func eye() {
+  let e = NSBezierPath()
+  e.move(to: NSPoint(x: 96, y: 256))
+  e.curve(to: NSPoint(x: 416, y: 256), controlPoint1: NSPoint(x: 176, y: 136), controlPoint2: NSPoint(x: 336, y: 136))
+  e.curve(to: NSPoint(x: 96, y: 256), controlPoint1: NSPoint(x: 336, y: 376), controlPoint2: NSPoint(x: 176, y: 376))
+  shape(e)
+  fill(circle(256, 256, 56), P)
+  fill(circle(276, 236, 16), T)
+}
+
+func locationPinSlashed() {
+  let p = NSBezierPath()
+  p.move(to: NSPoint(x: 256, y: 410))
+  p.curve(to: NSPoint(x: 142, y: 214), controlPoint1: NSPoint(x: 210, y: 352), controlPoint2: NSPoint(x: 142, y: 290))
+  p.appendArc(withCenter: NSPoint(x: 256, y: 214), radius: 114, startAngle: 180, endAngle: 0, clockwise: false)
+  p.curve(to: NSPoint(x: 256, y: 410), controlPoint1: NSPoint(x: 370, y: 290), controlPoint2: NSPoint(x: 302, y: 352))
+  p.close()
+  shape(p)
+  fill(circle(256, 210, 38), P)
+  stroke(line([(140, 116), (380, 384)]), T, 56)
+  stroke(line([(140, 116), (380, 384)]), P, 26)
 }
 
 // MARK: Icons
@@ -532,6 +682,24 @@ let icons: [(String, Accent, Draw)] = [
     }
     fill(rounded([(178 + 6, 140), (150, 182), (174, 182), (166, 214), (204, 168), (180, 168)], 4), T)
   }),
+  // Toolkits (v2.10): the File Actions grid, with the toolkit's glyph in the solid cell.
+  ("organize-toolkit", .green, {
+    toolkitGrid()
+    fill(rounded([(138, 146), (166, 146), (176, 158), (214, 158), (214, 208), (138, 208)], 8), T)
+  }),
+  ("finder-toolkit", .blue, {
+    toolkitGrid()
+    stroke(circle(170, 170, 26), T, 14)
+    stroke(line([(188, 188), (206, 206)]), T, 16)
+  }),
+  ("developer-toolkit", .indigo, {
+    toolkitGrid()
+    text("</>", 176, 178, 44, .heavy, mono: true, color: T)
+  }),
+  ("automation-toolkit", .purple, {
+    toolkitGrid()
+    fill(rounded([(156, 140), (206, 176), (156, 212)], 6), T)
+  }),
   // Organize & analyze (v1.5)
   ("smart-organize", .green, {
     folder(110, 120)
@@ -688,6 +856,218 @@ let icons: [(String, Accent, Draw)] = [
   }),
 ]
 
+
+// MARK: Toolkit tool icons (assets/tools): one per tool inside PDF, Media and Security toolkits
+
+let toolIcons: [(String, Accent, Draw)] = [
+  // PDF Toolkit
+  ("pdf-merge", .red, {
+    for (i, o) in [0.0, 1.0, 2.0].enumerated() {
+      let d = CGFloat(o) * 44
+      let r = rect(112 + d, 96 + d, 200, 248, 30)
+      fill(r, T)
+      if i == 2 { shape(r) } else { shape(r); fill(r, P.withAlphaComponent(0.12)) }
+    }
+    for (i, w) in [110.0, 110.0, 70.0].enumerated() {
+      stroke(line([(244, 262 + CGFloat(i) * 40), (244 + CGFloat(w), 262 + CGFloat(i) * 40)]), P.withAlphaComponent(0.55), 18)
+    }
+  }),
+  ("pdf-split", .red, {
+    shape(rounded([(116, 96), (300, 96), (300, 232), (116, 232)], 28))
+    shape(rounded([(212, 280), (396, 280), (396, 416), (212, 416)], 28))
+    stroke(line([(96, 256), (416, 256)]), P, 18)
+    for x in stride(from: 120.0, through: 400.0, by: 56.0) { fill(rect(CGFloat(x) - 4, 248, 16, 16, 4), T) }
+  }),
+  ("pdf-extract", .red, { doc(132, 96); badge(.arrowUpRight) }),
+  ("pdf-delete", .red, { doc(132, 96); badge(.minus) }),
+  ("pdf-reorder", .red, {
+    page(96, 176, 136, 176, "1")
+    page(280, 176, 136, 176, "2")
+    let top = NSBezierPath()
+    top.move(to: NSPoint(x: 164, y: 150))
+    top.curve(to: NSPoint(x: 336, y: 150), controlPoint1: NSPoint(x: 190, y: 86), controlPoint2: NSPoint(x: 310, y: 86))
+    stroke(top, P, 20)
+    fill(rounded([(318, 132), (356, 140), (330, 172)], 4), P)
+    let bottom = NSBezierPath()
+    bottom.move(to: NSPoint(x: 348, y: 378))
+    bottom.curve(to: NSPoint(x: 176, y: 378), controlPoint1: NSPoint(x: 322, y: 442), controlPoint2: NSPoint(x: 202, y: 442))
+    stroke(bottom, P, 20)
+    fill(rounded([(194, 396), (156, 388), (182, 356)], 4), P)
+  }),
+  ("pdf-rotate", .red, { doc(132, 96); badge(.rotate) }),
+  ("pdf-compress", .red, { doc(132, 96); badge(.shrink) }),
+  ("pdf-ocr", .red, {
+    scanCorners()
+    doc(170, 150, 172, 214, lines: false)
+    text("Aa", 252, 276, 76, .bold)
+  }),
+  ("pdf-to-images", .red, { doc(132, 96); badge(.image) }),
+  ("pdf-text", .red, { doc(132, 96); badge(.label("T")) }),
+  ("pdf-copy-text", .red, {
+    clipboard(126, 96)
+    for (i, w) in [110.0, 110.0, 70.0].enumerated() {
+      stroke(line([(176, 200 + CGFloat(i) * 48), (176 + CGFloat(w), 200 + CGFloat(i) * 48)]), P, 22)
+    }
+  }),
+  ("pdf-protect", .red, { doc(132, 96); badge(.lock) }),
+  ("pdf-unlock", .red, { doc(132, 96); badge(.unlock) }),
+  ("pdf-watermark", .red, { doc(132, 96); badge(.drop) }),
+  ("pdf-numbers", .red, { doc(132, 96); badge(.label("#")) }),
+  ("pdf-details", .red, { doc(132, 96); badge(.pencil) }),
+  ("pdf-fields", .red, {
+    doc(132, 96, lines: false)
+    for i in 0..<2 {
+      let y = 200 + CGFloat(i) * 76
+      stroke(rect(166, y, 128, 48, 12), P, 14)
+    }
+    stroke(line([(196, 212), (196, 236)]), P, 10)
+  }),
+  ("pdf-compare", .red, {
+    shape(rect(100, 120, 140, 272, 30))
+    shape(rect(272, 120, 140, 272, 30))
+    for i in 0..<4 {
+      let y = 176 + CGFloat(i) * 48
+      stroke(line([(132, y), (132 + (i == 1 ? 52 : 76), y)]), P.withAlphaComponent(i == 1 ? 1 : 0.5), 18)
+      stroke(line([(304, y), (304 + (i == 2 ? 52 : 76), y)]), P.withAlphaComponent(i == 2 ? 1 : 0.5), 18)
+    }
+  }),
+  ("pdf-from-images", .red, { frame(104, 112); badge(.arrowRight) }),
+  ("image-ocr", .red, {
+    scanCorners()
+    shape(rect(150, 172, 212, 168, 28))
+    fill(polygon([(176, 312), (226, 236), (276, 312)]), P)
+    fill(polygon([(240, 312), (290, 262), (338, 312)]), P.withAlphaComponent(0.6))
+    fill(circle(316, 210, 16), P)
+  }),
+
+  // Media Toolkit: images
+  ("image-rotate", .pink, { frame(104, 112); badge(.rotate) }),
+  ("image-crop", .pink, {
+    stroke(line([(176, 96), (176, 336), (416, 336)]), P, 30)
+    stroke(line([(96, 176), (336, 176), (336, 416)]), P, 30)
+    fill(rect(176, 176, 160, 160, 0), F)
+  }),
+  ("image-border", .pink, {
+    shape(rect(96, 96, 320, 320, 40))
+    fill(rect(150, 150, 212, 212, 24), T)
+    frame(150, 150, 212, 212)
+  }),
+  ("image-thumbnails", .pink, {
+    for (x, y) in [(100.0, 100.0), (268.0, 100.0), (100.0, 268.0), (268.0, 268.0)] {
+      shape(rect(CGFloat(x), CGFloat(y), 144, 144, 26))
+      fill(polygon([(CGFloat(x) + 22, CGFloat(y) + 120), (CGFloat(x) + 62, CGFloat(y) + 64), (CGFloat(x) + 102, CGFloat(y) + 120)]), P)
+    }
+  }),
+  ("image-watermark", .pink, { frame(104, 112); badge(.drop) }),
+  ("image-location", .pink, { locationPinSlashed() }),
+  ("image-contact-sheet", .pink, {
+    shape(rect(92, 112, 328, 288, 36))
+    for r in 0..<2 {
+      for c in 0..<3 {
+        fill(rect(124 + CGFloat(c) * 92, 148 + CGFloat(r) * 116, 76, 96, 14), P.withAlphaComponent(r == 0 && c == 0 ? 1 : 0.55))
+      }
+    }
+  }),
+  ("image-info", .pink, { frame(104, 112); badge(.label("i")) }),
+  ("image-palette", .pink, {
+    shape(circle(200, 214, 90))
+    fill(circle(312, 214, 90), T)
+    shape(circle(312, 214, 90))
+    fill(circle(256, 312, 90), T)
+    fill(circle(256, 312, 90), P)
+  }),
+  // Media Toolkit: video and audio
+  ("video-compress", .pink, { film(100, 116); badge(.shrink) }),
+  ("video-mute", .pink, {
+    shape(rounded([(104, 200), (176, 200), (268, 120), (268, 392), (176, 312), (104, 312)], 20))
+    stroke(line([(316, 210), (408, 302)]), P, 26)
+    stroke(line([(408, 210), (316, 302)]), P, 26)
+  }),
+  ("media-trim", .pink, { timeline(split: false) }),
+  ("media-split", .pink, { timeline(split: true) }),
+  ("video-frames", .pink, { film(100, 116); badge(.image) }),
+  ("video-info", .pink, { film(100, 116); badge(.label("i")) }),
+  ("audio-info", .pink, { note(-30, 0); badge(.label("i")) }),
+  ("audio-bitrate", .pink, { note(-30, 0); badge(.shrink) }),
+  ("audio-artwork", .pink, {
+    shape(rect(104, 104, 260, 260, 34))
+    fill(circle(234, 234, 72), P.withAlphaComponent(0.6))
+    fill(circle(234, 234, 20), T)
+    badge(.arrowUpRight)
+  }),
+  ("audio-normalize", .pink, {
+    bars([120, 200, 160, 220, 140, 180, 120])
+    stroke(line([(84, 140), (428, 140)]), P.withAlphaComponent(0.5), 12)
+    stroke(line([(84, 372), (428, 372)]), P.withAlphaComponent(0.5), 12)
+  }),
+  ("audio-waveform", .pink, { bars([80, 180, 280, 140, 240, 120, 60]) }),
+  ("audio-tags", .pink, { note(-30, 0); badge(.pencil) }),
+  ("video-fps", .pink, {
+    let arc = NSBezierPath()
+    arc.appendArc(withCenter: NSPoint(x: 256, y: 300), radius: 150, startAngle: 180, endAngle: 360, clockwise: false)
+    stroke(arc, P, 36)
+    stroke(line([(256, 300), (346, 196)]), P, 28)
+    fill(circle(256, 300, 30), P)
+    text("fps", 256, 384, 64, .heavy)
+  }),
+  ("media-merge", .pink, {
+    film(92, 96, 220, 160)
+    fill(rect(200, 256, 220, 160, 30), T)
+    film(200, 256, 220, 160)
+  }),
+  ("media-preset", .pink, {
+    let b = rounded([(150, 96), (362, 96), (362, 416), (256, 340), (150, 416)], 24)
+    shape(b)
+    badge(.play, 364, 364, 70)
+  }),
+
+  // Security & Privacy
+  ("secure-share", .indigo, { shield(); badge(.arrowUpRight) }),
+  ("encrypt-image", .indigo, { disk(); badge(.lock) }),
+  ("open-encrypted", .indigo, { disk(); badge(.unlock) }),
+  ("permissions", .indigo, {
+    stroke(circle(196, 196, 76), P, 34)
+    fill(circle(196, 196, 76), F)
+    stroke(line([(250, 250), (392, 392)]), P, 34)
+    stroke(line([(340, 340), (304, 376)]), P, 30)
+    stroke(line([(380, 380), (350, 410)]), P, 30)
+  }),
+  ("verify", .indigo, { shield(); badge(.check) }),
+  ("privacy-report", .indigo, { eye() }),
+  ("scan-secrets", .indigo, {
+    shape(rect(96, 150, 260, 140, 36))
+    for i in 0..<3 { text("*", 154 + CGFloat(i) * 72, 236, 110, .heavy) }
+    badge(.search)
+  }),
+  ("scan-personal", .indigo, {
+    shape(circle(226, 182, 74))
+    shape(rounded([(110, 410), (110, 338), (150, 290), (302, 290), (342, 338), (342, 410)], 40))
+    badge(.search)
+  }),
+  ("remove-metadata", .indigo, {
+    let eraser = rounded([(110, 300), (270, 140), (402, 272), (282, 392), (190, 392)], 26)
+    shape(eraser)
+    fill(rounded([(110, 300), (190, 220), (322, 352), (282, 392), (190, 392)], 24), P)
+    stroke(line([(110, 420), (420, 420)]), P.withAlphaComponent(0.55), 18)
+  }),
+  ("redact", .indigo, {
+    doc(132, 96, lines: false)
+    fill(rect(166, 196, 128, 32, 8), P)
+    stroke(line([(166, 262), (300, 262)]), P.withAlphaComponent(0.55), 18)
+    fill(rect(166, 296, 90, 32, 8), P)
+  }),
+  ("code-signature", .indigo, {
+    var pts: [(CGFloat, CGFloat)] = []
+    for i in 0..<24 {
+      let a = CGFloat(i) * .pi / 12
+      let r: CGFloat = i % 2 == 0 ? 150 : 130
+      pts.append((256 + cos(a) * r, 236 + sin(a) * r))
+    }
+    shape(rounded(pts, 10))
+    stroke(line([(196, 240), (240, 284), (320, 196)]), P, 30)
+  }),
+]
+
 // MARK: Rendering
 
 func render(_ draw: Draw, accent: Accent, isDark: Bool) -> NSBitmapImageRep {
@@ -733,6 +1113,16 @@ for (name, accent, draw) in icons {
   rendered.append((name, light, darkRep))
 }
 
+let toolsOut = "\(out)/tools"
+try? FileManager.default.createDirectory(atPath: toolsOut, withIntermediateDirectories: true)
+for (name, accent, draw) in toolIcons {
+  let light = render(draw, accent: accent, isDark: false)
+  let darkRep = render(draw, accent: accent, isDark: true)
+  save(light, "\(toolsOut)/\(name).png")
+  save(darkRep, "\(toolsOut)/\(name)@dark.png")
+  rendered.append((name, light, darkRep))
+}
+
 if wantSheet {
   // Contact sheet: dark row on a Raycast-dark background, light row on a light background.
   let cols = 9, cell: CGFloat = 128, pad: CGFloat = 16
@@ -757,4 +1147,4 @@ if wantSheet {
   let tiff = sheet.tiffRepresentation!
   save(NSBitmapImageRep(data: tiff)!, "\(out)/_sheet.png")
 }
-print("Rendered \(rendered.count) icons × 2 into \(out)")
+print("Rendered \(rendered.count) icons × 2 into \(out) (\(toolIcons.count) in \(toolsOut))")

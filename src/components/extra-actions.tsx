@@ -26,7 +26,8 @@ import { TreeView } from "./dev/TreeView";
 import { CommentGate, DatesForm } from "./macos/DatesForm";
 import { TagsView } from "./macos/TagsView";
 import { createLinks } from "../lib/actions/metadata-flows";
-import { quickLook, revealForAirDrop } from "../lib/macos/metadata";
+import { revealForAirDrop } from "../lib/macos/metadata";
+import { QuickLookView } from "./macos/QuickLookView";
 
 /** Actions from later versions (archives, bulk rename, info). Kept separate so File Actions stays small. */
 export function extraFileActions(): FileAction[] {
@@ -237,7 +238,7 @@ export function extraFileActions(): FileAction[] {
       title: "Quick Look",
       icon: Icon.Eye,
       keywords: ["preview"],
-      run: async (p) => quickLook(p),
+      view: (p) => <QuickLookView paths={p} />,
     },
     {
       id: "tags",

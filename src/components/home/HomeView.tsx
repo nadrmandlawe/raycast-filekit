@@ -77,7 +77,7 @@ Pin what you use most here with ⌘⇧P, give commands hotkeys in Raycast Settin
 
 ## More commands
 
-To keep Raycast's search tidy, only the main commands are on at first. Everything else is here in Home and in File Actions, and you can turn any command on in Raycast Settings → Extensions → FileKit.
+To keep Raycast's search tidy, related commands are grouped into toolkits: Organize, Finder, Developer, Workflows & Automation, PDF, Media and Security & Privacy. Everything is also here in Home and in File Actions, and you can give any command its own entry in Raycast Settings → Extensions → FileKit.
 `;
 
 const commands = manifest.commands.filter((c) => c.name !== "filekit-home");

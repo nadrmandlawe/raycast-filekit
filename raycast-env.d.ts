@@ -84,6 +84,14 @@ declare namespace Preferences {
   export type Diagnostics = ExtensionPreferences & {}
   /** Preferences accessible in the `file-actions` command */
   export type FileActions = ExtensionPreferences & {}
+  /** Preferences accessible in the `organize-toolkit` command */
+  export type OrganizeToolkit = ExtensionPreferences & {}
+  /** Preferences accessible in the `finder-toolkit` command */
+  export type FinderToolkit = ExtensionPreferences & {}
+  /** Preferences accessible in the `developer-toolkit` command */
+  export type DeveloperToolkit = ExtensionPreferences & {}
+  /** Preferences accessible in the `automation-toolkit` command */
+  export type AutomationToolkit = ExtensionPreferences & {}
   /** Preferences accessible in the `copy-path` command */
   export type CopyPath = ExtensionPreferences & {}
   /** Preferences accessible in the `copy-relative-path` command */
@@ -226,6 +234,14 @@ declare namespace Arguments {
   export type Diagnostics = {}
   /** Arguments passed to the `file-actions` command */
   export type FileActions = {}
+  /** Arguments passed to the `organize-toolkit` command */
+  export type OrganizeToolkit = {}
+  /** Arguments passed to the `finder-toolkit` command */
+  export type FinderToolkit = {}
+  /** Arguments passed to the `developer-toolkit` command */
+  export type DeveloperToolkit = {}
+  /** Arguments passed to the `automation-toolkit` command */
+  export type AutomationToolkit = {}
   /** Arguments passed to the `copy-path` command */
   export type CopyPath = {}
   /** Arguments passed to the `copy-relative-path` command */

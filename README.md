@@ -12,11 +12,11 @@ Everything runs on your Mac. Nothing is ever overwritten silently, and core feat
 
 Open **FileKit** in Raycast. It's the home for everything below: search any command, workflow or action, see what fits the files you've selected in Finder, pin your favorites, and undo recent work. The first time, it walks you through Finder access and choosing your apps.
 
-To keep Raycast's search tidy, only the main commands are on at first: FileKit (Home), New File, Quick New File, New File from Clipboard, New Folder, File Actions, Copy Path, Copy to…, Move to…, Batch Rename, Convert Files, PDF Toolkit, Smart Organize, Compare & Sync, Search Files, Undo Last FileKit Operation and FileKit History. Everything else is always reachable from Home and File Actions.
+To keep Raycast's search tidy, related commands are grouped into toolkits, the way PDF Toolkit groups everything for PDFs. Only these are on at first: FileKit (Home), New File, Quick New File, New Folder, Undo Last FileKit Operation, File Actions, Organize Toolkit, Finder Toolkit, Developer Toolkit, Workflows & Automation, Copy Path, Batch Rename, Convert Files, PDF Toolkit, Media Toolkit, Security & Privacy, Search Files. **Organize Toolkit** has Smart Organize, duplicates, cleanup, Compare & Sync and archives; **Finder Toolkit** has Go to Folder, Quick Look, File Info, tags, dates, Copy to/Move to and the clipboard tools; **Developer Toolkit** has the project and data tools; **Workflows & Automation** has workflows, Ask FileKit, templates, history and settings. Everything is also in Home and File Actions.
 
 ### Turn on more commands
 
-Any of the 65 commands can have its own entry in root search and its own hotkey: open Raycast Settings → Extensions → FileKit and tick the commands you want. [docs/commands.md](docs/commands.md) lists them all.
+Any of the 69 commands can have its own entry in root search and its own hotkey: open Raycast Settings → Extensions → FileKit and tick the commands you want. [docs/commands.md](docs/commands.md) lists them all.
 
 ## Commands
 
@@ -177,7 +177,7 @@ Folder commands work on the selected folder, or the front Finder window's folder
 | Finder Windows       | Switch, close, or move and copy the selection into any open Finder window.       |
 | Go to Folder         | Point Finder at a favorite, suggested, recent or typed folder.                   |
 | Drives               | Mounted drives with free space; open, analyze or eject.                          |
-| Quick Look Selection | Preview the selection.                                                           |
+| Quick Look Selection | Preview the selection in Raycast's Quick Look (PDFs, images, video, folders).    |
 | Change File Dates    | Set created and modified dates, with Undo.                                       |
 
 ### Manage

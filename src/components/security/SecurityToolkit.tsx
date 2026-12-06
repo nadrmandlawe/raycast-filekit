@@ -1,4 +1,5 @@
 import { Action, ActionPanel, Icon, List } from "@raycast/api";
+import { SECURITY_TOOL_ICONS, toolIcon } from "../tool-icons";
 import { basename } from "node:path";
 import type { ReactNode } from "react";
 import { extensionOf } from "../../lib/filesystem/names";
@@ -139,7 +140,7 @@ export function SecurityToolkit({ paths, prefs }: { paths: string[]; prefs: Pref
                 key={i.id}
                 title={i.title}
                 subtitle={i.subtitle}
-                icon={i.icon}
+                icon={SECURITY_TOOL_ICONS[i.id] ? toolIcon(SECURITY_TOOL_ICONS[i.id]) : i.icon}
                 actions={
                   <ActionPanel>
                     <Action.Push title={i.title.replace(/…$/, "")} icon={i.icon} target={i.view()} />

@@ -102,11 +102,6 @@ export async function revealForAirDrop(paths: string[]): Promise<void> {
   await runFile("/usr/bin/open", ["-R", ...paths.slice(0, 50)]);
 }
 
-/** Opens Quick Look on the files (the window stays until closed). */
-export function quickLook(paths: string[]): void {
-  runFile("/usr/bin/qlmanage", ["-p", ...paths.slice(0, 50)], { timeoutMs: 60 * 60 * 1000 }).catch(() => undefined);
-}
-
 /** Sets permission bits (never on a symlink's target). */
 export async function setMode(path: string, mode: number): Promise<void> {
   const info = await lstat(path);

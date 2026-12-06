@@ -1,13 +1,26 @@
 import { Action, ActionPanel, Alert, Color, confirmAlert, Icon, List } from "@raycast/api";
 import { usePromise } from "@raycast/utils";
+import { MEDIA_TOOL_ICONS, toolIcon } from "../tool-icons";
+
+/** Image tools that are also commands keep the command's icon. */
+const MEDIA_COMMAND_ICONS: Record<string, { source: string }> = {
+  resize: { source: "resize-images.png" },
+  optimize: { source: "optimize-images.png" },
+  strip: { source: "remove-image-metadata.png" },
+};
 import { basename } from "node:path";
 import type { ReactNode } from "react";
-import { capabilities } from "../../lib/actions/convert-flows";
+import { capabilities, runImageTool } from "../../lib/actions/convert-flows";
+import { Resize } from "../../resize-images";
 import { runProcessTask } from "../../lib/actions/process-flows";
 import { showFailure } from "../../lib/feedback";
+import { extensionOf } from "../../lib/filesystem/names";
 import {
   extractArtwork,
+  isAnyAudio,
+  isAnyVideo,
   isAudio,
+  TAGGABLE_AUDIO,
   isEditableImage,
   isVideo,
   mergeMedia,
@@ -67,6 +80,30 @@ export function MediaToolkit({ paths, prefs }: { paths: string[]; prefs: Prefere
   if (images.length > 0) {
     const p = { paths: images, prefs };
     items.push(
+      {
+        id: "resize",
+        title: "Resize",
+        subtitle: "Longest side in pixels",
+        icon: Icon.Maximize,
+        section: "Images",
+        view: () => <Resize paths={images} prefs={prefs} />,
+      },
+      {
+        id: "optimize",
+        title: "Optimize",
+        subtitle: "Smaller files, same look",
+        icon: Icon.Gauge,
+        section: "Images",
+        run: () => runImageTool(images, prefs, "image:optimize"),
+      },
+      {
+        id: "strip",
+        title: "Remove All Metadata",
+        subtitle: "Camera, location, dates",
+        icon: Icon.EyeDisabled,
+        section: "Images",
+        run: () => runImageTool(images, prefs, "image:strip-metadata"),
+      },
       {
         id: "rotate",
         title: "Rotate or Flip",
@@ -254,10 +291,14 @@ export function MediaToolkit({ paths, prefs }: { paths: string[]; prefs: Prefere
     }
   }
 
-  const av = [...videos, ...audio];
+  // With ffmpeg, its tools also take formats macOS can't open (MKV, WebM, OGG…).
+  const ffVideos = ffmpeg ? paths.filter(isAnyVideo) : videos;
+  const ffAudio = ffmpeg ? paths.filter(isAnyAudio) : audio;
+  const tagAudio = ffAudio.filter((p) => TAGGABLE_AUDIO.has(extensionOf(basename(p))));
+  const av = [...ffVideos, ...ffAudio];
   if (av.length > 0) {
     const needs = ffmpeg ? undefined : "Needs ffmpeg";
-    if (audio.length > 0) {
+    if (ffAudio.length > 0) {
       items.push(
         {
           id: "normalize",
@@ -266,7 +307,7 @@ export function MediaToolkit({ paths, prefs }: { paths: string[]; prefs: Prefere
           icon: Icon.SpeakerHigh,
           section: "With ffmpeg",
           needs,
-          run: () => runOverFiles("Normalize", audio, prefs, (p, ctx) => normalizeAudio(p, ffmpeg, ctx)),
+          run: () => runOverFiles("Normalize", ffAudio, prefs, (p, ctx) => normalizeAudio(p, ffmpeg, ctx)),
         },
         {
           id: "waveform",
@@ -275,10 +316,10 @@ export function MediaToolkit({ paths, prefs }: { paths: string[]; prefs: Prefere
           icon: Icon.LineChart,
           section: "With ffmpeg",
           needs,
-          run: () => runOverFiles("Waveform", audio, prefs, (p, ctx) => waveform(p, ffmpeg, ctx)),
+          run: () => runOverFiles("Waveform", ffAudio, prefs, (p, ctx) => waveform(p, ffmpeg, ctx)),
         },
       );
-      if (one(audio)) {
+      if (one(ffAudio) && tagAudio.length === 1) {
         items.push({
           id: "tags",
           title: "Edit Tags and Artwork",
@@ -286,11 +327,11 @@ export function MediaToolkit({ paths, prefs }: { paths: string[]; prefs: Prefere
           icon: Icon.Tag,
           section: "With ffmpeg",
           needs,
-          view: () => <TagsForm path={audio[0]} prefs={prefs} ffmpeg={ffmpeg} />,
+          view: () => <TagsForm path={tagAudio[0]} prefs={prefs} ffmpeg={ffmpeg} />,
         });
       }
     }
-    if (videos.length > 0) {
+    if (ffVideos.length > 0) {
       items.push({
         id: "fps",
         title: "Change Frame Rate",
@@ -298,15 +339,19 @@ export function MediaToolkit({ paths, prefs }: { paths: string[]; prefs: Prefere
         icon: Icon.Gauge,
         section: "With ffmpeg",
         needs,
-        view: () => <FrameRateForm paths={videos} prefs={prefs} ffmpeg={ffmpeg} />,
+        view: () => <FrameRateForm paths={ffVideos} prefs={prefs} ffmpeg={ffmpeg} />,
       });
     }
     const mergeable =
-      videos.length >= 2 && audio.length === 0 ? videos : audio.length >= 2 && videos.length === 0 ? audio : [];
+      ffVideos.length >= 2 && ffAudio.length === 0
+        ? ffVideos
+        : ffAudio.length >= 2 && ffVideos.length === 0
+          ? ffAudio
+          : [];
     if (mergeable.length >= 2) {
       items.push({
         id: "merge",
-        title: videos.length ? "Merge Clips" : "Merge Audio",
+        title: ffVideos.length ? "Merge Clips" : "Merge Audio",
         subtitle: `${mergeable.length} files, in selection order`,
         icon: Icon.Layers,
         section: "With ffmpeg",
@@ -346,7 +391,7 @@ export function MediaToolkit({ paths, prefs }: { paths: string[]; prefs: Prefere
       <List.EmptyView
         icon={{ source: "media-toolkit.png" }}
         title="Select images, videos or audio in Finder"
-        description="Media Toolkit works on PNG, JPEG, HEIC, TIFF, GIF; MOV, MP4, M4V; M4A, MP3, WAV, AIFF, CAF, FLAC."
+        description="Media Toolkit works on PNG, JPEG, HEIC, TIFF, GIF; MOV, MP4, M4V; M4A, MP3, WAV, AIFF, CAF, FLAC. With ffmpeg also MKV, WebM, AVI, OGG, Opus and more."
       />
       {usable.length > 0 && (
         <List.Section title="Presets">
@@ -355,7 +400,7 @@ export function MediaToolkit({ paths, prefs }: { paths: string[]; prefs: Prefere
               key={pr.id}
               title={pr.name}
               subtitle={describePreset(pr)}
-              icon={Icon.Bookmark}
+              icon={toolIcon("media-preset")}
               actions={
                 <ActionPanel>
                   <Action
@@ -389,7 +434,7 @@ export function MediaToolkit({ paths, prefs }: { paths: string[]; prefs: Prefere
                 key={i.id}
                 title={i.title}
                 subtitle={i.subtitle}
-                icon={i.needs ? { source: i.icon, tintColor: Color.SecondaryText } : i.icon}
+                icon={MEDIA_COMMAND_ICONS[i.id] ?? (MEDIA_TOOL_ICONS[i.id] ? toolIcon(MEDIA_TOOL_ICONS[i.id]) : i.icon)}
                 accessories={i.needs ? [{ tag: { value: i.needs, color: Color.SecondaryText } }] : []}
                 actions={
                   i.needs ? (

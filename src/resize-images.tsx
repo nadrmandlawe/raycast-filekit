@@ -6,7 +6,7 @@ import { SelectionGate } from "./components/SelectionGate";
 import { availableConversions } from "./lib/actions/convert-flows";
 import { getPrefs, type Preferences } from "./lib/prefs";
 
-function Resize({ paths, prefs }: { paths: string[]; prefs: Preferences }) {
+export function Resize({ paths, prefs }: { paths: string[]; prefs: Preferences }) {
   const { data, isLoading } = usePromise(availableConversions, [paths, prefs]);
   const resize = data?.find((c) => c.id === "image:resize");
   if (isLoading) {

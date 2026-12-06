@@ -1,10 +1,10 @@
 import { Icon } from "@raycast/api";
-import { isAudio, isEditableImage, isVideo } from "../../lib/media/kit";
+import { isAnyAudio, isAnyVideo, isEditableImage } from "../../lib/media/kit";
 import type { FileAction } from "../file-action-types";
 import { MediaInfoView, PhotoInfoView } from "./MediaForms";
 import { MediaToolkit } from "./MediaToolkit";
 
-const media = (p: string) => isEditableImage(p) || isVideo(p) || isAudio(p);
+const media = (p: string) => isEditableImage(p) || isAnyVideo(p) || isAnyAudio(p);
 
 /** Media actions for File Actions and Home. */
 export function mediaFileActions(): FileAction[] {

@@ -74,7 +74,8 @@
           "required": false
         }
       ],
-      "icon": "new-from-clipboard.png"
+      "icon": "new-from-clipboard.png",
+      "disabledByDefault": true
     },
     {
       "name": "new-from-clipboard-as",
@@ -125,6 +126,38 @@
       "mode": "view",
       "subtitle": "FileKit",
       "icon": "file-actions.png"
+    },
+    {
+      "name": "organize-toolkit",
+      "title": "Organize Toolkit",
+      "description": "Organize, rename, find duplicates, clean up, sync and archive, in one place",
+      "mode": "view",
+      "subtitle": "FileKit",
+      "icon": "organize-toolkit.png"
+    },
+    {
+      "name": "finder-toolkit",
+      "title": "Finder Toolkit",
+      "description": "Go to folders, Quick Look, file info, tags, dates, copy, move and clipboard tools",
+      "mode": "view",
+      "subtitle": "FileKit",
+      "icon": "finder-toolkit.png"
+    },
+    {
+      "name": "developer-toolkit",
+      "title": "Developer Toolkit",
+      "description": "Project tools, data formatting, compare, search and replace, checksums, and opening in your apps",
+      "mode": "view",
+      "subtitle": "FileKit",
+      "icon": "developer-toolkit.png"
+    },
+    {
+      "name": "automation-toolkit",
+      "title": "Workflows & Automation",
+      "description": "Run and manage workflows, Ask FileKit, templates, history, backups and diagnostics",
+      "mode": "view",
+      "subtitle": "FileKit",
+      "icon": "automation-toolkit.png"
     },
     {
       "name": "copy-path",
@@ -194,7 +227,8 @@
       "description": "Copy the selected items to a favorite, recent, or open folder",
       "mode": "view",
       "subtitle": "FileKit",
-      "icon": "copy-to.png"
+      "icon": "copy-to.png",
+      "disabledByDefault": true
     },
     {
       "name": "move-to",
@@ -202,7 +236,8 @@
       "description": "Move the selected items to a favorite, recent, or open folder",
       "mode": "view",
       "subtitle": "FileKit",
-      "icon": "move-to.png"
+      "icon": "move-to.png",
+      "disabledByDefault": true
     },
     {
       "name": "open-in-terminal",
@@ -281,7 +316,8 @@
       "description": "Recent FileKit operations, each with Undo",
       "mode": "view",
       "subtitle": "FileKit",
-      "icon": "operation-history.png"
+      "icon": "operation-history.png",
+      "disabledByDefault": true
     },
     {
       "name": "convert-files",
@@ -357,7 +393,6 @@
       "subtitle": "FileKit",
       "description": "Edit images, video and audio on your Mac: crop, rotate, borders, thumbnails, watermarks, contact sheets, palettes and photo info; trim, split, compress, frames and remove audio; bit rate, tags and artwork. Saves presets.",
       "mode": "view",
-      "disabledByDefault": true,
       "icon": "media-toolkit.png",
       "keywords": [
         "image",
@@ -375,7 +410,6 @@
       "subtitle": "FileKit",
       "description": "Secure Share, encrypted disk images, privacy reports, metadata removal, secret and personal-data scans, redaction, permissions and code signatures.",
       "mode": "view",
-      "disabledByDefault": true,
       "icon": "security-privacy.png",
       "keywords": [
         "encrypt",
@@ -470,8 +504,9 @@
       "title": "Smart Organize",
       "description": "Preview and sort a folder by type, date or your own rules, with Undo",
       "mode": "view",
-      "subtitle": "File Kit",
-      "icon": "smart-organize.png"
+      "subtitle": "FileKit",
+      "icon": "smart-organize.png",
+      "disabledByDefault": true
     },
     {
       "name": "compare-sync",
@@ -487,7 +522,8 @@
         "compare",
         "folders",
         "diff"
-      ]
+      ],
+      "disabledByDefault": true
     },
     {
       "name": "manage-organize-rules",
@@ -495,7 +531,7 @@
       "description": "Create and edit reusable rules for Smart Organize",
       "mode": "view",
       "disabledByDefault": true,
-      "subtitle": "File Kit",
+      "subtitle": "FileKit",
       "icon": "manage-organize-rules.png"
     },
     {
@@ -504,7 +540,7 @@
       "description": "Find files with identical contents and clear out the extra copies",
       "mode": "view",
       "disabledByDefault": true,
-      "subtitle": "File Kit",
+      "subtitle": "FileKit",
       "icon": "find-duplicates.png"
     },
     {
@@ -513,7 +549,7 @@
       "description": "See what takes up space: contents, kinds, extensions, largest and oldest files",
       "mode": "view",
       "disabledByDefault": true,
-      "subtitle": "File Kit",
+      "subtitle": "FileKit",
       "icon": "analyze-folder.png"
     },
     {
@@ -522,7 +558,7 @@
       "description": "Find large files, old files and empty folders, and review them before removing",
       "mode": "view",
       "disabledByDefault": true,
-      "subtitle": "File Kit",
+      "subtitle": "FileKit",
       "icon": "clean-up-storage.png"
     },
     {
@@ -531,7 +567,7 @@
       "description": "Find files by kind, name, size or age, then act on all of them",
       "mode": "view",
       "disabledByDefault": true,
-      "subtitle": "File Kit",
+      "subtitle": "FileKit",
       "icon": "select-files.png"
     },
     {
@@ -540,7 +576,7 @@
       "description": "Validate, format, minify or sort JSON, YAML and XML files with a preview",
       "mode": "view",
       "disabledByDefault": true,
-      "subtitle": "File Kit",
+      "subtitle": "FileKit",
       "icon": "format-data.png"
     },
     {
@@ -549,7 +585,7 @@
       "description": "Diff two selected files, or one file with the clipboard",
       "mode": "view",
       "disabledByDefault": true,
-      "subtitle": "File Kit",
+      "subtitle": "FileKit",
       "icon": "compare-files.png"
     },
     {
@@ -558,7 +594,7 @@
       "description": "A tree of the folder that respects .gitignore, to copy or save as TREE.md",
       "mode": "view",
       "disabledByDefault": true,
-      "subtitle": "File Kit",
+      "subtitle": "FileKit",
       "icon": "directory-tree.png"
     },
     {
@@ -567,7 +603,7 @@
       "description": "Find text or a pattern in the selected files or folder and open it in your editor",
       "mode": "view",
       "disabledByDefault": true,
-      "subtitle": "File Kit",
+      "subtitle": "FileKit",
       "icon": "search-in-files.png"
     },
     {
@@ -576,7 +612,7 @@
       "description": "Line endings, BOM, trailing spaces, UTF-8, Base64, counts, split and merge",
       "mode": "view",
       "disabledByDefault": true,
-      "subtitle": "File Kit",
+      "subtitle": "FileKit",
       "icon": "transform-text.png"
     },
     {
@@ -585,7 +621,7 @@
       "description": "Languages, lines of code and dependencies of a project, plus snapshots",
       "mode": "view",
       "disabledByDefault": true,
-      "subtitle": "File Kit",
+      "subtitle": "FileKit",
       "icon": "project-inspector.png"
     },
     {
@@ -610,7 +646,7 @@
       "description": "Create or verify a SHA256SUMS file",
       "mode": "view",
       "disabledByDefault": true,
-      "subtitle": "File Kit",
+      "subtitle": "FileKit",
       "icon": "checksum-manifest.png"
     },
     {
@@ -619,7 +655,7 @@
       "description": "Add, remove and find Finder tags on the selection, with Undo",
       "mode": "view",
       "disabledByDefault": true,
-      "subtitle": "File Kit",
+      "subtitle": "FileKit",
       "icon": "manage-tags.png"
     },
     {
@@ -635,7 +671,7 @@
           "required": false
         }
       ],
-      "subtitle": "File Kit",
+      "subtitle": "FileKit",
       "icon": "search-files.png"
     },
     {
@@ -644,7 +680,7 @@
       "description": "Switch between, close, or move the selection into open Finder windows",
       "mode": "view",
       "disabledByDefault": true,
-      "subtitle": "File Kit",
+      "subtitle": "FileKit",
       "icon": "finder-windows.png"
     },
     {
@@ -653,7 +689,7 @@
       "description": "Point Finder at a favorite, recent or typed folder",
       "mode": "view",
       "disabledByDefault": true,
-      "subtitle": "File Kit",
+      "subtitle": "FileKit",
       "icon": "go-to-folder.png"
     },
     {
@@ -662,16 +698,16 @@
       "description": "Mounted drives with free space; open, analyze or eject",
       "mode": "view",
       "disabledByDefault": true,
-      "subtitle": "File Kit",
+      "subtitle": "FileKit",
       "icon": "drives.png"
     },
     {
       "name": "quick-look",
       "title": "Quick Look Selection",
       "description": "Preview the selected Finder items with Quick Look",
-      "mode": "no-view",
+      "mode": "view",
       "disabledByDefault": true,
-      "subtitle": "File Kit",
+      "subtitle": "FileKit",
       "icon": "quick-look.png"
     },
     {
@@ -680,7 +716,7 @@
       "description": "Set the created or modified date of the selection, with Undo",
       "mode": "view",
       "disabledByDefault": true,
-      "subtitle": "File Kit",
+      "subtitle": "FileKit",
       "icon": "change-dates.png"
     }
   ],

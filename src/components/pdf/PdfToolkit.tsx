@@ -1,5 +1,6 @@
 import { Action, ActionPanel, Color, Form, Icon, List, showToast, Toast, useNavigation, Keyboard } from "@raycast/api";
 import { usePromise } from "@raycast/utils";
+import { PDF_TOOL_ICONS, toolIcon } from "../tool-icons";
 import { basename } from "node:path";
 import { type ReactNode, useState } from "react";
 import { capabilities } from "../../lib/actions/convert-flows";
@@ -374,7 +375,7 @@ export function PdfToolkit({ paths, prefs }: { paths: string[]; prefs: Preferenc
                 key={o.id}
                 title={o.title}
                 subtitle={o.subtitle}
-                icon={o.icon}
+                icon={PDF_TOOL_ICONS[o.id] ? toolIcon(PDF_TOOL_ICONS[o.id]) : o.icon}
                 actions={
                   <ActionPanel>
                     {o.view ? (
