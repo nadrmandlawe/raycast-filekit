@@ -10,7 +10,7 @@ import { undoOperation } from "../../extension/src/lib/operations/undo";
 import { PRESET_RULES } from "../../extension/src/lib/organize/rules";
 import { createMemoryStore, decodeDocument } from "../../extension/src/lib/storage/versioned";
 import { executeSync } from "../../extension/src/lib/sync/execute";
-import { seenAfterRun } from "../../extension/src/lib/workflows/automation";
+import { newFiles, seenAfterRun } from "../../extension/src/lib/workflows/automation";
 import { newWorkflow, runWorkflow, type StepRecord } from "../../extension/src/lib/workflows/engine";
 import { fakeTrash, handlers, tempDir } from "../helpers";
 
@@ -139,14 +139,28 @@ describe("cancelling a sync", () => {
 });
 
 describe("automations", () => {
-  it("remember their own outputs but not files that arrived during the run", () => {
-    const seen = { "a.jpg": 1 };
-    const after = { "a.jpg": 5, "b.jpg": 2, "b (1600px).jpg": 9, "new download.pdf": 8 };
-    expect(seenAfterRun(seen, ["b.jpg"], new Set(["b (1600px).jpg"]), after)).toEqual({
+  it("remember their own outputs at the time the change finished, and nothing else", () => {
+    // a.jpg was seen before; b.jpg and c.jpg were picked up at 2 and 3. During the run, the workflow
+    // wrote "b (1600px).jpg" (recorded at 9) and edited c.jpg in place (recorded at 6).
+    const seen = { "a.jpg": 1, "b.jpg": 2, "c.jpg": 3, "gone.jpg": 4 };
+    const touched = new Map([
+      ["b (1600px).jpg", 9],
+      ["c.jpg", 6],
+    ]);
+    // Afterwards another app saved b.jpg (12), b (1600px).jpg (13) and c.jpg (14), and a download arrived.
+    const after = { "a.jpg": 1, "b.jpg": 12, "b (1600px).jpg": 13, "c.jpg": 14, "new download.pdf": 8 };
+    expect(seenAfterRun(seen, touched, after)).toEqual({
       "a.jpg": 1,
       "b.jpg": 2,
       "b (1600px).jpg": 9,
+      "c.jpg": 6,
     });
+  });
+
+  it("pick up an input edited while the workflow ran, but not one it left alone", () => {
+    const next = seenAfterRun({ "b.jpg": 2 }, new Map(), { "b.jpg": 12 });
+    expect(newFiles({ "b.jpg": 12 }, next, 12 + 60_000).names).toEqual(["b.jpg"]);
+    expect(newFiles({ "b.jpg": 2 }, seenAfterRun({ "b.jpg": 2 }, new Map(), { "b.jpg": 2 }), 60_000).names).toEqual([]);
   });
 });
 
