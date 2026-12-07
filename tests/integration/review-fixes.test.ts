@@ -1,4 +1,4 @@
-import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, symlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { sortTargets } from "../../extension/src/components/intelligence/AskViews";
@@ -10,7 +10,7 @@ import { undoOperation } from "../../extension/src/lib/operations/undo";
 import { PRESET_RULES } from "../../extension/src/lib/organize/rules";
 import { createMemoryStore, decodeDocument } from "../../extension/src/lib/storage/versioned";
 import { executeSync } from "../../extension/src/lib/sync/execute";
-import { newFiles, seenAfterRun } from "../../extension/src/lib/workflows/automation";
+import { newFiles, seenAfterRun, snapshotFolder } from "../../extension/src/lib/workflows/automation";
 import { newWorkflow, runWorkflow, type StepRecord } from "../../extension/src/lib/workflows/engine";
 import { fakeTrash, handlers, tempDir } from "../helpers";
 
@@ -161,6 +161,15 @@ describe("automations", () => {
     const next = seenAfterRun({ "b.jpg": 2 }, new Map(), { "b.jpg": 12 });
     expect(newFiles({ "b.jpg": 12 }, next, 12 + 60_000).names).toEqual(["b.jpg"]);
     expect(newFiles({ "b.jpg": 2 }, seenAfterRun({ "b.jpg": 2 }, new Map(), { "b.jpg": 2 }), 60_000).names).toEqual([]);
+  });
+});
+
+describe("watched folders", () => {
+  it("leave out symbolic links, so a renamed link never looks new again", async () => {
+    const dir = await tempDir();
+    await writeFile(join(dir, "real.txt"), "x");
+    await symlink(join(dir, "real.txt"), join(dir, "link.txt"));
+    expect(Object.keys(await snapshotFolder(dir))).toEqual(["real.txt"]);
   });
 });
 
