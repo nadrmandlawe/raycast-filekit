@@ -116,8 +116,6 @@ declare namespace Preferences {
   export type OpenInEditor = ExtensionPreferences & {}
   /** Preferences accessible in the `manage-favorite-folders` command */
   export type ManageFavoriteFolders = ExtensionPreferences & {}
-  /** Preferences accessible in the `batch-rename` command */
-  export type BatchRename = ExtensionPreferences & {}
   /** Preferences accessible in the `compress-files` command */
   export type CompressFiles = ExtensionPreferences & {}
   /** Preferences accessible in the `extract-archive` command */
@@ -160,12 +158,8 @@ declare namespace Preferences {
   export type ImportExportSettings = ExtensionPreferences & {}
   /** Preferences accessible in the `open-in-git-client` command */
   export type OpenInGitClient = ExtensionPreferences & {}
-  /** Preferences accessible in the `smart-organize` command */
-  export type SmartOrganize = ExtensionPreferences & {}
   /** Preferences accessible in the `compare-sync` command */
   export type CompareSync = ExtensionPreferences & {}
-  /** Preferences accessible in the `manage-organize-rules` command */
-  export type ManageOrganizeRules = ExtensionPreferences & {}
   /** Preferences accessible in the `find-duplicates` command */
   export type FindDuplicates = ExtensionPreferences & {}
   /** Preferences accessible in the `analyze-folder` command */
@@ -266,8 +260,6 @@ declare namespace Arguments {
   export type OpenInEditor = {}
   /** Arguments passed to the `manage-favorite-folders` command */
   export type ManageFavoriteFolders = {}
-  /** Arguments passed to the `batch-rename` command */
-  export type BatchRename = {}
   /** Arguments passed to the `compress-files` command */
   export type CompressFiles = {}
   /** Arguments passed to the `extract-archive` command */
@@ -310,12 +302,8 @@ declare namespace Arguments {
   export type ImportExportSettings = {}
   /** Arguments passed to the `open-in-git-client` command */
   export type OpenInGitClient = {}
-  /** Arguments passed to the `smart-organize` command */
-  export type SmartOrganize = {}
   /** Arguments passed to the `compare-sync` command */
   export type CompareSync = {}
-  /** Arguments passed to the `manage-organize-rules` command */
-  export type ManageOrganizeRules = {}
   /** Arguments passed to the `find-duplicates` command */
   export type FindDuplicates = {}
   /** Arguments passed to the `analyze-folder` command */

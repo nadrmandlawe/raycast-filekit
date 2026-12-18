@@ -32,7 +32,6 @@ describe("FileKit Home", () => {
       "developer-toolkit",
       "automation-toolkit",
       "copy-path",
-      "batch-rename",
       "convert-files",
       "pdf-toolkit",
       "media-toolkit",
@@ -69,14 +68,12 @@ describe("FileKit Home", () => {
       "find-duplicates",
     );
     expect(suggestActions({ paths: ["/a/Docs"], folders: 1, contents: ["a.pdf", "b.docx", "c.xlsx"] })[0]).toBe(
-      "smart-organize",
+      "search-here",
     );
     expect(
       suggestActions({ paths: ["/a/Downloads"], folders: 1, contents: ["a.pdf", "b.zip", "c.png", "d.dmg"] }),
-    ).toEqual(["smart-organize", "clean-up", "find-duplicates", "analyze-folder", "search-here", "compress"]);
-    expect(suggestActions({ paths: ["/a/Empty"], folders: 1, contents: [".DS_Store", "sub"] })[0]).toBe(
-      "smart-organize",
-    );
+    ).toEqual(["clean-up", "find-duplicates", "analyze-folder", "search-here", "compress"]);
+    expect(suggestActions({ paths: ["/a/Empty"], folders: 1, contents: [".DS_Store", "sub"] })[0]).toBe("clean-up");
     expect(suggestActions({ paths: ["/a/x.png", "/a/y.jpg"], folders: 0 })[0]).toBe("convert");
     expect(suggestActions({ paths: ["/a/x.zip"], folders: 0 })[0]).toBe("extract");
     expect(suggestActions({ paths: ["/a/a.json"], folders: 0 })[0]).toBe("format-data");
