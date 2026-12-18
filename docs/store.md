@@ -18,9 +18,9 @@ Raycast's rules: at most 6, 2000 × 1250 PNG, taken with Raycast's **Capture Win
 Lead with what no other extension does (previewed, chained, undoable file work), then the toolkits:
 
 1. **Workflow run preview**: Workflows & Automation → Run Workflow → "Prepare Images for Web" on about 8 demo photos, on the screen that shows each step before it runs.
-2. **FileKit Home**: a demo folder selected in Finder, showing "Suggested for …" and "Recent Activity" with a few operations (rename, convert, move) that can each be undone. Do those operations first so the list is filled.
+2. **FileKit Home**: 8 demo photos selected in Finder, showing "Suggested for 8 items" (Convert, Media Toolkit, Images to PDF, Recognize Text and the image tools), with Recent and Recent Activity below.
 3. **FileKit History**: after renaming, converting, moving and zipping a few demo files, the list of operations with Undo on each (needs no Raycast Pro)
-4. **Workflow dry run**: the Clean Downloads template previewed on a messy demo "Downloads" folder (PDFs, images, zips, installers, screenshots), grouped by destination.
+4. **Workflow Templates**: Manage Workflows → Add from Templates (⌘⇧T), with Optimize Screenshots selected to show its steps, and Batch Rename, Rename Photos by Date Taken and Back Up Folders in the list.
 5. **Compare & Sync**: a demo project and its backup, with the counters (new, changed, only in backup) and the per-file plan.
 6. **PDF Toolkit**: three demo PDFs selected, showing the documents with page counts and the tool icons.
 
