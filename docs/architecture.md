@@ -3,7 +3,7 @@
 FileKit keeps Raycast APIs at the edges. Everything under `src/lib/` except the adapters listed below is plain Node and is tested with Vitest against real temporary folders and the real macOS tools.
 
 ```
-src/<command>.ts(x)        One entry point per command in package.json (35)
+src/<command>.ts(x)        One entry point per command in package.json
 src/components/            Shared Raycast UI: forms, pickers, lists, File Actions registry
 src/hooks/                 useTargetFolder, useTypeUsage, useUserTemplates
 src/lib/
@@ -29,7 +29,7 @@ src/lib/
 
 - **Commands** (`src/<command>.tsx`) are thin: they resolve the selection or folder (`SelectionGate`, `FolderGate`) and render a view from `src/components/`.
 - **Action registry** (`src/components/registry.tsx`): every action that works on a selection is a `FileAction` from an `ActionProvider` (`core`, `extended`). File Actions, FileKit Home and Select Files all read `allFileActions()`, so an action is defined once. Adding a provider is how a new group of actions plugs in.
-- **FileKit Home** (`src/components/home/HomeView.tsx`): commands from `package.json` (categorised in `lib/home/catalog.ts`, checked by a test), the registry's actions for the current selection (ranked by `lib/home/suggest.ts`), workflows, pins and recents (`lib/home/state.ts`) and recent journal activity.
+- **FileKit Home** (`src/components/home/HomeView.tsx`): commands from `package.json` (categorised in `lib/home/catalog.ts`, checked by a test), the registry's actions for the current selection (ranked by `lib/home/suggest.ts`), workflows, pins and recents (`lib/home/state.ts`) and recent journal activity. Creating a file and Compare & Sync are only here (`components/home/home-tools.tsx`); a test keeps them out of the commands, toolkits and File Actions.
 
 ## Invariants
 

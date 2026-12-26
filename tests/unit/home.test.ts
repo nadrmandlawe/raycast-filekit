@@ -1,6 +1,11 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { createElement, Fragment } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { TOOLKITS } from "../../extension/src/components/hub/toolkits";
+import { HOME_TOOLS } from "../../extension/src/components/home/home-tools";
+import { allFileActions } from "../../extension/src/components/registry";
 import { COMMAND_CATEGORY } from "../../extension/src/lib/home/catalog";
 import { homeSpec, pushRecentItem, togglePinned } from "../../extension/src/lib/home/state";
 import { folderKind, suggestActions } from "../../extension/src/lib/home/suggest";
@@ -22,8 +27,6 @@ describe("FileKit Home", () => {
     const visible = pkg.commands.filter((c) => !c.disabledByDefault).map((c) => c.name);
     expect(visible).toEqual([
       "filekit-home",
-      "new-file",
-      "quick-new-file",
       "new-folder",
       "undo-last-operation",
       "file-actions",
@@ -38,6 +41,34 @@ describe("FileKit Home", () => {
       "security-privacy",
       "search-files",
     ]);
+  });
+
+  it("offers creating files and comparing folders only here, not as commands, toolkit tools or File Actions", () => {
+    expect(HOME_TOOLS.map((t) => t.name)).toEqual([
+      "new-file",
+      "quick-new-file",
+      "new-from-clipboard",
+      "new-from-clipboard-as",
+      "manage-templates",
+      "compare-sync",
+    ]);
+    const elsewhere = new Set([
+      ...pkg.commands.map((c) => c.name),
+      ...TOOLKITS.flatMap((t) => t.sections.flatMap((s) => s.tools.map((x) => x.command))),
+      ...allFileActions().map((a) => a.id),
+    ]);
+    for (const name of [...HOME_TOOLS.map((t) => t.name), "compare-folders", "sync-folder"])
+      expect(elsewhere.has(name), name).toBe(false);
+  });
+
+  it("opens every tool of its own, with an icon in light and dark", () => {
+    const assets = join(__dirname, "../../extension/assets");
+    for (const t of HOME_TOOLS) {
+      expect(Boolean(t.view) !== Boolean(t.run), t.name).toBe(true);
+      if (t.view) expect(() => renderToStaticMarkup(createElement(Fragment, null, t.view?.()))).not.toThrow();
+      expect(existsSync(join(assets, t.icon)), t.icon).toBe(true);
+      expect(existsSync(join(assets, t.icon.replace(".png", "@dark.png"))), t.icon).toBe(true);
+    }
   });
 
   it("keeps pinned and recent items tidy", () => {

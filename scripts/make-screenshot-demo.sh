@@ -160,7 +160,7 @@ pdf "$ROOT/PDFs/Annual Report.pdf" "Annual Report" 12
 pdf "$ROOT/PDFs/Contract.pdf" "Service Contract" 6
 pdf "$ROOT/PDFs/Brochure.pdf" "Product Brochure" 3
 
-# 4. Compare & Sync: a project and an older backup of it.
+# 4. Sync dry run, and Compare & Sync in Home: a project and older backups of it.
 W="$ROOT/Website"
 mkdir -p "$W/src/components" "$W/public"
 printf '# Website\n\nMarketing site.\n' >"$W/README.md"
@@ -171,6 +171,8 @@ printf 'export const Footer = () => null;\n' >"$W/src/components/Footer.tsx"
 printf 'body { margin: 0 }\n' >"$W/src/styles.css"
 cp "$ROOT/Photos/IMG_0413.jpg" "$W/public/hero.jpg"
 cp -Rp "$W" "$ROOT/Website Backup"
+# The same older copy where a Back Up Folders workflow with the destination "$ROOT/Backups" looks for it.
+mkdir -p "$ROOT/Backups" && cp -Rp "$W" "$ROOT/Backups/Website"
 sleep 2
 # Changes since the backup: edits, new files, and one file only in the backup.
 printf '{ "name": "website", "version": "1.5.0" }\n' >"$W/package.json"

@@ -10,6 +10,8 @@ import { describe, expect, it } from "vitest";
 const ALLOWED: Record<string, string> = {
   "src/lib/filesystem/create.ts": "exclusive create (wx / COPYFILE_EXCL), cleanup of its own reservation",
   "src/lib/filesystem/transfer.ts": "no-replace rename onto a placeholder; verified cross-volume copies",
+  "src/lib/clipboard/content.ts":
+    "clipboard image into its own private, uniquely named temp file with wx, removed right after it's read",
   "src/lib/archive/archive.ts": "temp archives, hidden staging folders, escaping symlinks inside staging",
   "src/lib/convert/data.ts": "writes conversion output to a fresh temp path with wx",
   "src/lib/convert/document.ts": "writes conversion output and a sidecar to fresh temp paths with wx",

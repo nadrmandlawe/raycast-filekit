@@ -14,7 +14,7 @@ type ExtensionPreferences = {
   "afterCreate": "reveal" | "open" | "both" | "none",
   /** Default Filename - Base name for new files */
   "defaultFileName": string,
-  /** Default File Type - Used by Quick New File when the name has no extension. New File can change it with ⌘⇧D. */
+  /** Default File Type - Used by Quick New File in FileKit Home when the name has no extension. New File can change it with ⌘⇧D. */
   "defaultType": "txt" | "md" | "json" | "ts" | "js" | "py" | "html" | "sh",
   /** undefined - Fill new files with a minimal template */
   "includeStarterContent": boolean,
@@ -68,14 +68,6 @@ declare type Preferences = ExtensionPreferences
 declare namespace Preferences {
   /** Preferences accessible in the `filekit-home` command */
   export type FilekitHome = ExtensionPreferences & {}
-  /** Preferences accessible in the `new-file` command */
-  export type NewFile = ExtensionPreferences & {}
-  /** Preferences accessible in the `quick-new-file` command */
-  export type QuickNewFile = ExtensionPreferences & {}
-  /** Preferences accessible in the `new-from-clipboard` command */
-  export type NewFromClipboard = ExtensionPreferences & {}
-  /** Preferences accessible in the `new-from-clipboard-as` command */
-  export type NewFromClipboardAs = ExtensionPreferences & {}
   /** Preferences accessible in the `new-folder` command */
   export type NewFolder = ExtensionPreferences & {}
   /** Preferences accessible in the `undo-last-operation` command */
@@ -144,8 +136,6 @@ declare namespace Preferences {
   export type SecurityPrivacy = ExtensionPreferences & {}
   /** Preferences accessible in the `ask-filekit` command */
   export type AskFilekit = ExtensionPreferences & {}
-  /** Preferences accessible in the `manage-templates` command */
-  export type ManageTemplates = ExtensionPreferences & {}
   /** Preferences accessible in the `create-project` command */
   export type CreateProject = ExtensionPreferences & {}
   /** Preferences accessible in the `manage-workflows` command */
@@ -158,8 +148,6 @@ declare namespace Preferences {
   export type ImportExportSettings = ExtensionPreferences & {}
   /** Preferences accessible in the `open-in-git-client` command */
   export type OpenInGitClient = ExtensionPreferences & {}
-  /** Preferences accessible in the `compare-sync` command */
-  export type CompareSync = ExtensionPreferences & {}
   /** Preferences accessible in the `find-duplicates` command */
   export type FindDuplicates = ExtensionPreferences & {}
   /** Preferences accessible in the `analyze-folder` command */
@@ -203,20 +191,6 @@ declare namespace Preferences {
 declare namespace Arguments {
   /** Arguments passed to the `filekit-home` command */
   export type FilekitHome = {}
-  /** Arguments passed to the `new-file` command */
-  export type NewFile = {}
-  /** Arguments passed to the `quick-new-file` command */
-  export type QuickNewFile = {
-  /** notes.md */
-  "name": string
-}
-  /** Arguments passed to the `new-from-clipboard` command */
-  export type NewFromClipboard = {
-  /** Name (optional) */
-  "name": string
-}
-  /** Arguments passed to the `new-from-clipboard-as` command */
-  export type NewFromClipboardAs = {}
   /** Arguments passed to the `new-folder` command */
   export type NewFolder = {
   /** Name (optional) */
@@ -288,8 +262,6 @@ declare namespace Arguments {
   export type SecurityPrivacy = {}
   /** Arguments passed to the `ask-filekit` command */
   export type AskFilekit = {}
-  /** Arguments passed to the `manage-templates` command */
-  export type ManageTemplates = {}
   /** Arguments passed to the `create-project` command */
   export type CreateProject = {}
   /** Arguments passed to the `manage-workflows` command */
@@ -302,8 +274,6 @@ declare namespace Arguments {
   export type ImportExportSettings = {}
   /** Arguments passed to the `open-in-git-client` command */
   export type OpenInGitClient = {}
-  /** Arguments passed to the `compare-sync` command */
-  export type CompareSync = {}
   /** Arguments passed to the `find-duplicates` command */
   export type FindDuplicates = {}
   /** Arguments passed to the `analyze-folder` command */

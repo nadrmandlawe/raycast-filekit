@@ -16,8 +16,6 @@ const STANDALONE = new Set([
   "security-privacy",
   "convert-files",
   "search-files",
-  "new-file",
-  "quick-new-file",
   "new-folder",
   "copy-path",
   "resize-images",
