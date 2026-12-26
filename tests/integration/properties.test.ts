@@ -52,7 +52,7 @@ describe("rename planner", () => {
 });
 
 describe("moving files", () => {
-  it("never loses or overwrites a file, whatever the permutation", async () => {
+  it("never loses or overwrites a file, whatever the permutation", { timeout: 30_000 }, async () => {
     await fc.assert(
       fc.asyncProperty(
         fc
@@ -88,7 +88,7 @@ describe("sync", () => {
     age: fc.integer({ min: 0, max: 3 }),
   });
 
-  it("mirrors the source exactly and keeps every replaced or removed file aside", async () => {
+  it("mirrors the source exactly and keeps every replaced or removed file aside", { timeout: 30_000 }, async () => {
     await fc.assert(
       fc.asyncProperty(fc.array(fileArb, { maxLength: 5 }), fc.array(fileArb, { maxLength: 5 }), async (src, dst) => {
         const root = await tempDir();

@@ -58,7 +58,7 @@ describe("sync executor edge cases", () => {
     for (const run of versions) expect(await readdir(join(b, VERSIONS_DIR, run))).toEqual([]);
   });
 
-  it("stops when cancelled", async () => {
+  it("stops when canceled", async () => {
     const root = await tempDir();
     await mkdir(join(root, "a"));
     await mkdir(join(root, "b"));

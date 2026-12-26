@@ -29,7 +29,7 @@ src/lib/
 
 - **Commands** (`src/<command>.tsx`) are thin: they resolve the selection or folder (`SelectionGate`, `FolderGate`) and render a view from `src/components/`.
 - **Action registry** (`src/components/registry.tsx`): every action that works on a selection is a `FileAction` from an `ActionProvider` (`core`, `extended`). File Actions, FileKit Home and Select Files all read `allFileActions()`, so an action is defined once. Adding a provider is how a new group of actions plugs in.
-- **FileKit Home** (`src/components/home/HomeView.tsx`): commands from `package.json` (categorised in `lib/home/catalog.ts`, checked by a test), the registry's actions for the current selection (ranked by `lib/home/suggest.ts`), workflows, pins and recents (`lib/home/state.ts`) and recent journal activity. Creating a file and Compare & Sync are only here (`components/home/home-tools.tsx`); a test keeps them out of the commands, toolkits and File Actions.
+- **FileKit Home** (`src/components/home/HomeView.tsx`): commands from `package.json` (categorized in `lib/home/catalog.ts`, checked by a test), the registry's actions for the current selection (ranked by `lib/home/suggest.ts`), workflows, pins and recents (`lib/home/state.ts`) and recent journal activity. Creating a file and Compare & Sync are only here (`components/home/home-tools.tsx`); a test keeps them out of the commands, toolkits and File Actions.
 
 ## Invariants
 
@@ -37,7 +37,7 @@ src/lib/
 - **Never delete permanently what isn't ours.** Replace and undo use the Trash. Only FileKit's own temp files, placeholders and verified intermediates are removed with `rm`.
 - **Never interpolate into a shell.** Subprocesses use `execFile`/`spawn` with absolute paths and argument arrays. AppleScript and JXA get values through `argv`. ffmpeg inputs are prefixed with `file:`.
 - **Never journal contents.** Operation items hold paths and a `Fingerprint`.
-- **Persisted data is versioned and validated.** `createVersionedStore` validates on read, migrates older versions, rejects prototype-polluting keys and serialises writes. Imports go through the same validators.
+- **Persisted data is versioned and validated.** `createVersionedStore` validates on read, migrates older versions, rejects prototype-polluting keys and serializes writes. Imports go through the same validators.
 - **Outputs appear complete or not at all.** Archives, conversions and extractions are written to hidden `.filekit-*` paths and published at the end.
 
 ## Extending

@@ -20,7 +20,7 @@ describe("validateFileName", () => {
     expect(validateFileName(name)).toEqual({ ok: true, name: name.normalize("NFC") });
   });
 
-  it("trims and normalises to NFC", () => {
+  it("trims and normalizes to NFC", () => {
     const nfd = "Café.txt";
     expect(validateFileName(`  ${nfd} `)).toEqual({ ok: true, name: "Café.txt" });
   });
@@ -51,7 +51,7 @@ describe("names", () => {
     expect(extensionOf(".gitignore")).toBe("");
   });
 
-  it("sanitises text into a filename", () => {
+  it("sanitizes text into a filename", () => {
     expect(sanitizeForFileName("  My / Title: draft?  ")).toBe("My Title draft");
     expect(sanitizeForFileName("...hidden")).toBe("hidden");
     expect(sanitizeForFileName("///")).toBeUndefined();

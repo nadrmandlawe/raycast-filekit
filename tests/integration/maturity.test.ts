@@ -205,7 +205,7 @@ describe("storage validation", () => {
 });
 
 describe("safety core edge cases", () => {
-  it("reports unreadable folders and stops when cancelled", async () => {
+  it("reports unreadable folders and stops when canceled", async () => {
     const dir = await tempDir();
     await mkdir(join(dir, "locked"));
     await writeFile(join(dir, "locked", "x"), "x");
@@ -223,7 +223,7 @@ describe("safety core edge cases", () => {
     controller.abort();
     await expect(async () => {
       for await (const _ of walk(dir, { signal: controller.signal })) void _;
-    }).rejects.toThrow(/Cancelled/);
+    }).rejects.toThrow(/Canceled/);
   });
 
   it("never overwrites, even when a name is taken at the last moment", async () => {

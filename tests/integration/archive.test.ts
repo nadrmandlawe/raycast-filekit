@@ -54,7 +54,7 @@ describe("entry checks", () => {
     expect(formatBytes(10 * 1024 ** 3)).toBe("10.7 GB");
   });
 
-  it("recognises archive names", () => {
+  it("recognizes archive names", () => {
     expect(archiveKind("a.ZIP")).toEqual({ kind: "zip", base: "a" });
     expect(archiveKind("src.tar.gz")).toEqual({ kind: "tar", base: "src" });
     expect(archiveKind("x.tgz")).toEqual({ kind: "tar", base: "x" });

@@ -47,6 +47,20 @@ describe("Store listing", () => {
       expect(read(file), file).not.toMatch(/keychain/i);
   });
 
+  it("uses US English spelling", () => {
+    const british =
+      /\w*(?:(?:ogn|gan|tim|tom|mal|nim|xim|tial|rial|ron|mar|gor|tal|thor|cial|nal|sual|dard|rit|loc|til|nit|git|ken)is(?:e[ds]?|ing|ations?)|(?:anal|paral)ys(?:e[ds]?|ing)|(?:col|fav|behavi|neighb|hon|flav|lab)our\w*|(?:cancel|label|model|travel|signal|total)l(?:ed|ing))\b|\b(?:cent|met|lit|fib)res?\b|\b(?:catalogue|grey|licence|defence|whilst|artefact)\w*/gi;
+    // The stored run status and the sync result field; renaming them would drop saved run history.
+    const code = /"cancelled"|\.cancelled\b|\bcancelled\??:/g;
+    const source = readdirSync(join(ROOT, "src"), { recursive: true, encoding: "utf8" })
+      .filter((f) => /\.tsx?$/.test(f))
+      .map((f) => join("src", f));
+    const found = ["package.json", "README.md", "CHANGELOG.md", ...source].flatMap((file) =>
+      (read(file).replace(code, "").match(british) ?? []).map((word) => `${file}: ${word}`),
+    );
+    expect(found).toEqual([]);
+  });
+
   it("names only commands that exist in the README's list of what's on at first", () => {
     const listed = /Only these are on at first: (.*?)\./.exec(read("README.md"))?.[1].split(", ");
     const on = pkg.commands.filter((c) => !("disabledByDefault" in c && c.disabledByDefault)).map((c) => c.title);

@@ -54,7 +54,7 @@ describe("workflow steps", () => {
     ).resolves.toMatchObject({ status: "failed" });
   });
 
-  it("skips a failing step when told to, and stops when cancelled", async () => {
+  it("skips a failing step when told to, and stops when canceled", async () => {
     const dir = await tempDir();
     await writeFile(join(dir, "x.txt"), "x");
     const skip = await runWorkflow(

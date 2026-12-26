@@ -103,7 +103,7 @@ describe("a workflow step that fails partway", () => {
   });
 });
 
-describe("cancelling a sync", () => {
+describe("canceling a sync", () => {
   it("returns what was done so it can be undone", async () => {
     const root = await tempDir();
     const a = join(root, "a");

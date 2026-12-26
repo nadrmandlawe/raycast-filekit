@@ -27,7 +27,7 @@ describe("clipboard file names (bug: “Clipboard … 18.38.48” had no extensi
     expect(withExtension("photo", "png", true)).toBe("photo.png");
   });
 
-  it("recognises real extensions", () => {
+  it("recognizes real extensions", () => {
     expect(hasRealExtension("a.md")).toBe(true);
     expect(hasRealExtension("a.tar.gz")).toBe(true);
     expect(hasRealExtension("a.mp3")).toBe(true);
@@ -46,7 +46,7 @@ describe("clipboard file names (bug: “Clipboard … 18.38.48” had no extensi
 });
 
 describe("destination browsing", () => {
-  it("recognises path queries and builds safe Spotlight queries", () => {
+  it("recognizes path queries and builds safe Spotlight queries", () => {
     expect(isPathQuery("~/Dev")).toBe(true);
     expect(isPathQuery("/tmp")).toBe(true);
     expect(isPathQuery("projects")).toBe(false);

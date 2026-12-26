@@ -110,7 +110,7 @@ describe("project templates", () => {
     expect((await readdir(dir)).sort()).toEqual(["app", "app 2"]);
   });
 
-  it("initialises git when asked", async () => {
+  it("initializes git when asked", async () => {
     const git = await which("git", ["/usr/bin", "/opt/homebrew/bin"]);
     if (!git) return;
     const dir = await tempDir();

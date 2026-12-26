@@ -27,7 +27,7 @@ async function tree(dir: string) {
 }
 
 describe("walk", () => {
-  it("never follows symlinks, treats bundles as leaves, skips hidden files and honours limits", async () => {
+  it("never follows symlinks, treats bundles as leaves, skips hidden files and honors limits", async () => {
     const dir = await tempDir();
     await mkdir(join(dir, "a/b"), { recursive: true });
     await mkdir(join(dir, "Tool.app/Contents"), { recursive: true });
@@ -44,7 +44,7 @@ describe("walk", () => {
     expect((await scanAll(dir, { maxDepth: 0 })).entries.map((e) => e.rel).sort()).toEqual(["Tool.app", "a"]);
   });
 
-  it("stops when cancelled", async () => {
+  it("stops when canceled", async () => {
     const dir = await tempDir();
     for (let i = 0; i < 30; i += 1) await writeFile(join(dir, `f${i}`), "");
     const controller = new AbortController();

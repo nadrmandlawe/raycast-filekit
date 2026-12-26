@@ -110,7 +110,7 @@ describe("Document → PDF", () => {
     expect((await readdir(dir)).sort()).toEqual(["broken.docx", "empty.txt", "page.md"]);
   });
 
-  it("can be cancelled", async () => {
+  it("can be canceled", async () => {
     const dir = await tempDir();
     await writeFile(join(dir, "x.html"), LONG);
     const controller = new AbortController();

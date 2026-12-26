@@ -62,7 +62,7 @@ async function probe(path: string): Promise<Probe> {
 const codecs = (p: Probe) => p.streams.map((s) => `${s.codec_type}:${s.codec_name}`);
 const tag = (p: Probe, key: string) => Object.entries(p.format.tags ?? {}).find(([k]) => k.toLowerCase() === key)?.[1];
 
-/** Makes a test file with ffmpeg's built-in generators: colour bars and a tone. */
+/** Makes a test file with ffmpeg's built-in generators: color bars and a tone. */
 async function make(path: string, args: string[], options: { video?: string; seconds?: number; audio?: boolean } = {}) {
   const seconds = options.seconds ?? 1;
   const inputs = [
@@ -192,7 +192,7 @@ describe.skipIf(!FFMPEG)("ffmpeg conversions", () => {
     expect(await readFile(join(dir, "t.mp3"), "utf8")).toBe("mine");
   });
 
-  it("stops when cancelled and leaves nothing behind", { timeout: 120_000 }, async () => {
+  it("stops when canceled and leaves nothing behind", { timeout: 120_000 }, async () => {
     const dir = await tempDir();
     const mkv = await make(join(dir, "long.mkv"), ["-c:v", "mpeg4", "-c:a", "aac"], { video: "640x480", seconds: 30 });
     const controller = new AbortController();

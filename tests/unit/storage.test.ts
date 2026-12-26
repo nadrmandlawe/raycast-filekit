@@ -35,7 +35,7 @@ describe("versioned storage", () => {
     expect(decodeDocument(JSON.stringify({ version: 1, data: "x" }), spec)).toEqual({ count: 0 });
   });
 
-  it("serialises concurrent updates", async () => {
+  it("serializes concurrent updates", async () => {
     const store = createVersionedStore(createMemoryStore(), spec);
     await Promise.all(Array.from({ length: 25 }, () => store.update((d) => ({ count: d.count + 1 }))));
     expect(await store.read()).toEqual({ count: 25 });
