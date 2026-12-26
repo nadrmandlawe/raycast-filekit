@@ -33,6 +33,14 @@ describe("planRenames", () => {
     expect(plan.map((p) => p.newName)).toEqual(["photo_001.JPG", "notes.photo.txt"]);
   });
 
+  it("uses the replacement exactly as typed unless regex is on", () => {
+    const rename = (replace: string) =>
+      planRenames(files(dir, ["Price list.txt"]), rules({ find: "Price", replace }), { listing: listing([]), now })[0]
+        .newName;
+    expect(rename("US$$")).toBe("US$$ list.txt");
+    expect(rename("$& $1")).toBe("$& $1 list.txt");
+  });
+
   it("supports regex with groups and reports invalid patterns", () => {
     const ok = planRenames(
       files(dir, ["2026-12-02 report.pdf"]),

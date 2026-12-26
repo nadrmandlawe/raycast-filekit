@@ -58,7 +58,7 @@ type ExtensionPreferences = {
   "aiBaseUrl": string,
   /** OpenAI-Compatible Model - Model name for that service. */
   "aiModel": string,
-  /** OpenAI-Compatible API Key - Raycast keeps it in your Keychain. Leave it empty for local servers that need no key. */
+  /** OpenAI-Compatible API Key - Raycast keeps it in its local encrypted database. Leave it empty for local servers that need no key. */
   "aiApiKey"?: string
 }
 
@@ -193,7 +193,7 @@ declare namespace Arguments {
   export type FilekitHome = {}
   /** Arguments passed to the `new-folder` command */
   export type NewFolder = {
-  /** Name (optional) */
+  /** Name (Optional) */
   "name": string
 }
   /** Arguments passed to the `undo-last-operation` command */
